@@ -14,7 +14,10 @@ Stage 2 (batch review of the stage-1 candidates):
 # ---------------------------------------------------------------------------
 # Paths and caching
 # ---------------------------------------------------------------------------
-CSV_PATH = r"C:\Users\user\AML\aml\LI-Small_Trans.csv"   # keep the path you used before
+import os
+
+# The environment variable AML_CSV_PATH, if set, wins over the path written here.
+CSV_PATH = os.environ.get("AML_CSV_PATH", r"C:\Users\user\AML\aml\LI-Small_Trans.csv")
 
 FEATURE_CACHE_DIR = "./feature_cache"
 FEATURE_VERSION = "v3"
@@ -86,3 +89,18 @@ CASCADE_N_GRID = [2000, 5000, 10000, 20000]     # number of stage-1 candidates s
 FUSION_W_GRID = [0.0, 0.25, 0.5, 0.75, 1.0]      # weight of G when combining with stage 1
 FPR_BUDGET = 0.001
 ALERT_BUDGETS = [500, 1000, 2000, 5000]
+# Normal activity in LI-Small stops after this day; the few later rows are 60% laundering.
+# Test scores are reported twice: on all rows, and on rows up to this day (None = only all rows).
+REPORT_LAST_DAY = "2022-09-10"
+
+# ---------------------------------------------------------------------------
+# Settings that do NOT change a trained model or its scores. Everything else in this
+# file goes into the artifact folder name, so changing it can never load an old result.
+# ---------------------------------------------------------------------------
+NOT_IN_CACHE_KEY = {
+    'CSV_PATH', 'FEATURE_CACHE_DIR', 'FEATURE_VERSION', 'FORCE_REBUILD_FEATURES',   # data has its own fingerprint
+    'ARTIFACT_DIR', 'FORCE_RERUN_STAGES', 'RESULTS_DIR', 'MODEL_DIR', 'DEVICE',
+    'SEEDS', 'RUN_HYBRID', 'RUN_GRAPH',                                             # one stage per seed and branch
+    'WEIGHT_B', 'CASCADE_N_GRID', 'FUSION_W_GRID', 'FPR_BUDGET', 'ALERT_BUDGETS',   # used after the cached stages
+    'REPORT_LAST_DAY', 'NOT_IN_CACHE_KEY',
+}

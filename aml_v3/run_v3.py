@@ -15,6 +15,7 @@ on VALIDATION; the test set is only used for the final numbers.
 """
 import os
 import json
+import hashlib
 import time
 
 import joblib
@@ -33,6 +34,12 @@ PREVIOUS = [
     {'model': 'light v2: A+B, single-seed mean', 'pr_auc': 0.2355, 'recall@1000': 0.2855},
     {'model': 'full multi-view (heavy, 95 min)', 'pr_auc': 0.2300, 'recall@1000': 0.2770},
 ]
+
+
+def settings_hash():
+    """Short hash of every setting that can change a cached stage."""
+    used = {k: v for k, v in vars(C).items() if k.isupper() and k not in C.NOT_IN_CACHE_KEY}
+    return hashlib.md5(json.dumps(used, sort_keys=True, default=str).encode()).hexdigest()[:10]
 
 
 def stage(name, fn, depends_on_split=True):
@@ -59,8 +66,9 @@ def main():
     print(f"Seeds: {seeds} | hybrid H: {C.RUN_HYBRID} | graph G: {C.RUN_GRAPH}")
 
     df, meta = DF.load_or_build_features()
-    _STATE['dir'] = os.path.join(C.ARTIFACT_DIR, DF._fingerprint(C.CSV_PATH, C.FEATURE_VERSION))
+    _STATE['dir'] = os.path.join(C.ARTIFACT_DIR, f"{DF._fingerprint(C.CSV_PATH, C.FEATURE_VERSION)}_{settings_hash()}")
     os.makedirs(_STATE['dir'], exist_ok=True)
+    print(f"Artifact folder: {_STATE['dir']}")
 
     y = df['label'].to_numpy().astype(np.int64)
     tr, va, te = DF.time_split(len(df))
@@ -213,10 +221,23 @@ def main():
         G = {s: graph_for(s) for s in seeds}
 
     # ============================================================ evaluation
+    keep = np.ones(len(te), bool)
+    if C.REPORT_LAST_DAY:
+        end = (pd.Timestamp(C.REPORT_LAST_DAY) + pd.Timedelta(days=1) - pd.Timestamp('1970-01-01')).total_seconds()
+        keep = df['ts'].to_numpy()[te] < end
+        print(f"Test rows after {C.REPORT_LAST_DAY}: {(~keep).sum():,} ({int(y_te[~keep].sum())} laundering)")
+        if y_te[keep].sum() == 0:
+            raise ValueError("No laundering is left in the test set up to REPORT_LAST_DAY. "
+                             "Set REPORT_LAST_DAY in config.py for this dataset, or None.")
+
     def evaluate(name, s_val, s_test):
         r = {'model': name, **EV.ranking_metrics(y_te, s_test)}
         thr = EV.threshold_for_fpr(y_va, s_val)
         r.update({f'at_fpr_budget_{k}': v for k, v in EV.decision_metrics(y_te, s_test >= thr).items()})
+        if not keep.all():                                    # same scores and threshold, sparse last days left out
+            k = {**EV.ranking_metrics(y_te[keep], s_test[keep]),
+                 'f1_at_budget': EV.decision_metrics(y_te[keep], s_test[keep] >= thr)['f1']}
+            r.update({f'notail_{m}': v for m, v in k.items()})
         return r
 
     def seed_avg(branch, split):
@@ -282,17 +303,25 @@ def main():
     print("=" * 110)
     print(final[show].to_string(index=False, float_format=lambda v: f"{v:.4f}"))
 
+    if not keep.all():
+        show = ['model'] + [f'notail_{c}' for c in ['roc_auc', 'pr_auc', 'recall@500', 'recall@1000',
+                                                    'precision@1000', 'recall@5000', 'f1_at_budget']]
+        print(f"\nSAME MODELS, TEST ROWS UP TO {C.REPORT_LAST_DAY} ONLY")
+        print(final[show].to_string(index=False, float_format=lambda v: f"{v:.4f}"))
+
     # ------------------------------------------------ per-seed mean +/- std
     per_seed = []
     for s in seeds:
         r = {'seed': s}
         for k, br in branches.items():
             r[f'{k}_pr_auc'] = EV.ranking_metrics(y_te, br[s]['test'])['pr_auc']
+            r[f'{k}_notail_pr_auc'] = EV.ranking_metrics(y_te[keep], br[s]['test'][keep])['pr_auc']
         mem = s1_options[s1_name]
         sv = EV.rank_mean([branches[m][s]['val'] for m in mem], [branches[m][s]['val'] for m in mem])
         st = EV.rank_mean([branches[m][s]['val'] for m in mem], [branches[m][s]['test'] for m in mem])
         e1 = evaluate('s1', sv, st)
         r['stage1_pr_auc'], r['stage1_f1_at_budget'] = e1['pr_auc'], e1['at_fpr_budget_f1']
+        r['stage1_notail_pr_auc'] = e1.get('notail_pr_auc', e1['pr_auc'])
         if G:
             q1v, q1t = EV.to_quantiles(sv, sv), EV.to_quantiles(sv, st)
             qgv = EV.to_quantiles(G[s]['val'], G[s]['val'])
@@ -301,6 +330,7 @@ def main():
             ct, _ = EV.cascade(q1t, qgt, cascade_info['n_candidates'], cascade_info['w_graph'])
             e2 = evaluate('cascade', cv, ct)
             r['cascade_pr_auc'], r['cascade_f1_at_budget'] = e2['pr_auc'], e2['at_fpr_budget_f1']
+            r['cascade_notail_pr_auc'] = e2.get('notail_pr_auc', e2['pr_auc'])
         per_seed.append(r)
     ps = pd.DataFrame(per_seed)
     print("\nPER-SEED TEST RESULTS (each row = one independent single-seed system):")
@@ -309,7 +339,7 @@ def main():
     for c in [c for c in ps.columns if c != 'seed']:
         print(f"  {c:<22} {ps[c].mean():.4f} +/- {ps[c].std(ddof=1) if len(ps) > 1 else 0.0:.4f}")
 
-    print("\nComparison with earlier results (same time split, same test set):")
+    print("\nComparison with earlier results (same time split, whole test set):")
     best = final.sort_values('pr_auc', ascending=False).iloc[0]
     cmp_rows = [{'model': f'v3 best: {best["model"]}', 'pr_auc': best['pr_auc'],
                  'recall@1000': best['recall@1000']}] + PREVIOUS

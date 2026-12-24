@@ -50,9 +50,9 @@ Cascade score of the top-N stage-1 candidates: `1 + (1-w)*q1 + w*qG`; all others
 ## Traps
 - **Sparse last days.** After 2022-09-10 LI-Small has 223 rows, 60% laundering, all in the test set. They raise A+B
   PR-AUC from about 0.17 to 0.24. See `docs/DATA_TAIL_FINDING.md`; the reporting rule is an open decision.
-- **Stale cache.** Stage names in `artifacts/` do not include `TRAIN_FRAC`, `VAL_FRAC`, `LEGIT_TRAIN_SAMPLE`,
-  `SEED`, `SEQ_LEN`, learning rates, focal-loss or `G_HIDDEN` settings. After changing one of these the old
-  result is loaded silently. Until this is fixed, use a new `ARTIFACT_DIR` for each such change.
+- **Cache key.** The artifact folder name holds a hash of every setting in `config.py` except `NOT_IN_CACHE_KEY`.
+  Code changes are NOT in the hash: after editing model or feature code, use `FORCE_RERUN_STAGES` or a new `ARTIFACT_DIR`
+  (and a new `FEATURE_VERSION` for feature code).
 - **pandas 3.** Timestamps used to come out 1000x too small with no error, which broke all time features.
   Fixed in `aml_v3/data_features.py` in this package; the copies in `legacy/` still have the bug.
 - **Account identity** is bank code + account number, not the account number alone.

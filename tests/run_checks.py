@@ -79,7 +79,18 @@ def main():
     C.SEEDS, C.SEQ_EPOCHS_CLF, C.G_EPOCHS = [42, 100], 2, 2
     C.SEQ_CLF_SAMPLES_PER_EPOCH = C.G_SAMPLES_PER_EPOCH = 20_000
     C.CASCADE_N_GRID = [200, 1000]
+    C.REPORT_LAST_DAY = '2022-09-16'                       # the made-up data ends on 09-17
     import run_v3
+    h = run_v3.settings_hash()
+    for k, v in [('TRAIN_FRAC', 0.6), ('SEQ_LR', 5e-4), ('G_HIDDEN', (8,)), ('SEQ_LEN', 8), ('LEGIT_TRAIN_SAMPLE', 7)]:
+        old = getattr(C, k)
+        setattr(C, k, v)
+        assert run_v3.settings_hash() != h, f"{k} is not part of the cache key"
+        setattr(C, k, old)
+    C.SEEDS = C.SEEDS + [7]
+    assert run_v3.settings_hash() == h, "adding a seed must keep the cache"
+    C.SEEDS = C.SEEDS[:-1]
+    print("[ok] cache key follows the model settings")
     run_v3.main()
     assert os.path.exists(os.path.join(C.RESULTS_DIR, 'test_results_v3.csv'))
     print("\n[ok] smoke run finished. ALL CHECKS PASSED")
