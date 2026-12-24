@@ -109,5 +109,22 @@ invalid categories 97.8% vs 0%, multi-cluster distance 0.1477 vs 0.1489 (no impr
 | Multi-PNA | 30.65 +/- 2.00 | Egressy et al. |
 | Multi-PNA + EU | 33.07 +/- 2.63 | Egressy et al. |
 
-Our 21.6 +/- 0.7 uses another split and another threshold rule, so it is **not** directly comparable.
-The best published values are higher; the 60/20/20 run in `NEXT_STEPS.md` is what makes a fair comparison possible.
+### Our models on the 60/20/20 split (log 12, 10 seeds, 47 min on 4 CPU cores)
+Test: 1,384,810 transactions, 925 laundering. Single-seed mean +/- std. F1 uses the threshold with the best F1 on validation.
+
+| Model | F1 (%) | PR-AUC, all rows | PR-AUC, rows to 09-10 |
+| --- | --- | --- | --- |
+| A | 20.6 +/- 0.9 | 0.144 +/- 0.012 | 0.097 +/- 0.011 |
+| B | 23.8 +/- 3.3 | 0.160 +/- 0.029 | 0.087 +/- 0.018 |
+| H | 26.0 +/- 1.8 | 0.197 +/- 0.020 | 0.116 +/- 0.014 |
+| G alone | 29.3 +/- 1.5 | 0.206 +/- 0.014 | 0.116 +/- 0.012 |
+| **System chosen on validation: A+B+H** | **24.2 +/- 1.3** | 0.210 +/- 0.012 | 0.144 +/- 0.009 |
+| Cascade | same as above | same | same |
+
+- **Validation chose graph weight 0**, so here the cascade is only stage 1. Hypothesis 2 is **not** supported on this split.
+- The number to quote is 24.2 (18 on rows to 09-10): above PNA and GIN + edge updates, below GFP + XGBoost (27.3) and the
+  Multi-PNA models. G alone reaches 29.3, but choosing it now would be choosing on the test set.
+- The comparison is still approximate: our split is by row count, the split and threshold rule of the papers were
+  not checked in their code, and it is not known here whether their test sets hold the sparse last days.
+- Unlike `protocol.py`, this run trains G on one long graph window, not on 3-day windows with a daily review. That may be why
+  the graph helps there and not here; this is a guess and has not been tested.

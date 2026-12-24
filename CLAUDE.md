@@ -11,6 +11,7 @@ explain commands step by step, and keep code and comments in simple English.
 - Final protocol (4 test days, 10 seeds, `results_history/11_*`): the cascade gains +0.030 PR-AUC on 4 of 4 days, but the
   Recall@1000 gain (+0.008) is not certain. H adds nothing to A+B. G also sees later transactions of the same day, so the
   gain is not yet proven to come from the graph (`docs/RESULTS.md`, A2).
+- 60/20/20 split (10 seeds, `results_history/12_*`): F1 24.2 +/- 1.3. Validation gave the graph weight 0, so no cascade gain there.
 - Synthetic-data part of the thesis: only legacy scripts, on the old random split.
 
 ## Run (Windows, Anaconda, no GPU)

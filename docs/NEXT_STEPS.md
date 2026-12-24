@@ -17,7 +17,7 @@
 ## Gaps between the proposal and `aml_v3`
 | Proposal | Code today |
 | --- | --- |
-| 60/20/20 split for comparison with the literature | `python run_v3.py --literature-split` |
+| 60/20/20 split for comparison with the literature | done (`RESULTS.md` C); the papers' exact split and threshold rule still to check |
 | Rolling origin, 10 seeds, daily Recall@K, statistics, N as a share | done in `protocol.py` |
 | Graph window of 1, 3 or 7 days, daily review | done for 3 days in `protocol.py`; 1 and 7 not compared yet |
 | Graph features computed for candidates only | cost measured: almost no saving |
