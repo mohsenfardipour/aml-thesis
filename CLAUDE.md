@@ -48,6 +48,8 @@ and `C:\Users\user\Downloads\LI-Small_Trans.csv`; check which exists. The CSV is
 Cascade score of the top-N stage-1 candidates: `1 + (1-w)*q1 + w*qG`; all others keep `q1`.
 
 ## Traps
+- **Sparse last days.** After 2022-09-10 LI-Small has 223 rows, 60% laundering, all in the test set. They raise A+B
+  PR-AUC from about 0.17 to 0.24. See `docs/DATA_TAIL_FINDING.md`; the reporting rule is an open decision.
 - **Stale cache.** Stage names in `artifacts/` do not include `TRAIN_FRAC`, `VAL_FRAC`, `LEGIT_TRAIN_SAMPLE`,
   `SEED`, `SEQ_LEN`, learning rates, focal-loss or `G_HIDDEN` settings. After changing one of these the old
   result is loaded silently. Until this is fixed, use a new `ARTIFACT_DIR` for each such change.
