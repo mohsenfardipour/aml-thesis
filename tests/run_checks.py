@@ -74,6 +74,28 @@ def main():
     assert all(np.array_equal(p.numpy(), q.numpy()) for p, q in zip(*seqs)), "sequences see the future"
     print("[ok] no future leakage in branch A features and branch B/H sequences")
 
+    # graph review of a day must not change when LATER days change
+    import graph_features as GF
+    import protocol as P
+    day = f['ts'].to_numpy() // P.DAY
+    d = day[cut] - 1
+    rows = np.flatnonzero(day == d)
+    n_nodes = int(max(x[c].max() for x in (f, g) for c in ('src_id', 'dst_id'))) + 1
+    views = [P.graph_day(x['src_id'].to_numpy(), x['dst_id'].to_numpy(), GF.edge_attributes(x), day, d, rows, n_nodes)[1]
+             for x in (f, g)]
+    assert np.array_equal(*views), "the graph review sees later days"
+    for td in ('2022-09-10', '2022-09-12'):
+        a, b, c = P.split_days(day, td)
+        assert day[a].max() < day[b].min() and day[b].max() < day[c].min(), "protocol split is not in time order"
+    assert np.allclose(P.holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
+    rng = np.random.RandomState(0)
+    ref, s, g1 = rng.rand(500), rng.rand(5000).round(3) ** 0.1, rng.rand(5000)
+    q = P.rank01(ref, s)
+    assert np.array_equal(np.unique(s, return_inverse=True)[1], np.unique(q, return_inverse=True)[1]), "rank01 changed the order"
+    c = P.cascade(q, g1, 0.01, 0.0)
+    assert np.array_equal(np.unique(q, return_inverse=True)[1], np.unique(c, return_inverse=True)[1]), "w=0 is not stage 1"
+    print("[ok] daily graph review and protocol split do not see later days")
+
     # 3. smoke run
     C.CSV_PATH = os.path.join(work, 'a.csv')
     C.SEEDS, C.SEQ_EPOCHS_CLF, C.G_EPOCHS = [42, 100], 2, 2
@@ -93,6 +115,9 @@ def main():
     print("[ok] cache key follows the model settings")
     run_v3.main()
     assert os.path.exists(os.path.join(C.RESULTS_DIR, 'test_results_v3.csv'))
+    C.PROTOCOL_TEST_DAYS, C.PROTOCOL_SEEDS, C.PROTOCOL_WORKERS = ['2022-09-10', '2022-09-12'], [42, 100], 2
+    res, _ = P.main()
+    assert len(res) == 2 * 2 * 9, "the protocol lost some results"
     print("\n[ok] smoke run finished. ALL CHECKS PASSED")
 
 

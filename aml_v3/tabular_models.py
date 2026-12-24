@@ -22,7 +22,7 @@ def fit_xgboost(X_tr, y_tr, X_es=None, y_es=None, seed=C.SEED):
         n_estimators=C.XGB_N_TREES, max_depth=6, learning_rate=0.05, subsample=0.8,
         colsample_bytree=0.8, min_child_weight=5, tree_method='hist',
         scale_pos_weight=(len(y_tr) - pos) / pos,
-        n_jobs=-1, random_state=seed,
+        n_jobs=C.XGB_N_JOBS, random_state=seed,
     )
     model.fit(X_tr, y_tr)
     print(f"  Branch A (XGBoost): {C.XGB_N_TREES} trees, seed {seed}")

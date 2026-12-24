@@ -44,6 +44,7 @@ LEGIT_TRAIN_SAMPLE = 300_000
 # ---------------------------------------------------------------------------
 BRANCH_A_MODEL = "xgboost"
 XGB_N_TREES = 150
+XGB_N_JOBS = -1                                  # CPU threads, -1 = all (protocol.py lowers it for its workers)
 DROP_FEATURES = []
 
 # ---------------------------------------------------------------------------
@@ -94,6 +95,16 @@ ALERT_BUDGETS = [500, 1000, 2000, 5000]
 REPORT_LAST_DAY = "2022-09-10"
 
 # ---------------------------------------------------------------------------
+# Final protocol (protocol.py): one-day test windows, training on all days before the validation day
+# ---------------------------------------------------------------------------
+PROTOCOL_TEST_DAYS = ["2022-09-07", "2022-09-08", "2022-09-09", "2022-09-10"]
+PROTOCOL_SEEDS = [42, 100, 255, 7, 2024, 1, 2, 3, 4, 5]
+PROTOCOL_WORKERS = 4                             # processes at the same time; use 2 if memory runs out
+GRAPH_WINDOW_DAYS = 3                            # days of transactions the daily graph review looks at
+CASCADE_FRAC_GRID = [0.002, 0.005, 0.01, 0.02]   # stage-2 candidates as a share of the day
+EQUIVALENCE_MARGIN = 0.02                        # PR-AUC difference that counts as "the same"
+
+# ---------------------------------------------------------------------------
 # Settings that do NOT change a trained model or its scores. Everything else in this
 # file goes into the artifact folder name, so changing it can never load an old result.
 # ---------------------------------------------------------------------------
@@ -102,5 +113,7 @@ NOT_IN_CACHE_KEY = {
     'ARTIFACT_DIR', 'FORCE_RERUN_STAGES', 'RESULTS_DIR', 'MODEL_DIR', 'DEVICE',
     'SEEDS', 'RUN_HYBRID', 'RUN_GRAPH',                                             # one stage per seed and branch
     'WEIGHT_B', 'CASCADE_N_GRID', 'FUSION_W_GRID', 'FPR_BUDGET', 'ALERT_BUDGETS',   # used after the cached stages
+    'XGB_N_JOBS', 'PROTOCOL_TEST_DAYS', 'PROTOCOL_SEEDS', 'PROTOCOL_WORKERS',                      # one job per day and seed
+    'CASCADE_FRAC_GRID', 'EQUIVALENCE_MARGIN',
     'REPORT_LAST_DAY', 'NOT_IN_CACHE_KEY',
 }
