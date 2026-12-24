@@ -14,6 +14,7 @@ All choices (stage-1 set, fusion weight, N and weight of the cascade) are made
 on VALIDATION; the test set is only used for the final numbers.
 """
 import os
+import sys
 import json
 import hashlib
 import time
@@ -234,9 +235,12 @@ def main():
         r = {'model': name, **EV.ranking_metrics(y_te, s_test)}
         thr = EV.threshold_for_fpr(y_va, s_val)
         r.update({f'at_fpr_budget_{k}': v for k, v in EV.decision_metrics(y_te, s_test >= thr).items()})
+        thr_f1 = EV.threshold_for_best_f1(y_va, s_val)
+        r['f1_val_tuned'] = EV.decision_metrics(y_te, s_test >= thr_f1)['f1']
         if not keep.all():                                    # same scores and threshold, sparse last days left out
             k = {**EV.ranking_metrics(y_te[keep], s_test[keep]),
-                 'f1_at_budget': EV.decision_metrics(y_te[keep], s_test[keep] >= thr)['f1']}
+                 'f1_at_budget': EV.decision_metrics(y_te[keep], s_test[keep] >= thr)['f1'],
+                 'f1_val_tuned': EV.decision_metrics(y_te[keep], s_test[keep] >= thr_f1)['f1']}
             r.update({f'notail_{m}': v for m, v in k.items()})
         return r
 
@@ -296,7 +300,7 @@ def main():
 
     final = pd.DataFrame(rows)
     show = ['model', 'roc_auc', 'pr_auc', 'recall@500', 'recall@1000', 'precision@1000', 'recall@5000',
-            'at_fpr_budget_recall', 'at_fpr_budget_precision', 'at_fpr_budget_f1']
+            'at_fpr_budget_recall', 'at_fpr_budget_precision', 'at_fpr_budget_f1', 'f1_val_tuned']
     show = [c for c in show if c in final.columns]
     print("\n" + "=" * 110)
     print(f"TEST RESULTS ({len(seeds)}-seed averages; decision columns: FPR budget {C.FPR_BUDGET} chosen on validation)")
@@ -314,14 +318,17 @@ def main():
     for s in seeds:
         r = {'seed': s}
         for k, br in branches.items():
-            r[f'{k}_pr_auc'] = EV.ranking_metrics(y_te, br[s]['test'])['pr_auc']
-            r[f'{k}_notail_pr_auc'] = EV.ranking_metrics(y_te[keep], br[s]['test'][keep])['pr_auc']
+            e = evaluate(k, br[s]['val'], br[s]['test'])
+            r[f'{k}_pr_auc'], r[f'{k}_f1_val_tuned'] = e['pr_auc'], e['f1_val_tuned']
+            r[f'{k}_notail_pr_auc'] = e.get('notail_pr_auc', e['pr_auc'])
         mem = s1_options[s1_name]
         sv = EV.rank_mean([branches[m][s]['val'] for m in mem], [branches[m][s]['val'] for m in mem])
         st = EV.rank_mean([branches[m][s]['val'] for m in mem], [branches[m][s]['test'] for m in mem])
         e1 = evaluate('s1', sv, st)
         r['stage1_pr_auc'], r['stage1_f1_at_budget'] = e1['pr_auc'], e1['at_fpr_budget_f1']
         r['stage1_notail_pr_auc'] = e1.get('notail_pr_auc', e1['pr_auc'])
+        r['stage1_f1_val_tuned'] = e1['f1_val_tuned']
+        r['stage1_notail_f1_val_tuned'] = e1.get('notail_f1_val_tuned', e1['f1_val_tuned'])
         if G:
             q1v, q1t = EV.to_quantiles(sv, sv), EV.to_quantiles(sv, st)
             qgv = EV.to_quantiles(G[s]['val'], G[s]['val'])
@@ -331,6 +338,8 @@ def main():
             e2 = evaluate('cascade', cv, ct)
             r['cascade_pr_auc'], r['cascade_f1_at_budget'] = e2['pr_auc'], e2['at_fpr_budget_f1']
             r['cascade_notail_pr_auc'] = e2.get('notail_pr_auc', e2['pr_auc'])
+            r['cascade_f1_val_tuned'] = e2['f1_val_tuned']
+            r['cascade_notail_f1_val_tuned'] = e2.get('notail_f1_val_tuned', e2['f1_val_tuned'])
         per_seed.append(r)
     ps = pd.DataFrame(per_seed)
     print("\nPER-SEED TEST RESULTS (each row = one independent single-seed system):")
@@ -339,10 +348,11 @@ def main():
     for c in [c for c in ps.columns if c != 'seed']:
         print(f"  {c:<22} {ps[c].mean():.4f} +/- {ps[c].std(ddof=1) if len(ps) > 1 else 0.0:.4f}")
 
-    print("\nComparison with earlier results (same time split, whole test set):")
+    same_split = abs(C.TRAIN_FRAC - 0.70) < 1e-9 and abs(C.VAL_FRAC - 0.15) < 1e-9
+    print("\nComparison with earlier results (same time split, whole test set):" if same_split else "\nBest model:")
     best = final.sort_values('pr_auc', ascending=False).iloc[0]
     cmp_rows = [{'model': f'v3 best: {best["model"]}', 'pr_auc': best['pr_auc'],
-                 'recall@1000': best['recall@1000']}] + PREVIOUS
+                 'recall@1000': best['recall@1000']}] + (PREVIOUS if same_split else [])
     print(pd.DataFrame(cmp_rows).to_string(index=False, float_format=lambda v: f"{v:.4f}"))
 
     lat = {k: br[seeds[0]].get('latency', 'cached') for k, br in branches.items()}
@@ -363,5 +373,16 @@ def main():
     print(f"\nSaved results to {os.path.abspath(C.RESULTS_DIR)}")
 
 
-if __name__ == '__main__':
+def literature_split():
+    """60/20/20 split of the AMLworld papers, with the seeds of the protocol. Results go to their own folder."""
+    C.TRAIN_FRAC, C.VAL_FRAC = 0.60, 0.20
+    C.SEEDS = C.PROTOCOL_SEEDS
+    C.RESULTS_DIR, C.MODEL_DIR = C.RESULTS_DIR + '_60_20_20', C.MODEL_DIR + '_60_20_20'
     main()
+
+
+if __name__ == '__main__':
+    if '--literature-split' in sys.argv:
+        literature_split()
+    else:
+        main()

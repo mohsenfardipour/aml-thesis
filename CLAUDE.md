@@ -8,8 +8,9 @@ explain commands step by step, and keep code and comments in simple English.
 
 ## Status
 - Stage 1, branches A and B: evaluated on the real data (light v2, 5 seeds). See `docs/RESULTS.md`.
-- Branch H, branch G and the cascade: first real run done (3 seeds, `results_history/10_*`). The cascade gains +0.024
-  PR-AUC on all test rows but only +0.005 without the sparse last days, so its benefit is not confirmed yet.
+- Final protocol (4 test days, 10 seeds, `results_history/11_*`): the cascade gains +0.030 PR-AUC on 4 of 4 days, but the
+  Recall@1000 gain (+0.008) is not certain. H adds nothing to A+B. G also sees later transactions of the same day, so the
+  gain is not yet proven to come from the graph (`docs/RESULTS.md`, A2).
 - Synthetic-data part of the thesis: only legacy scripts, on the old random split.
 
 ## Run (Windows, Anaconda, no GPU)
@@ -18,6 +19,9 @@ pip install -r aml_v3/requirements.txt
 python tests/run_checks.py        # about 1 minute, made-up data, run after every code change
 cd aml_v3
 python run_v3.py                  # or in Jupyter: import run_v3; run_v3.main()
+python run_v3.py --literature-split   # 60/20/20 split, 10 seeds
+python protocol.py                # final protocol, about 1.5 hours on 4 cores; run again to resume
+python protocol.py --report       # only the tables, from saved jobs
 ```
 Set `CSV_PATH` in `aml_v3/config.py` first. It has been both `C:\Users\user\AML\aml\LI-Small_Trans.csv`
 and `C:\Users\user\Downloads\LI-Small_Trans.csv`; check which exists. The CSV is not in this folder.
@@ -43,6 +47,7 @@ and `C:\Users\user\Downloads\LI-Small_Trans.csv`; check which exists. The CSV is
 | `graph_features.py` | G: SIGN-style precomputed 1-2 hop statistics, 2- and 3-cycle counts |
 | `graph_model.py` | G: MLP on those features |
 | `evaluation.py` | ranks, metrics, fusion, cascade, validation grid |
+| `protocol.py` | final protocol: rolling one-day tests, daily graph review, paired statistics |
 | `run_v3.py` | cached stages, selection on validation, final report |
 
 Cascade score of the top-N stage-1 candidates: `1 + (1-w)*q1 + w*qG`; all others keep `q1`.

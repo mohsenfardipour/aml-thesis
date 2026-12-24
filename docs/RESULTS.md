@@ -43,6 +43,50 @@ PR-AUC, mean +/- std over seeds. "To 09-10" leaves out the 223 sparse last rows 
   Hypothesis 2 is therefore **not confirmed yet**. Three seeds and one split are too few for a test.
 - Only 50.6% of test laundering is inside the 5,000 candidates; the cascade cannot recover the rest.
 
+## A2. Rolling-origin protocol (log 11, 4 test days x 10 seeds, 88 min on 4 CPU cores)
+Test days 2022-09-07 to 09-10; validation = the day before; training = all earlier days. The graph review runs once per
+day and sees the last 3 days. The sparse last days are never tested. These are one-day scores: do not compare them with
+section A.
+
+Mean over the 4 days, +/- std over seeds:
+
+| Model | PR-AUC | Recall@500 per day | Recall@1000 per day | Recall@5000 per day | F1 at FPR 0.1% |
+| --- | --- | --- | --- | --- | --- |
+| A | 0.1334 +/- 0.0019 | 0.196 | 0.272 | 0.504 | 0.151 |
+| B | 0.1171 +/- 0.0067 | 0.182 | 0.242 | 0.457 | 0.134 |
+| H | 0.1382 +/- 0.0101 | 0.202 | 0.270 | 0.511 | 0.151 |
+| G | 0.1659 +/- 0.0052 | 0.226 | 0.284 | 0.527 | 0.158 |
+| A+B | 0.1499 +/- 0.0034 | 0.205 | 0.291 | 0.525 | 0.159 |
+| Stage 1 (set chosen per day) | 0.1506 +/- 0.0034 | 0.205 | 0.293 | 0.525 | 0.158 |
+| **Cascade** | **0.1808 +/- 0.0029** | 0.225 | 0.301 | 0.524 | 0.167 |
+| Fusion (G on every row) | 0.1835 +/- 0.0030 | 0.228 | 0.306 | 0.547 | 0.169 |
+
+Paired differences (interval: bootstrap over days):
+
+| Comparison | PR-AUC | Days better | Recall@1000 | Days better |
+| --- | --- | --- | --- | --- |
+| A+B - A | +0.017 [-0.002, 0.042] | 3/4 | +0.019 [0.005, 0.041] | 4/4 |
+| A+B - B | +0.033 [0.009, 0.073] | 4/4 | +0.049 [0.038, 0.061] | 4/4 |
+| A+B+H - A+B | +0.004 [-0.002, 0.009], equivalent | 3/4 | +0.003, equivalent | 3/4 |
+| Cascade - Stage 1 | **+0.030 [0.024, 0.036]** | 4/4 (40/40 pairs) | +0.008 [-0.006, 0.023] | 3/4 |
+| Fusion - Cascade | +0.003 [0.000, 0.007], equivalent | 4/4 | +0.005, equivalent | 1/4 |
+
+What this says about the hypotheses:
+- **H1 (A+B beats each view): supported against B; against A only for Recall@1000.** The PR-AUC interval against A
+  includes 0, and on 09-09 A alone was better because B was weak that day (0.065).
+- **H2 (graph review helps): supported for PR-AUC, not for Recall@1000.** The gain is in the order at the very top of
+  the list. At 5,000 alerts per day there is no gain. On 09-10 Recall@1000 went down (0.355 to 0.343).
+- H still adds nothing useful to A+B.
+
+Limits to state in the thesis:
+- Only 4 test days, so the interval is rough. The seeds of one day share the same data, so the Wilcoxon p-values
+  are too optimistic; the interval and "days better" are the main evidence.
+- **Validation chose the largest candidate share (2%) on all 4 days**, the edge of the grid. A larger share may be better.
+- **The candidates save almost no time with this light G.** Account statistics take 3-4 s per day whatever is scored;
+  scoring every row adds only 1.5-4.7 s. The cost argument for the cascade is therefore weak.
+- **G sees later transactions of the same day; stage 1 does not.** Part of the gain may come from this and not from the
+  graph structure. The ablation "graph with earlier transactions only" is needed before crediting the graph.
+
 ## B. Random split 80/10/10 (old, optimistic)
 Test: 692,405 transactions, 356 laundering. Zone-aware ensemble, log 04.
 

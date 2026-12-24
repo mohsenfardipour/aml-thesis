@@ -39,6 +39,13 @@ def threshold_for_fpr(y_val, s_val, fpr_budget=C.FPR_BUDGET):
     return neg[-k]
 
 
+def threshold_for_best_f1(y_val, s_val):
+    """Threshold with the highest F1 on VALIDATION (the usual choice in papers that report F1)."""
+    p, r, thr = precision_recall_curve(y_val, s_val)
+    f1 = 2 * p[:-1] * r[:-1] / np.maximum(p[:-1] + r[:-1], 1e-12)
+    return thr[np.argmax(f1)]
+
+
 def decision_metrics(y, alert):
     P = max(int(y.sum()), 1)
     N = max(len(y) - int(y.sum()), 1)

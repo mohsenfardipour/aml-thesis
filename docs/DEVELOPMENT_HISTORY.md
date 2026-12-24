@@ -14,6 +14,7 @@ The order of the scripts inside a phase is reconstructed from their content.
 | 6 | `legacy/aml_framework/` | Heavy multi-view: VGAE, autoencoder, One-Class SVM, HDBSCAN, stacking, NSGA-II | PR-AUC 0.230, about 95 min | The sequence branch alone gave 0.220; the heavy parts were not worth their cost |
 | 7 | `legacy/aml_light/`, `legacy/aml_light_v2/` | Only A (XGBoost) + B (CNN-LSTM), rank average | PR-AUC 0.2355 +/- 0.0090 over 5 seeds | Same accuracy, about 15x cheaper |
 | 8 | `aml_v3/` | Add H (hybrid network), G (graph review) and the two-stage cascade | PR-AUC 0.2727 +/- 0.0094 (0.1736 without the sparse last days), 3 seeds | Cascade gain is small on normal days; H adds nothing to A+B |
+| 9 | `aml_v3/protocol.py` | Same models, final protocol: 4 one-day tests, 10 seeds, daily graph review | PR-AUC: stage 1 0.151, cascade 0.181 (better on 4/4 days) | Graph review improves the top of the list; Recall@1000 gain not certain |
 
 ## Decisions and why
 - **Label-history features removed.** They need confirmed investigations that do not exist at scoring time,
