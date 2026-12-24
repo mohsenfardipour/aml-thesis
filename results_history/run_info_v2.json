@@ -1,0 +1,32 @@
+{
+  "seeds": [
+    42,
+    100,
+    255,
+    7,
+    2024
+  ],
+  "early_stop_full_validation": true,
+  "latency_a": {
+    "single_txn_latency_ms": 1.09,
+    "batch_txn_per_second": 1086789
+  },
+  "latency_b": {
+    "single_txn_latency_ms": 1.037,
+    "batch_txn_per_second": 66736
+  },
+  "stage_timings_s": {
+    "split": 0.4,
+    "seq_clf_seed42_esfull_ep10_p3": 363.7,
+    "seq_clf_seed100_esfull_ep10_p3": 334.1,
+    "seq_clf_seed255_esfull_ep10_p3": 336.2,
+    "seq_clf_seed7_esfull_ep10_p3": 335.9,
+    "seq_clf_seed2024_esfull_ep10_p3": 333.2,
+    "branch_a_xgboost_seed42_esfull": 57.4,
+    "branch_a_xgboost_seed100_esfull": 38.9,
+    "branch_a_xgboost_seed255_esfull": 37.2,
+    "branch_a_xgboost_seed7_esfull": 42.4,
+    "branch_a_xgboost_seed2024_esfull": 15.2
+  },
+  "total_wall_time_s": 2112.5
+}

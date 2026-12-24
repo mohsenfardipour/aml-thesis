@@ -1,0 +1,88 @@
+"""
+Configuration for the v3 AML pipeline.
+
+Stage 1 (real-time, light):
+    A : XGBoost on tabular features + rules
+    B : 1D-CNN-LSTM on each source account's last 16 transactions
+    H : hybrid network = the B sequence encoder + a tabular sub-network, trained jointly
+    Stage-1 score = rank average of {A, B} or {A, B, H} (chosen on validation)
+Stage 2 (batch review of the stage-1 candidates):
+    G : graph branch - a decoupled (SIGN-style) GNN with PNA-style aggregators
+        and short-cycle counts, re-scores the top-N stage-1 candidates
+"""
+
+# ---------------------------------------------------------------------------
+# Paths and caching
+# ---------------------------------------------------------------------------
+CSV_PATH = r"C:\Users\user\AML\aml\LI-Small_Trans.csv"   # keep the path you used before
+
+FEATURE_CACHE_DIR = "./feature_cache"
+FEATURE_VERSION = "v3"
+FORCE_REBUILD_FEATURES = False
+
+ARTIFACT_DIR = "./artifacts"
+FORCE_RERUN_STAGES = []
+
+RESULTS_DIR = "./results_v3"
+MODEL_DIR = "./models_v3"
+SEED = 42                               # fixes the training subsample
+SEEDS = [42, 100, 255]                  # model seeds (each cached separately; add more later if you like)
+DEVICE = "cpu"
+
+# ---------------------------------------------------------------------------
+# Time-based split
+# ---------------------------------------------------------------------------
+TRAIN_FRAC = 0.70
+VAL_FRAC = 0.15
+LEGIT_TRAIN_SAMPLE = 300_000
+
+# ---------------------------------------------------------------------------
+# Branch A: tabular + rules
+# ---------------------------------------------------------------------------
+BRANCH_A_MODEL = "xgboost"
+XGB_N_TREES = 150
+DROP_FEATURES = []
+
+# ---------------------------------------------------------------------------
+# Branch B (sequence) and Branch H (hybrid sequence + tabular)
+# ---------------------------------------------------------------------------
+SEQ_LEN = 16
+SEQ_EMB_DIM = 16
+SEQ_CONV_CHANNELS = 32
+SEQ_HIDDEN = 32
+SEQ_BATCH = 512
+SEQ_EPOCHS_CLF = 15                     # was 10: most seeds were still improving at epoch 10
+SEQ_CLF_SAMPLES_PER_EPOCH = 200_000
+SEQ_POS_FRACTION = 0.2
+SEQ_LR = 1e-3
+FOCAL_ALPHA = 0.75
+FOCAL_GAMMA = 2.0
+EARLY_STOP_ON_FULL_VALIDATION = True
+EARLY_STOP_VAL_LEGIT = 100_000
+EARLY_STOP_PATIENCE = 3
+
+RUN_HYBRID = True                       # train branch H
+HYB_TAB_HIDDEN = 32
+
+# ---------------------------------------------------------------------------
+# Branch G: graph (stage 2)
+# ---------------------------------------------------------------------------
+RUN_GRAPH = True
+G_CYCLE_DEGREE_CAP = 200                # neighbours kept per account when counting cycles (limits hub cost)
+G_HIDDEN = (256, 64)
+G_DROPOUT = 0.2
+G_EPOCHS = 20
+G_PATIENCE = 3
+G_BATCH = 1024
+G_LR = 1e-3
+G_SAMPLES_PER_EPOCH = 300_000
+G_POS_FRACTION = 0.2
+
+# ---------------------------------------------------------------------------
+# Ensembling, cascade and reporting
+# ---------------------------------------------------------------------------
+WEIGHT_B = 0.5
+CASCADE_N_GRID = [2000, 5000, 10000, 20000]     # number of stage-1 candidates sent to stage 2
+FUSION_W_GRID = [0.0, 0.25, 0.5, 0.75, 1.0]      # weight of G when combining with stage 1
+FPR_BUDGET = 0.001
+ALERT_BUDGETS = [500, 1000, 2000, 5000]

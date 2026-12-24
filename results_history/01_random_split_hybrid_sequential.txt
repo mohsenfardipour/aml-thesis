@@ -1,0 +1,101 @@
+Final feature count: 21
+Data Prepared!
+  Training Pool:   5,539,239 samples
+  Validation Set:  692,405 samples
+  Test Set:        692,405 samples
+
+Real fraud samples in training pool: 2,852
+Legit samples in training pool:      5,536,387
+
+============================================================
+SYNTHETIC DATA GENERATION & BENCHMARK VALIDATION
+============================================================
+Selected config: k_neighbors=5, factor=1.00 (combined_score=1.1889)
+Generated 20,000 synthetic fraud samples.
+Augmented fraud pool: 2,852 real + 20,000 synthetic = 22,852 total
+Using compute device: cpu
+
+HYBRID SETUP: chunk_size=22,852 legit per stage (243 chunks to cover full legit pool), capped at 40 stages/pass, 4 passes.
+==================================================
+STARTING HYBRID TRAINING (SEQUENTIAL CHUNKING x ENSEMBLE PASSES)
+==================================================
+
+--- Pass 1/4 ---
+  Stage 05/40 | Chunk [91,408:114,260] | Val ROC-AUC: 0.9436
+  Stage 10/40 | Chunk [205,668:228,520] | Val ROC-AUC: 0.9443
+  Stage 15/40 | Chunk [319,928:342,780] | Val ROC-AUC: 0.9459
+  Stage 20/40 | Chunk [434,188:457,040] | Val ROC-AUC: 0.9459
+  Stage 25/40 | Chunk [548,448:571,300] | Val ROC-AUC: 0.9454
+  Stage 30/40 | Chunk [662,708:685,560] | Val ROC-AUC: 0.9463
+  Stage 35/40 | Chunk [776,968:799,820] | Val ROC-AUC: 0.9462
+  Early stopping this pass at stage 36 (no improvement in 8 stages).
+Pass 1 finished. Best stage Val ROC-AUC: 0.9467
+
+--- Pass 2/4 ---
+  Stage 05/40 | Chunk [91,408:114,260] | Val ROC-AUC: 0.9429
+  Stage 10/40 | Chunk [205,668:228,520] | Val ROC-AUC: 0.9421
+  Stage 15/40 | Chunk [319,928:342,780] | Val ROC-AUC: 0.9426
+  Early stopping this pass at stage 19 (no improvement in 8 stages).
+Pass 2 finished. Best stage Val ROC-AUC: 0.9433
+
+--- Pass 3/4 ---
+  Stage 05/40 | Chunk [91,408:114,260] | Val ROC-AUC: 0.9416
+  Stage 10/40 | Chunk [205,668:228,520] | Val ROC-AUC: 0.9429
+  Stage 15/40 | Chunk [319,928:342,780] | Val ROC-AUC: 0.9442
+  Stage 20/40 | Chunk [434,188:457,040] | Val ROC-AUC: 0.9448
+  Stage 25/40 | Chunk [548,448:571,300] | Val ROC-AUC: 0.9448
+  Stage 30/40 | Chunk [662,708:685,560] | Val ROC-AUC: 0.9441
+  Stage 35/40 | Chunk [776,968:799,820] | Val ROC-AUC: 0.9447
+  Early stopping this pass at stage 36 (no improvement in 8 stages).
+Pass 3 finished. Best stage Val ROC-AUC: 0.9451
+
+--- Pass 4/4 ---
+  Stage 05/40 | Chunk [91,408:114,260] | Val ROC-AUC: 0.9419
+  Stage 10/40 | Chunk [205,668:228,520] | Val ROC-AUC: 0.9430
+  Stage 15/40 | Chunk [319,928:342,780] | Val ROC-AUC: 0.9431
+  Stage 20/40 | Chunk [434,188:457,040] | Val ROC-AUC: 0.9438
+  Stage 25/40 | Chunk [548,448:571,300] | Val ROC-AUC: 0.9440
+  Stage 30/40 | Chunk [662,708:685,560] | Val ROC-AUC: 0.9439
+  Stage 35/40 | Chunk [776,968:799,820] | Val ROC-AUC: 0.9444
+  Stage 40/40 | Chunk [891,228:914,080] | Val ROC-AUC: 0.9442
+  Early stopping this pass at stage 40 (no improvement in 8 stages).
+Pass 4 finished. Best stage Val ROC-AUC: 0.9451
+
+Per-pass AUCs -> mean: 0.9451, std: 0.0012
+Hybrid Ensemble (averaged across passes) Validation ROC-AUC: 0.9453
+==================================================
+THRESHOLD CALIBRATION ON VALIDATION SET (HYBRID)
+==================================================
+Best threshold found: 0.8790
+  -> Validation Precision: 0.2927
+  -> Validation Recall:    0.1008
+  -> Validation F1:        0.1500
+
+(Alternative) Recall-favoring threshold (F2-optimal): 0.7613
+  -> Validation Precision: 0.1224
+  -> Validation Recall:    0.1317
+  -> Validation F2:        0.1297
+
+==================================================
+FINAL TEST SET PERFORMANCE - HYBRID (SEQUENTIAL CHUNKING x ENSEMBLE)
+==================================================
+ROC-AUC Score: 0.9528  (threshold-independent)
+
+[Fixed threshold = 0.5]
+  Precision: 0.0030
+  Recall:    0.9466
+  F1-Score:  0.0059
+
+[Calibrated threshold = 0.8790 (F1-optimal on val)]
+  Precision: 0.3243
+  Recall:    0.1348
+  F1-Score:  0.1905
+
+[Calibrated threshold = 0.7613 (F2-optimal on val, recall-favoring)]
+  Precision: 0.1490
+  Recall:    0.1742
+  F1-Score:  0.1606
+
+Confusion Matrix (F1-optimal threshold):
+  TN: 691,949   FP: 100
+  FN: 308   TP: 48

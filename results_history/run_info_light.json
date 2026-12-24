@@ -1,0 +1,48 @@
+{
+  "branch_a_model": "xgboost",
+  "branch_a_features": [
+    "amount_paid_log",
+    "amount_received_log",
+    "payment_format",
+    "receiving_currency",
+    "payment_currency",
+    "from_bank",
+    "to_bank",
+    "hour",
+    "dayofweek",
+    "is_cross_bank",
+    "src_out_degree_log",
+    "dst_in_degree_log",
+    "src_cum_sent_log",
+    "dst_cum_received_log",
+    "src_log_flow_ratio",
+    "dst_log_flow_ratio",
+    "src_fan_out_log",
+    "dst_fan_in_log",
+    "src_txn_count_1h",
+    "time_since_prev_out_log",
+    "pass_through_gap_log",
+    "rule_round_amount",
+    "rule_high_velocity",
+    "rule_fast_pass_through",
+    "rule_fan_out_burst",
+    "rule_cross_currency",
+    "rule_self_transfer",
+    "rule_night"
+  ],
+  "weight_b": 0.5,
+  "latency_a": {
+    "single_txn_latency_ms": 1.387,
+    "batch_txn_per_second": 1092080
+  },
+  "latency_b": {
+    "single_txn_latency_ms": 1.186,
+    "batch_txn_per_second": 54715
+  },
+  "stage_timings_s": {
+    "split": 0.4,
+    "seq_clf": 174.5,
+    "branch_a_tab_xgboost": 11.8
+  },
+  "total_wall_time_s": 389.8
+}

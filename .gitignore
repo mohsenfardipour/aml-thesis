@@ -1,0 +1,17 @@
+# data and generated files: never commit
+*.csv
+!results_history/*.csv
+*.zip
+data/
+feature_cache/
+artifacts*/
+results_v3/
+models_v3/
+*.npy
+*.joblib
+*.pkl
+*.pt
+__pycache__/
+.ipynb_checkpoints/
+venv/
+.venv/

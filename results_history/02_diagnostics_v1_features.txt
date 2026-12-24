@@ -1,0 +1,98 @@
+Feature cache HIT (./feature_cache\feature_df_6ac9bddc6e6ca318bc83d69e74891f81.pkl) -> skipping CSV load + feature engineering.
+Loaded cached feature_df: 6,924,049 rows x 22 columns.
+
+Final feature count: 21
+Fraud samples: 2,852
+Legit samples: 5,536,387
+
+============================================================
+1. INTRA-CLASS DENSITY & SPREAD
+============================================================
+Fraud spread from own centroid  -> mean: 12.7888, std: 19.8130, median: 6.4025
+Legit spread from own centroid  -> mean: 3.3877, std: 2.4102, median: 2.7531
+Fraud-to-legit spread ratio: 3.775 (fraud is MORE diffuse than legit)
+
+============================================================
+2. NEAREST-NEIGHBOR DISTANCE RATIO (fraud-fraud vs fraud-legit)
+============================================================
+Nearest fraud-fraud distance  -> mean: 0.7376, median: 0.3668
+Nearest fraud-legit distance  -> mean: 2.0078, median: 0.3557
+Ratio (fraud-fraud / fraud-legit) -> mean: 1.231, median: 0.885
+>>> 42.7% of fraud points are CLOSER to a legit point than to their nearest fraud neighbor.
+(High percentage here = strong warning sign against SMOTE-style interpolation: a synthetic point on the line between two fraud points can easily fall nearer to legit data than either endpoint.)
+
+============================================================
+3. SUB-CLUSTER STRUCTURE OF FRAUD (multi-modality)
+============================================================
+  k= 2 sub-clusters -> silhouette score: 0.8266
+  k= 3 sub-clusters -> silhouette score: 0.8644
+  k= 4 sub-clusters -> silhouette score: 0.8251
+  k= 5 sub-clusters -> silhouette score: 0.8120
+  k= 6 sub-clusters -> silhouette score: 0.8130
+  k= 8 sub-clusters -> silhouette score: 0.6880
+  k=10 sub-clusters -> silhouette score: 0.4708
+>>> Best-fitting number of fraud sub-clusters (by silhouette): 3 (score=0.8644)
+(A low silhouette score everywhere = fraud has NO clean sub-cluster structure at all -- points are scattered without clear grouping, which is a harder case for both SMOTE and cluster-based validation. A clear peak at some k > 1 = fraud is multi-modal: several distinct behavioral sub-types exist, and interpolating ACROSS sub-types is especially risky.)
+>>> Average fraction of a fraud point's 5 nearest fraud neighbors that belong to a DIFFERENT sub-cluster: 0.002
+(High value = SMOTE-style neighbor-interpolation frequently mixes across sub-types even when picking 'nearby' points, generating synthetic points that blend two different fraud behaviors into one that may represent neither realistically.)
+
+============================================================
+4. LOCAL OUTLIER FACTOR (LOF) WITHIN FRAUD CLASS
+============================================================
+Fraud points flagged as LOCAL OUTLIERS (within the fraud class itself): 9.3%
+LOF score distribution -> mean: 1.245, 90th pct: 1.467, max: 79.289
+(A high percentage means a large share of 'real fraud' points are themselves unusual even relative to OTHER fraud -- interpolating from/through these points produces synthetic samples anchored to unreliable, non-representative real data.)
+
+============================================================
+5. PER-FEATURE CLASS SEPARABILITY (fraud vs legit, AUC per feature)
+============================================================
+Feature                                  AUC   Separability
+Payment Format                        0.1564         0.6871
+from_acct_fraud_rate_so_far           0.6245         0.2490
+Amount Received                       0.6074         0.2148
+To Bank                               0.3937         0.2126
+txn_amount_ratio                      0.6045         0.2091
+from_acct_in_out_ratio                0.5910         0.1821
+from_acct_cum_amount_sent             0.5907         0.1814
+From Bank                             0.4229         0.1542
+to_acct_cum_amount_received           0.4344         0.1313
+to_acct_in_out_ratio                  0.4344         0.1313
+to_acct_in_degree                     0.4349         0.1303
+is_cross_bank                         0.5586         0.1171
+from_acct_txn_count_1h                0.4541         0.0918
+to_acct_fan_in                        0.5353         0.0705
+is_fast_pass_through                  0.5345         0.0691
+to_acct_fraud_rate_so_far             0.5341         0.0682
+from_acct_out_degree                  0.4741         0.0517
+from_acct_fan_out                     0.4912         0.0176
+Receiving Currency                    0.4966         0.0069
+Payment Currency                      0.4970         0.0059
+from_acct_pass_through_gap_hours      0.4981         0.0037
+
+>>> Top 5 most separating features: ['Payment Format', 'from_acct_fraud_rate_so_far', 'Amount Received', 'To Bank', 'txn_amount_ratio']
+>>> Features with near-zero separability (AUC~0.5, likely noise for SMOTE's uniform interpolation): ['from_acct_fan_out', 'Receiving Currency', 'Payment Currency', 'from_acct_pass_through_gap_hours']
+
+============================================================
+6. MANIFOLD DIMENSIONALITY (PCA on fraud vs legit)
+============================================================
+Fraud: 2 principal components explain 90% of variance (out of 21 total features)
+Legit: 12 principal components explain 90% of variance
+(Fewer components needed = the class lies on a lower-dimensional, more structured manifold, which interpolation-based methods can exploit more reliably. If fraud needs almost as many components as the full feature count, it has little linear structure to exploit.)
+
+============================================================
+SUMMARY OF DIAGNOSTICS (bring this back for strategy selection)
+============================================================
+  fraud_spread_mean: 12.788760356167746
+  legit_spread_mean: 3.387732571957863
+  spread_ratio_fraud_to_legit: 3.7750206323921174
+  pct_fraud_closer_to_legit_than_fraud: 42.70687237026648
+  nn_ratio_mean: 1.231234504876505
+  best_k_fraud_subclusters: 3
+  best_k_silhouette: 0.8644008122014852
+  cross_subtype_neighbor_fraction: 0.0015427769985974756
+  pct_fraud_local_outliers: 9.256661991584853
+  lof_score_mean: 1.244819692252774
+  top5_separating_features: ['Payment Format', 'from_acct_fraud_rate_so_far', 'Amount Received', 'To Bank', 'txn_amount_ratio']
+  low_signal_features: ['from_acct_fan_out', 'Receiving Currency', 'Payment Currency', 'from_acct_pass_through_gap_hours']
+  fraud_dims_for_90pct_variance: 2
+  legit_dims_for_90pct_variance: 12

@@ -1,0 +1,64 @@
+# AML detection on IBM AMLworld (PhD project)
+
+Light two-stage detector of laundering transactions, extremely imbalanced data, CPU only.
+Current code: `aml_v3/`. Everything in `legacy/` is history: read it, do not extend it.
+
+Owner: Mohsen, PhD student (IUST), beginner programmer, writes in Persian. Reply in Persian,
+explain commands step by step, and keep code and comments in simple English.
+
+## Status
+- Stage 1, branches A and B: evaluated on the real data (light v2, 5 seeds). See `docs/RESULTS.md`.
+- Branch H, branch G and the cascade: implemented, and pass a smoke test on made-up data.
+  **No result on real data is on record.** Never quote numbers for them until a run exists.
+- Synthetic-data part of the thesis: only legacy scripts, on the old random split.
+
+## Run (Windows, Anaconda, no GPU)
+```
+pip install -r aml_v3/requirements.txt
+python tests/run_checks.py        # about 1 minute, made-up data, run after every code change
+cd aml_v3
+python run_v3.py                  # or in Jupyter: import run_v3; run_v3.main()
+```
+Set `CSV_PATH` in `aml_v3/config.py` first. It has been both `C:\Users\user\AML\aml\LI-Small_Trans.csv`
+and `C:\Users\user\Downloads\LI-Small_Trans.csv`; check which exists. The CSV is not in this folder.
+
+## Rules that must not be broken
+1. No feature may use labels of other transactions. `src/dst_fraud_rate_so_far` are still built
+   (`LABEL_HISTORY_COLS`) but must stay out of every model.
+2. Tabular and sequence features use only the current and earlier transactions.
+   Branch G is the documented exception: it is a batch review and sees its whole window.
+3. Split by time, never randomly.
+4. Every choice (epochs, stage-1 set, N, w, threshold) is made on validation. Test is for reporting only.
+5. Metrics are computed on the true class distribution. Main ones: PR-AUC and Recall@K, not ROC-AUC, not F1 at 0.5.
+6. Report mean and std over seeds, not the best seed.
+7. Never compare random-split numbers with time-split numbers.
+
+## Module map (`aml_v3/`)
+| File | Role |
+| --- | --- |
+| `config.py` | all settings |
+| `data_features.py` | one chronological pass over all rows, 28 tabular features, feature cache, time split |
+| `tabular_models.py` | A: XGBoost, 150 fixed trees |
+| `sequence_models.py` | B: 1D-CNN-LSTM on the source account's last 16 transactions; H: B's encoder + tabular sub-network |
+| `graph_features.py` | G: SIGN-style precomputed 1-2 hop statistics, 2- and 3-cycle counts |
+| `graph_model.py` | G: MLP on those features |
+| `evaluation.py` | ranks, metrics, fusion, cascade, validation grid |
+| `run_v3.py` | cached stages, selection on validation, final report |
+
+Cascade score of the top-N stage-1 candidates: `1 + (1-w)*q1 + w*qG`; all others keep `q1`.
+
+## Traps
+- **Stale cache.** Stage names in `artifacts/` do not include `TRAIN_FRAC`, `VAL_FRAC`, `LEGIT_TRAIN_SAMPLE`,
+  `SEED`, `SEQ_LEN`, learning rates, focal-loss or `G_HIDDEN` settings. After changing one of these the old
+  result is loaded silently. Until this is fixed, use a new `ARTIFACT_DIR` for each such change.
+- **pandas 3.** Timestamps used to come out 1000x too small with no error, which broke all time features.
+  Fixed in `aml_v3/data_features.py` in this package; the copies in `legacy/` still have the bug.
+- **Account identity** is bank code + account number, not the account number alone.
+- `'id' in column_name` also matches "Amount P**aid**". The legacy scripts dropped that column this way.
+- `groupby().rolling()` returns rows in group order. Assigning `.to_numpy()` back scrambles them (legacy scripts).
+- `val` and `test` graph feature files are about 1 GB each; keep them memory-mapped.
+- `PREVIOUS` in `run_v3.py` holds LI-Small, 70/15/15 results. It is meaningless for another split or dataset.
+
+## Next work
+Ordered list in `docs/NEXT_STEPS.md`. Path so far in `docs/DEVELOPMENT_HISTORY.md`.
+Thesis method text (Persian, the specification) in `docs/THESIS_METHOD_FA.md`.

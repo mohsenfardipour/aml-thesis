@@ -1,0 +1,137 @@
+Seeds: [42, 100, 255, 7, 2024]
+Feature cache MISS -> building features (one-time cost)
+Loading CSV ...
+Computing sequential account features (one pass over all rows) ...
+Features built in 170.8 s: 6,924,049 rows, 705,907 accounts
+
+Time-based split:
+  train        4,846,834 rows |  2,231 laundering (0.046%)
+  validation   1,038,607 rows |    583 laundering (0.056%)
+  test         1,038,608 rows |    751 laundering (0.072%)
+
+[stage split] running ...
+[stage split] done in 0 s
+Training subsample: 302,231 rows (2,231 laundering)
+
+[stage seq_clf_seed42_esfull_ep10_p3] running ...
+  [seq clf] epoch 1/10 | focal loss 0.0259 | early-stop PR-AUC 0.0379
+  [seq clf] epoch 2/10 | focal loss 0.0197 | early-stop PR-AUC 0.0579
+  [seq clf] epoch 3/10 | focal loss 0.0190 | early-stop PR-AUC 0.0801
+  [seq clf] epoch 4/10 | focal loss 0.0180 | early-stop PR-AUC 0.0880
+  [seq clf] epoch 5/10 | focal loss 0.0173 | early-stop PR-AUC 0.0796
+  [seq clf] epoch 6/10 | focal loss 0.0170 | early-stop PR-AUC 0.0982
+  [seq clf] epoch 7/10 | focal loss 0.0167 | early-stop PR-AUC 0.1089
+  [seq clf] epoch 8/10 | focal loss 0.0162 | early-stop PR-AUC 0.0928
+  [seq clf] epoch 9/10 | focal loss 0.0158 | early-stop PR-AUC 0.1067
+  [seq clf] epoch 10/10 | focal loss 0.0156 | early-stop PR-AUC 0.1048
+[stage seq_clf_seed42_esfull_ep10_p3] done in 364 s
+
+[stage seq_clf_seed100_esfull_ep10_p3] running ...
+  [seq clf] epoch 1/10 | focal loss 0.0262 | early-stop PR-AUC 0.0606
+  [seq clf] epoch 2/10 | focal loss 0.0194 | early-stop PR-AUC 0.0826
+  [seq clf] epoch 3/10 | focal loss 0.0181 | early-stop PR-AUC 0.0895
+  [seq clf] epoch 4/10 | focal loss 0.0174 | early-stop PR-AUC 0.0932
+  [seq clf] epoch 5/10 | focal loss 0.0168 | early-stop PR-AUC 0.0987
+  [seq clf] epoch 6/10 | focal loss 0.0163 | early-stop PR-AUC 0.0967
+  [seq clf] epoch 7/10 | focal loss 0.0160 | early-stop PR-AUC 0.1028
+  [seq clf] epoch 8/10 | focal loss 0.0157 | early-stop PR-AUC 0.0760
+  [seq clf] epoch 9/10 | focal loss 0.0156 | early-stop PR-AUC 0.1148
+  [seq clf] epoch 10/10 | focal loss 0.0150 | early-stop PR-AUC 0.1138
+[stage seq_clf_seed100_esfull_ep10_p3] done in 334 s
+
+[stage seq_clf_seed255_esfull_ep10_p3] running ...
+  [seq clf] epoch 1/10 | focal loss 0.0264 | early-stop PR-AUC 0.0384
+  [seq clf] epoch 2/10 | focal loss 0.0196 | early-stop PR-AUC 0.0505
+  [seq clf] epoch 3/10 | focal loss 0.0190 | early-stop PR-AUC 0.0704
+  [seq clf] epoch 4/10 | focal loss 0.0181 | early-stop PR-AUC 0.0811
+  [seq clf] epoch 5/10 | focal loss 0.0175 | early-stop PR-AUC 0.0927
+  [seq clf] epoch 6/10 | focal loss 0.0166 | early-stop PR-AUC 0.0994
+  [seq clf] epoch 7/10 | focal loss 0.0161 | early-stop PR-AUC 0.1052
+  [seq clf] epoch 8/10 | focal loss 0.0157 | early-stop PR-AUC 0.1122
+  [seq clf] epoch 9/10 | focal loss 0.0158 | early-stop PR-AUC 0.0385
+  [seq clf] epoch 10/10 | focal loss 0.0154 | early-stop PR-AUC 0.1083
+[stage seq_clf_seed255_esfull_ep10_p3] done in 336 s
+
+[stage seq_clf_seed7_esfull_ep10_p3] running ...
+  [seq clf] epoch 1/10 | focal loss 0.0265 | early-stop PR-AUC 0.0611
+  [seq clf] epoch 2/10 | focal loss 0.0194 | early-stop PR-AUC 0.0720
+  [seq clf] epoch 3/10 | focal loss 0.0184 | early-stop PR-AUC 0.0871
+  [seq clf] epoch 4/10 | focal loss 0.0176 | early-stop PR-AUC 0.0798
+  [seq clf] epoch 5/10 | focal loss 0.0170 | early-stop PR-AUC 0.0960
+  [seq clf] epoch 6/10 | focal loss 0.0163 | early-stop PR-AUC 0.0787
+  [seq clf] epoch 7/10 | focal loss 0.0158 | early-stop PR-AUC 0.1068
+  [seq clf] epoch 8/10 | focal loss 0.0156 | early-stop PR-AUC 0.1072
+  [seq clf] epoch 9/10 | focal loss 0.0152 | early-stop PR-AUC 0.1175
+  [seq clf] epoch 10/10 | focal loss 0.0149 | early-stop PR-AUC 0.1188
+[stage seq_clf_seed7_esfull_ep10_p3] done in 336 s
+
+[stage seq_clf_seed2024_esfull_ep10_p3] running ...
+  [seq clf] epoch 1/10 | focal loss 0.0265 | early-stop PR-AUC 0.0601
+  [seq clf] epoch 2/10 | focal loss 0.0191 | early-stop PR-AUC 0.0678
+  [seq clf] epoch 3/10 | focal loss 0.0181 | early-stop PR-AUC 0.0885
+  [seq clf] epoch 4/10 | focal loss 0.0176 | early-stop PR-AUC 0.1157
+  [seq clf] epoch 5/10 | focal loss 0.0169 | early-stop PR-AUC 0.1194
+  [seq clf] epoch 6/10 | focal loss 0.0163 | early-stop PR-AUC 0.1232
+  [seq clf] epoch 7/10 | focal loss 0.0159 | early-stop PR-AUC 0.1207
+  [seq clf] epoch 8/10 | focal loss 0.0155 | early-stop PR-AUC 0.1268
+  [seq clf] epoch 9/10 | focal loss 0.0154 | early-stop PR-AUC 0.1258
+  [seq clf] epoch 10/10 | focal loss 0.0149 | early-stop PR-AUC 0.1187
+[stage seq_clf_seed2024_esfull_ep10_p3] done in 333 s
+
+[stage branch_a_xgboost_seed42_esfull] running ...
+  Branch A (XGBoost): best iteration 140
+[stage branch_a_xgboost_seed42_esfull] done in 57 s
+
+[stage branch_a_xgboost_seed100_esfull] running ...
+  Branch A (XGBoost): best iteration 81
+[stage branch_a_xgboost_seed100_esfull] done in 39 s
+
+[stage branch_a_xgboost_seed255_esfull] running ...
+  Branch A (XGBoost): best iteration 79
+[stage branch_a_xgboost_seed255_esfull] done in 37 s
+
+[stage branch_a_xgboost_seed7_esfull] running ...
+  Branch A (XGBoost): best iteration 94
+[stage branch_a_xgboost_seed7_esfull] done in 42 s
+
+[stage branch_a_xgboost_seed2024_esfull] running ...
+  Branch A (XGBoost): best iteration 7
+[stage branch_a_xgboost_seed2024_esfull] done in 15 s
+
+==========================================================================================
+(1) PER-SEED TEST RESULTS (each row = one independent single-seed model)
+==========================================================================================
+ seed  A_pr_auc  B_pr_auc  ens_pr_auc  ens_recall@1000  ens_f1_at_budget
+   42    0.1989    0.1681      0.2375           0.2889            0.2032
+  100    0.1938    0.1910      0.2170           0.2810            0.2146
+  255    0.2026    0.1983      0.2235           0.2770            0.2123
+    7    0.2051    0.2272      0.2464           0.2850            0.2213
+ 2024    0.1079    0.2197      0.1290           0.1558            0.1686
+
+mean +/- std over seeds:
+  A_pr_auc           0.1817 +/- 0.0414
+  B_pr_auc           0.2009 +/- 0.0236
+  ens_pr_auc         0.2107 +/- 0.0471
+  ens_recall@1000    0.2575 +/- 0.0570
+  ens_f1_at_budget   0.2040 +/- 0.0208
+
+==========================================================================================
+(2) SEED-ENSEMBLE TEST RESULTS (decision columns: FPR budget 0.001 chosen on validation)
+==========================================================================================
+                      model  roc_auc  pr_auc  recall@500  recall@1000  precision@1000  recall@5000  at_fpr_budget_recall  at_fpr_budget_precision  at_fpr_budget_f1
+ A: XGBoost, 5-seed average   0.9729  0.1395      0.1265       0.1611          0.1210       0.4154                0.2410                   0.1225            0.1624
+B: CNN-LSTM, 5-seed average   0.9623  0.2198      0.2330       0.2783          0.2090       0.4634                0.3369                   0.1341            0.1918
+Ensemble A+B (5 seeds each)   0.9727  0.1759      0.1851       0.2690          0.2020       0.4780                0.3329                   0.1598            0.2160
+
+Comparison with earlier single-seed runs (same time split, same test set):
+                        model  pr_auc  recall@1000
+             v2 seed ensemble  0.1759       0.2690
+v2 single-seed mean (5 seeds)  0.2107       0.2575
+    light v1, run 1: ensemble  0.2531       0.3009
+    light v1, run 2: ensemble  0.2309       0.2929
+      full multi-view: hybrid  0.2300       0.2770
+
+Latency per model  A: {'single_txn_latency_ms': 1.09, 'batch_txn_per_second': 1086789} | B: {'single_txn_latency_ms': 1.037, 'batch_txn_per_second': 66736}
+(the seed ensemble runs 5 models per branch: multiply single-transaction latency accordingly)
+Stage timings (s): {'split': 0.4, 'seq_clf_seed42_esfull_ep10_p3': 363.7, 'seq_clf_seed100_esfull_ep10_p3': 334.1, 'seq_clf_seed255_esfull_ep10_p3': 336.2, 'seq_clf_seed7_esfull_ep10_p3': 335.9, 'seq_clf_seed2024_esfull_ep10_p3': 333.2, 'branch_a_xgboost_seed42_esfull': 57.4, 'branch_a_xgboost_seed100_esfull': 38.9, 'branch_a_xgboost_seed255_esfull': 37.2, 'branch_a_xgboost_seed7_esfull': 42.4, 'branch_a_xgboost_seed2024_esfull': 15.2}
+Total wall time this run: 2112.5 s

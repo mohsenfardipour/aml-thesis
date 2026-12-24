@@ -1,0 +1,68 @@
+Feature cache MISS -> building features (one-time cost)
+Loading CSV ...
+Computing sequential account features (one pass over all rows) ...
+Features built in 170.8 s: 6,924,049 rows, 705,907 accounts
+
+Time-based split:
+  train        4,846,834 rows |  2,231 laundering (0.046%)
+  validation   1,038,607 rows |    583 laundering (0.056%)
+  test         1,038,608 rows |    751 laundering (0.072%)
+
+[stage split] running ...
+[stage split] done in 0 s
+Training subsample: 302,231 rows (2,231 laundering)
+
+[stage seq_clf] running ...
+  [seq clf] epoch 1/8 | focal loss 0.0282 | early-stop PR-AUC 0.2366
+  [seq clf] epoch 2/8 | focal loss 0.0195 | early-stop PR-AUC 0.2728
+  [seq clf] epoch 3/8 | focal loss 0.0187 | early-stop PR-AUC 0.2828
+  [seq clf] epoch 4/8 | focal loss 0.0175 | early-stop PR-AUC 0.2934
+  [seq clf] epoch 5/8 | focal loss 0.0168 | early-stop PR-AUC 0.3166
+  [seq clf] epoch 6/8 | focal loss 0.0165 | early-stop PR-AUC 0.3097
+  [seq clf] epoch 7/8 | focal loss 0.0159 | early-stop PR-AUC 0.3030
+  Branch B latency: {'single_txn_latency_ms': 1.186, 'batch_txn_per_second': 54715}
+[stage seq_clf] done in 174 s
+
+[stage branch_a_tab_xgboost] running ...
+  Branch A (XGBoost): best iteration 140
+  Branch A latency: {'single_txn_latency_ms': 1.387, 'batch_txn_per_second': 1092080}
+[stage branch_a_tab_xgboost] done in 12 s
+Branch A features (28): ['amount_paid_log', 'amount_received_log', 'payment_format', 'receiving_currency', 'payment_currency', 'from_bank', 'to_bank', 'hour', 'dayofweek', 'is_cross_bank', 'src_out_degree_log', 'dst_in_degree_log', 'src_cum_sent_log', 'dst_cum_received_log', 'src_log_flow_ratio', 'dst_log_flow_ratio', 'src_fan_out_log', 'dst_fan_in_log', 'src_txn_count_1h', 'time_since_prev_out_log', 'pass_through_gap_log', 'rule_round_amount', 'rule_high_velocity', 'rule_fast_pass_through', 'rule_fan_out_burst', 'rule_cross_currency', 'rule_self_transfer', 'rule_night']
+
+Rank-average weight check on VALIDATION (information only; WEIGHT_B from config is used):
+  weight_B=0.00 -> validation PR-AUC 0.1370
+  weight_B=0.25 -> validation PR-AUC 0.1496
+  weight_B=0.50 -> validation PR-AUC 0.1495
+  weight_B=0.75 -> validation PR-AUC 0.1477
+  weight_B=1.00 -> validation PR-AUC 0.0990
+
+====================================================================================================
+TEST RESULTS - LIGHT PIPELINE (decision columns: FPR budget 0.001, threshold chosen on validation)
+====================================================================================================
+                           model  roc_auc  pr_auc  recall@1000  precision@1000  at_fpr_budget_recall  at_fpr_budget_precision  at_fpr_budget_fpr  at_fpr_budget_alerts
+              A: tabular xgboost   0.9742  0.1989       0.2597          0.1950                0.3156                   0.1374             0.0014                  1725
+                     B: CNN-LSTM   0.9629  0.1978       0.2810          0.2110                0.3196                   0.1244             0.0016                  1930
+Ensemble A+B (rank avg, w_B=0.5)   0.9730  0.2531       0.3009          0.2260                0.3648                   0.1546             0.0014                  1772
+
+Recall / precision by investigation budget (top-K alerts on test):
+                           model  recall@500  precision@500  recall@1000  precision@1000  recall@2000  precision@2000  recall@5000  precision@5000
+              A: tabular xgboost       0.197          0.296        0.260           0.195        0.341           0.128        0.450           0.068
+                     B: CNN-LSTM       0.246          0.370        0.281           0.211        0.322           0.121        0.443           0.067
+Ensemble A+B (rank avg, w_B=0.5)       0.238          0.358        0.301           0.226        0.372           0.140        0.505           0.076
+
+Comparison with the full multi-view run (same time split, same test set):
+                                  model  roc_auc  pr_auc  recall@1000  precision@1000
+              light: A: tabular xgboost   0.9742  0.1989       0.2597          0.1950
+                     light: B: CNN-LSTM   0.9629  0.1978       0.2810          0.2110
+light: Ensemble A+B (rank avg, w_B=0.5)   0.9730  0.2531       0.3009          0.2260
+               full: hybrid A(+graph)+B   0.9719  0.2300       0.2770          0.2080
+                full: branch B CNN-LSTM   0.9644  0.2202       0.2903          0.2180
+             full: branch A XGB + graph   0.9685  0.1624       0.2210          0.1660
+               full: tier 1 RF+AdaBoost   0.9599  0.0965       0.1518          0.1140
+                  full: tier 2 stacking   0.9397  0.0593       0.1345          0.1010
+
+Latency  A: {'single_txn_latency_ms': 1.387, 'batch_txn_per_second': 1092080}
+         B: {'single_txn_latency_ms': 1.186, 'batch_txn_per_second': 54715}
+Stage timings (s): {'split': 0.4, 'seq_clf': 174.5, 'branch_a_tab_xgboost': 11.8} | total wall time this run: 389.8 s
+
+Saved results to C:\Users\user\AML\AML_Light\results_light and models to C:\Users\user\AML\AML_Light\models_light

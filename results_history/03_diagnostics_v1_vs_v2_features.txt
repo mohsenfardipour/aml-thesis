@@ -1,0 +1,152 @@
+V2 features cached to ./feature_cache\feature_df_4e12bb4ddb109067c4c6c26b5e32c07e.pkl
+V2 feature_df: 6,924,049 rows x 22 columns
+
+######################################################################
+# DIAGNOSTICS: V1 (BEFORE fix) - all features
+######################################################################
+Features used (21): ['From Bank', 'To Bank', 'Amount Received', 'Receiving Currency', 'Payment Currency', 'Payment Format', 'from_acct_out_degree', 'to_acct_in_degree', 'from_acct_cum_amount_sent', 'to_acct_cum_amount_received', 'from_acct_in_out_ratio', 'to_acct_in_out_ratio', 'txn_amount_ratio', 'from_acct_fraud_rate_so_far', 'to_acct_fraud_rate_so_far', 'is_cross_bank', 'from_acct_txn_count_1h', 'from_acct_fan_out', 'to_acct_fan_in', 'from_acct_pass_through_gap_hours', 'is_fast_pass_through']
+
+[1] Spread
+  fraud spread mean/median: 12.7887 / 6.4024
+  legit spread mean:        3.3877
+  spread ratio (mean / median): 3.775 / 2.326
+  share of total fraud variance from the most extreme 1% of fraud points: 28.0%
+
+[2] Overlap (nearest-neighbor search against 5,536,387 legit points -- may take a while)...
+  nearest fraud-fraud distance median: 0.3668
+  nearest fraud-legit distance median: 0.0606
+  >>> fraud points CLOSER to a legit point than to nearest fraud: 90.4%
+  >>> fraud points with a (near-)IDENTICAL legit feature vector (dist < 1e-3): 0.0%
+
+[3] Sub-cluster structure
+  k= 2 -> silhouette 0.8266
+  k= 3 -> silhouette 0.8644
+  k= 4 -> silhouette 0.8251
+  k= 5 -> silhouette 0.8120
+  k= 6 -> silhouette 0.8130
+  k= 8 -> silhouette 0.6880
+  k=10 -> silhouette 0.4708
+  >>> best k = 3 (silhouette 0.8644)
+  >>> sub-cluster SIZES: [2611, 145, 96]  (largest = 91.5% of fraud)
+  cross-subtype neighbor fraction: 0.0015
+
+[4] LOF: 9.3% of fraud flagged as local outliers (max LOF 79.29)
+
+[5] Per-feature separability
+  top 5: ['Payment Format', 'from_acct_fraud_rate_so_far', 'Amount Received', 'To Bank', 'from_acct_cum_amount_sent']
+
+[6] PCA dims for 90% variance -> fraud: 2, legit: 12 (of 21 features)
+
+######################################################################
+# DIAGNOSTICS: V2 (AFTER fix) - all features
+######################################################################
+Features used (21): ['From Bank', 'To Bank', 'Amount Received', 'Receiving Currency', 'Payment Currency', 'Payment Format', 'from_acct_out_degree', 'to_acct_in_degree', 'from_acct_cum_amount_sent', 'to_acct_cum_amount_received', 'txn_amount_ratio', 'from_acct_fraud_rate_so_far', 'to_acct_fraud_rate_so_far', 'is_cross_bank', 'from_acct_txn_count_1h', 'from_acct_fan_out', 'to_acct_fan_in', 'from_acct_pass_through_gap_hours', 'is_fast_pass_through', 'from_acct_log_flow_ratio', 'to_acct_log_flow_ratio']
+
+[1] Spread
+  fraud spread mean/median: 13.0296 / 7.0293
+  legit spread mean:        4.0703
+  spread ratio (mean / median): 3.201 / 2.008
+  share of total fraud variance from the most extreme 1% of fraud points: 27.0%
+
+[2] Overlap (nearest-neighbor search against 5,536,387 legit points -- may take a while)...
+  nearest fraud-fraud distance median: 1.3704
+  nearest fraud-legit distance median: 0.7625
+  >>> fraud points CLOSER to a legit point than to nearest fraud: 88.5%
+  >>> fraud points with a (near-)IDENTICAL legit feature vector (dist < 1e-3): 0.0%
+
+[3] Sub-cluster structure
+  k= 2 -> silhouette 0.8174
+  k= 3 -> silhouette 0.8547
+  k= 4 -> silhouette 0.8097
+  k= 5 -> silhouette 0.7946
+  k= 6 -> silhouette 0.7900
+  k= 8 -> silhouette 0.3892
+  k=10 -> silhouette 0.3973
+  >>> best k = 3 (silhouette 0.8547)
+  >>> sub-cluster SIZES: [2611, 145, 96]  (largest = 91.5% of fraud)
+  cross-subtype neighbor fraction: 0.0017
+
+[4] LOF: 4.0% of fraud flagged as local outliers (max LOF 6.62)
+
+[5] Per-feature separability
+  Feature                                  AUC   Separability
+  Payment Format                        0.1564         0.6871
+  from_acct_fraud_rate_so_far           0.6245         0.2490
+  Amount Received                       0.6074         0.2148
+  To Bank                               0.3937         0.2126
+  from_acct_cum_amount_sent             0.5907         0.1814
+  From Bank                             0.4229         0.1542
+  to_acct_cum_amount_received           0.4344         0.1313
+  to_acct_in_degree                     0.4349         0.1303
+  is_cross_bank                         0.5586         0.1171
+  from_acct_txn_count_1h                0.4541         0.0918
+  from_acct_log_flow_ratio              0.4587         0.0826
+  to_acct_log_flow_ratio                0.4602         0.0796
+  to_acct_fan_in                        0.5353         0.0705
+  is_fast_pass_through                  0.5345         0.0691
+  to_acct_fraud_rate_so_far             0.5341         0.0682
+  from_acct_out_degree                  0.4741         0.0517
+  txn_amount_ratio                      0.5193         0.0386
+  from_acct_fan_out                     0.4912         0.0176
+  Receiving Currency                    0.4966         0.0069
+  Payment Currency                      0.4970         0.0059
+  from_acct_pass_through_gap_hours      0.4981         0.0037
+
+[6] PCA dims for 90% variance -> fraud: 2, legit: 13 (of 21 features)
+
+######################################################################
+# DIAGNOSTICS: V2 (AFTER fix) - numeric only (no categorical/binary)
+######################################################################
+Features used (14): ['Amount Received', 'from_acct_out_degree', 'to_acct_in_degree', 'from_acct_cum_amount_sent', 'to_acct_cum_amount_received', 'txn_amount_ratio', 'from_acct_fraud_rate_so_far', 'to_acct_fraud_rate_so_far', 'from_acct_txn_count_1h', 'from_acct_fan_out', 'to_acct_fan_in', 'from_acct_pass_through_gap_hours', 'from_acct_log_flow_ratio', 'to_acct_log_flow_ratio']
+
+[1] Spread
+  fraud spread mean/median: 12.6377 / 6.5634
+  legit spread mean:        3.0651
+  spread ratio (mean / median): 4.123 / 2.673
+  share of total fraud variance from the most extreme 1% of fraud points: 27.3%
+
+[2] Overlap (nearest-neighbor search against 5,536,387 legit points -- may take a while)...
+  nearest fraud-fraud distance median: 0.9153
+  nearest fraud-legit distance median: 0.4338
+  >>> fraud points CLOSER to a legit point than to nearest fraud: 92.2%
+  >>> fraud points with a (near-)IDENTICAL legit feature vector (dist < 1e-3): 0.1%
+
+[3] Sub-cluster structure
+  k= 2 -> silhouette 0.8302
+  k= 3 -> silhouette 0.8682
+  k= 4 -> silhouette 0.8308
+  k= 5 -> silhouette 0.8177
+  k= 6 -> silhouette 0.8147
+  k= 8 -> silhouette 0.4564
+  k=10 -> silhouette 0.4609
+  >>> best k = 3 (silhouette 0.8682)
+  >>> sub-cluster SIZES: [2611, 145, 96]  (largest = 91.5% of fraud)
+  cross-subtype neighbor fraction: 0.0015
+
+[4] LOF: 3.6% of fraud flagged as local outliers (max LOF 6.98)
+
+[5] Per-feature separability
+  top 5: ['from_acct_fraud_rate_so_far', 'Amount Received', 'from_acct_cum_amount_sent', 'to_acct_cum_amount_received', 'to_acct_in_degree']
+
+[6] PCA dims for 90% variance -> fraud: 2, legit: 9 (of 14 features)
+
+======================================================================
+BEFORE vs AFTER COMPARISON (bring this table back)
+======================================================================
+                                          v1_all           v2_all  v2_numeric_only
+n_features                                    21               21               14
+spread_ratio_mean                       3.775006         3.201178         4.123076
+spread_ratio_median                     2.325502         2.007888         2.672879
+top1pct_fraud_variance_share            0.280217         0.270177         0.273084
+pct_fraud_closer_to_legit               90.42777        88.534362        92.180926
+pct_fraud_with_identical_legit          0.035063              0.0         0.070126
+nn_ratio_median                         4.823351         1.745014         2.069961
+best_k                                         3                3                3
+best_k_silhouette                       0.864401         0.854659         0.868204
+largest_cluster_share                   0.915498         0.915498         0.915498
+cluster_sizes                    [2611, 145, 96]  [2611, 145, 96]  [2611, 145, 96]
+cross_subtype_neighbor_fraction         0.001543         0.001683         0.001473
+pct_fraud_local_outliers                9.256662         4.032258         3.646564
+lof_max                                79.288765         6.616261         6.980344
+fraud_dims_90pct                               2                2                2
+legit_dims_90pct                              12               13                9

@@ -1,0 +1,362 @@
+# Sequential Chunk Estimator
+print("=" * 50)
+print("PREPARATION FOR SEQUENTIAL BALANCED TRAINING")
+print("=" * 50)
+
+print(f"Fixed Minority Class (Laundering): {fraud_count:,} samples")
+
+print("\nChunk Options for Majority Class:")
+for ratio in [1, 2, 5]: # 1:1, 1:2, or 1:5 balance in each chunk
+    chunk_size = fraud_count * ratio
+    num_chunks = int(np.ceil(legit_count / chunk_size))
+    print(f"• For a 1:{ratio} (Fraud:Legit) ratio per batch:")
+    print(f"  - Each training chunk needs {chunk_size:,} legitimate transactions")
+    print(f"  - Total sequential training steps/stages required: {num_chunks} stages\n")
+==================================================
+PREPARATION FOR SEQUENTIAL BALANCED TRAINING
+==================================================
+Fixed Minority Class (Laundering): 5,177 samples
+
+Chunk Options for Majority Class:
+• For a 1:1 (Fraud:Legit) ratio per batch:
+  - Each training chunk needs 5,177 legitimate transactions
+  - Total sequential training steps/stages required: 980 stages
+
+• For a 1:2 (Fraud:Legit) ratio per batch:
+  - Each training chunk needs 10,354 legitimate transactions
+  - Total sequential training steps/stages required: 490 stages
+
+• For a 1:5 (Fraud:Legit) ratio per batch:
+  - Each training chunk needs 25,885 legitimate transactions
+  - Total sequential training steps/stages required: 196 stages
+
+import os
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from torch.utils.data import DataLoader, TensorDataset
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler, LabelEncoder
+from sklearn.metrics import roc_auc_score, precision_recall_fscore_support
+
+# 1. Load Data
+file_path = r"C:\Users\user\Downloads\LI-Small_Trans.csv"
+print("Loading dataset...")
+df = pd.read_csv(file_path, low_memory=False)
+
+# Identify target column dynamically
+target_col = 'Is Laundering' if 'Is Laundering' in df.columns else 'isLaundering'
+
+# 2. Basic Feature Engineering & Cleaning
+# Drop ID/Text columns that won't generalize directly as numerical features
+drop_cols = [c for c in df.columns if 'account' in c.lower() or 'name' in c.lower() or 'id' in c.lower()]
+feature_df = df.drop(columns=drop_cols, errors='ignore').copy()
+
+# Encode any remaining categorical columns
+for col in feature_df.select_dtypes(include=['object']).columns:
+    if col != target_col:
+        feature_df[col] = LabelEncoder().fit_transform(feature_df[col].astype(str))
+
+# Handle potential missing values
+feature_df = feature_df.fillna(0)
+
+X = feature_df.drop(columns=[target_col]).values
+y = feature_df[target_col].values.astype(np.float32)
+
+# 3. Global Train/Val/Test Split (80% Train, 10% Val, 10% Test)
+X_train_raw, X_temp, y_train_raw, y_temp = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+X_val_raw, X_test_raw, y_val, y_test = train_test_split(X_temp, y_temp, test_size=0.5, random_state=42, stratify=y_temp)
+
+# Normalize features
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train_raw)
+X_val_scaled = scaler.transform(X_val_raw)
+X_test_scaled = scaler.transform(X_test_raw)
+
+print(f"✓ Data Prepared!")
+print(f"  Training Pool:   {len(X_train_scaled):,} samples")
+print(f"  Validation Set:  {len(X_val_scaled):,} samples (Used for Early Stopping)")
+print(f"  Test Set:        {len(X_test_scaled):,} samples (Unbalanced evaluation)")
+Loading dataset...
+✓ Data Prepared!
+  Training Pool:   5,539,239 samples
+  Validation Set:  692,405 samples (Used for Early Stopping)
+  Test Set:        692,405 samples (Unbalanced evaluation)
+
+class AMLDetectionModel(nn.Module):
+    def __init__(self, input_dim):
+        super(AMLDetectionModel, self).__init__()
+        self.network = nn.Sequential(
+            nn.Linear(input_dim, 64),
+            nn.BatchNorm1d(64),
+            nn.ReLU(),
+            nn.Dropout(0.3),
+            
+            nn.Linear(64, 32),
+            nn.BatchNorm1d(32),
+            nn.ReLU(),
+            nn.Dropout(0.2),
+            
+            nn.Linear(32, 1) # Output raw logits
+        )
+        
+    def forward(self, x):
+        return self.network(x)
+
+# Hardware setup
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print(f"Using compute device: {device}")
+Using compute device: cpu
+
+# 1. Separate Majority (Legit = 0) and Minority (Fraud = 1) from Training Pool
+legit_mask = (y_train_raw == 0)
+fraud_mask = (y_train_raw == 1)
+
+X_legit = X_train_scaled[legit_mask]
+y_legit = y_train_raw[legit_mask]
+
+X_fraud = X_train_scaled[fraud_mask]
+y_fraud = y_train_raw[fraud_mask]
+
+num_fraud = len(X_fraud)
+num_legit = len(X_legit)
+
+print("=" * 50)
+print("BALANCED CHUNK GENERATION")
+print("=" * 50)
+print(f"Fixed Minority Samples (Fraud):  {num_fraud:,}")
+print(f"Total Majority Samples (Legit):   {num_legit:,}")
+
+# Set subset size equal to minority size for 1:1 balance per stage
+chunk_size = num_fraud
+num_chunks = int(np.ceil(num_legit / chunk_size))
+
+print(f"-> Splitting majority class into {num_chunks} sequential chunks of {chunk_size:,} samples each.\n")
+
+# Prepare PyTorch Tensors for Validation
+X_val_tensor = torch.tensor(X_val_scaled, dtype=torch.float32).to(device)
+y_val_tensor = torch.tensor(y_val, dtype=torch.float32).unsqueeze(1).to(device)
+
+# Initialize Model & Weights Directory
+input_dim = X_train_scaled.shape[1]
+model = AMLDetectionModel(input_dim).to(device)
+criterion = nn.BCEWithLogitsLoss()
+
+os.makedirs("./model_checkpoints", exist_ok=True)
+best_val_auc = 0.0
+patience = 5  # Stop if validation ROC-AUC degrades across sequential chunks
+patience_counter = 0
+
+# Shuffle majority indices once prior to chunking
+shuffle_idx = np.random.permutation(num_legit)
+X_legit_shuffled = X_legit[shuffle_idx]
+
+print("=" * 50)
+print("STARTING SEQUENTIAL BALANCED FINE-TUNING")
+print("=" * 50)
+
+for chunk_idx in range(num_chunks):
+    # Slice the current subset of majority class
+    start_i = chunk_idx * chunk_size
+    end_i = min((chunk_idx + 1) * chunk_size, num_legit)
+    
+    X_legit_chunk = X_legit_shuffled[start_i:end_i]
+    y_legit_chunk = y_legit[start_i:end_i]
+    
+    # Combine fixed minority + current majority chunk (1:1 balance)
+    X_chunk_combined = np.vstack([X_fraud, X_legit_chunk])
+    y_chunk_combined = np.hstack([y_fraud, y_legit_chunk])
+    
+    # Convert to PyTorch DataLoader
+    chunk_dataset = TensorDataset(
+        torch.tensor(X_chunk_combined, dtype=torch.float32),
+        torch.tensor(y_chunk_combined, dtype=torch.float32).unsqueeze(1)
+    )
+    chunk_loader = DataLoader(chunk_dataset, batch_size=256, shuffle=True)
+    
+    # --- WEIGHT TRANSFER & ADAPTIVE LEARNING RATE ---
+    if chunk_idx > 0:
+        # Load learned weights from previous iteration
+        model.load_state_dict(torch.load("./model_checkpoints/last_stage_model.pth"))
+        # Lower learning rate for fine-tuning stages to preserve prior knowledge
+        optimizer = optim.Adam(model.parameters(), lr=0.0001, weight_decay=1e-4)
+    else:
+        # First stage starts with default initialization
+        optimizer = optim.Adam(model.parameters(), lr=0.001, weight_decay=1e-4)
+        
+    # Train for a few epochs per chunk
+    model.train()
+    chunk_epochs = 3
+    for epoch in range(chunk_epochs):
+        for X_batch, y_batch in chunk_loader:
+            X_batch, y_batch = X_batch.to(device), y_batch.to(device)
+            optimizer.zero_grad()
+            outputs = model(X_batch)
+            loss = criterion(outputs, y_batch)
+            loss.backward()
+            optimizer.step()
+            
+    # Save current stage weights for next transfer step
+    torch.save(model.state_dict(), "./model_checkpoints/last_stage_model.pth")
+    
+    # Evaluate global validation ROC-AUC after each chunk stage
+    model.eval()
+    with torch.no_grad():
+        val_logits = model(X_val_tensor)
+        val_probs = torch.sigmoid(val_logits).cpu().numpy()
+        val_auc = roc_auc_score(y_val, val_probs)
+        
+    print(f"Stage {chunk_idx + 1:02d}/{num_chunks:02d} | Chunk Range: [{start_i:,}:{end_i:,}] | Val ROC-AUC: {val_auc:.4f}")
+    
+    # Check stopping criterion based on global validation performance
+    if val_auc > best_val_auc:
+        best_val_auc = val_auc
+        torch.save(model.state_dict(), "./model_checkpoints/best_sequential_model.pth")
+        patience_counter = 0
+    else:
+        patience_counter += 1
+        
+    if patience_counter >= patience:
+        print(f"\n⚠️ Early stopping triggered at Stage {chunk_idx + 1}: Global ROC-AUC has stopped improving.")
+        break
+
+print(f"\n✓ Sequential Training Complete! Best Validation ROC-AUC: {best_val_auc:.4f}")
+
+==================================================
+BALANCED CHUNK GENERATION
+==================================================
+Fixed Minority Samples (Fraud):  2,852
+Total Majority Samples (Legit):   5,536,387
+-> Splitting majority class into 1942 sequential chunks of 2,852 samples each.
+
+==================================================
+STARTING SEQUENTIAL BALANCED FINE-TUNING
+==================================================
+Stage 01/1942 | Chunk Range: [0:2,852] | Val ROC-AUC: 0.8618
+Stage 02/1942 | Chunk Range: [2,852:5,704] | Val ROC-AUC: 0.8637
+Stage 03/1942 | Chunk Range: [5,704:8,556] | Val ROC-AUC: 0.8648
+Stage 04/1942 | Chunk Range: [8,556:11,408] | Val ROC-AUC: 0.8657
+Stage 05/1942 | Chunk Range: [11,408:14,260] | Val ROC-AUC: 0.8675
+Stage 06/1942 | Chunk Range: [14,260:17,112] | Val ROC-AUC: 0.8680
+Stage 07/1942 | Chunk Range: [17,112:19,964] | Val ROC-AUC: 0.8681
+Stage 08/1942 | Chunk Range: [19,964:22,816] | Val ROC-AUC: 0.8686
+Stage 09/1942 | Chunk Range: [22,816:25,668] | Val ROC-AUC: 0.8690
+Stage 10/1942 | Chunk Range: [25,668:28,520] | Val ROC-AUC: 0.8701
+Stage 11/1942 | Chunk Range: [28,520:31,372] | Val ROC-AUC: 0.8708
+Stage 12/1942 | Chunk Range: [31,372:34,224] | Val ROC-AUC: 0.8715
+Stage 13/1942 | Chunk Range: [34,224:37,076] | Val ROC-AUC: 0.8721
+Stage 14/1942 | Chunk Range: [37,076:39,928] | Val ROC-AUC: 0.8730
+Stage 15/1942 | Chunk Range: [39,928:42,780] | Val ROC-AUC: 0.8735
+Stage 16/1942 | Chunk Range: [42,780:45,632] | Val ROC-AUC: 0.8741
+Stage 17/1942 | Chunk Range: [45,632:48,484] | Val ROC-AUC: 0.8746
+Stage 18/1942 | Chunk Range: [48,484:51,336] | Val ROC-AUC: 0.8745
+Stage 19/1942 | Chunk Range: [51,336:54,188] | Val ROC-AUC: 0.8749
+Stage 20/1942 | Chunk Range: [54,188:57,040] | Val ROC-AUC: 0.8752
+Stage 21/1942 | Chunk Range: [57,040:59,892] | Val ROC-AUC: 0.8757
+Stage 22/1942 | Chunk Range: [59,892:62,744] | Val ROC-AUC: 0.8764
+Stage 23/1942 | Chunk Range: [62,744:65,596] | Val ROC-AUC: 0.8773
+Stage 24/1942 | Chunk Range: [65,596:68,448] | Val ROC-AUC: 0.8773
+Stage 25/1942 | Chunk Range: [68,448:71,300] | Val ROC-AUC: 0.8780
+Stage 26/1942 | Chunk Range: [71,300:74,152] | Val ROC-AUC: 0.8783
+Stage 27/1942 | Chunk Range: [74,152:77,004] | Val ROC-AUC: 0.8790
+Stage 28/1942 | Chunk Range: [77,004:79,856] | Val ROC-AUC: 0.8795
+Stage 29/1942 | Chunk Range: [79,856:82,708] | Val ROC-AUC: 0.8789
+Stage 30/1942 | Chunk Range: [82,708:85,560] | Val ROC-AUC: 0.8794
+Stage 31/1942 | Chunk Range: [85,560:88,412] | Val ROC-AUC: 0.8798
+Stage 32/1942 | Chunk Range: [88,412:91,264] | Val ROC-AUC: 0.8798
+Stage 33/1942 | Chunk Range: [91,264:94,116] | Val ROC-AUC: 0.8804
+Stage 34/1942 | Chunk Range: [94,116:96,968] | Val ROC-AUC: 0.8809
+Stage 35/1942 | Chunk Range: [96,968:99,820] | Val ROC-AUC: 0.8814
+Stage 36/1942 | Chunk Range: [99,820:102,672] | Val ROC-AUC: 0.8814
+Stage 37/1942 | Chunk Range: [102,672:105,524] | Val ROC-AUC: 0.8815
+Stage 38/1942 | Chunk Range: [105,524:108,376] | Val ROC-AUC: 0.8822
+Stage 39/1942 | Chunk Range: [108,376:111,228] | Val ROC-AUC: 0.8826
+Stage 40/1942 | Chunk Range: [111,228:114,080] | Val ROC-AUC: 0.8827
+Stage 41/1942 | Chunk Range: [114,080:116,932] | Val ROC-AUC: 0.8834
+Stage 42/1942 | Chunk Range: [116,932:119,784] | Val ROC-AUC: 0.8834
+Stage 43/1942 | Chunk Range: [119,784:122,636] | Val ROC-AUC: 0.8831
+Stage 44/1942 | Chunk Range: [122,636:125,488] | Val ROC-AUC: 0.8836
+Stage 45/1942 | Chunk Range: [125,488:128,340] | Val ROC-AUC: 0.8836
+Stage 46/1942 | Chunk Range: [128,340:131,192] | Val ROC-AUC: 0.8839
+Stage 47/1942 | Chunk Range: [131,192:134,044] | Val ROC-AUC: 0.8846
+Stage 48/1942 | Chunk Range: [134,044:136,896] | Val ROC-AUC: 0.8854
+Stage 49/1942 | Chunk Range: [136,896:139,748] | Val ROC-AUC: 0.8858
+Stage 50/1942 | Chunk Range: [139,748:142,600] | Val ROC-AUC: 0.8863
+Stage 51/1942 | Chunk Range: [142,600:145,452] | Val ROC-AUC: 0.8856
+Stage 52/1942 | Chunk Range: [145,452:148,304] | Val ROC-AUC: 0.8862
+Stage 53/1942 | Chunk Range: [148,304:151,156] | Val ROC-AUC: 0.8866
+Stage 54/1942 | Chunk Range: [151,156:154,008] | Val ROC-AUC: 0.8866
+Stage 55/1942 | Chunk Range: [154,008:156,860] | Val ROC-AUC: 0.8870
+Stage 56/1942 | Chunk Range: [156,860:159,712] | Val ROC-AUC: 0.8876
+Stage 57/1942 | Chunk Range: [159,712:162,564] | Val ROC-AUC: 0.8879
+Stage 58/1942 | Chunk Range: [162,564:165,416] | Val ROC-AUC: 0.8885
+Stage 59/1942 | Chunk Range: [165,416:168,268] | Val ROC-AUC: 0.8888
+Stage 60/1942 | Chunk Range: [168,268:171,120] | Val ROC-AUC: 0.8895
+Stage 61/1942 | Chunk Range: [171,120:173,972] | Val ROC-AUC: 0.8896
+Stage 62/1942 | Chunk Range: [173,972:176,824] | Val ROC-AUC: 0.8898
+Stage 63/1942 | Chunk Range: [176,824:179,676] | Val ROC-AUC: 0.8901
+Stage 64/1942 | Chunk Range: [179,676:182,528] | Val ROC-AUC: 0.8908
+Stage 65/1942 | Chunk Range: [182,528:185,380] | Val ROC-AUC: 0.8905
+Stage 66/1942 | Chunk Range: [185,380:188,232] | Val ROC-AUC: 0.8907
+Stage 67/1942 | Chunk Range: [188,232:191,084] | Val ROC-AUC: 0.8903
+Stage 68/1942 | Chunk Range: [191,084:193,936] | Val ROC-AUC: 0.8913
+Stage 69/1942 | Chunk Range: [193,936:196,788] | Val ROC-AUC: 0.8908
+Stage 70/1942 | Chunk Range: [196,788:199,640] | Val ROC-AUC: 0.8916
+Stage 71/1942 | Chunk Range: [199,640:202,492] | Val ROC-AUC: 0.8921
+Stage 72/1942 | Chunk Range: [202,492:205,344] | Val ROC-AUC: 0.8920
+Stage 73/1942 | Chunk Range: [205,344:208,196] | Val ROC-AUC: 0.8934
+Stage 74/1942 | Chunk Range: [208,196:211,048] | Val ROC-AUC: 0.8932
+Stage 75/1942 | Chunk Range: [211,048:213,900] | Val ROC-AUC: 0.8927
+Stage 76/1942 | Chunk Range: [213,900:216,752] | Val ROC-AUC: 0.8937
+Stage 77/1942 | Chunk Range: [216,752:219,604] | Val ROC-AUC: 0.8936
+Stage 78/1942 | Chunk Range: [219,604:222,456] | Val ROC-AUC: 0.8948
+Stage 79/1942 | Chunk Range: [222,456:225,308] | Val ROC-AUC: 0.8940
+Stage 80/1942 | Chunk Range: [225,308:228,160] | Val ROC-AUC: 0.8942
+Stage 81/1942 | Chunk Range: [228,160:231,012] | Val ROC-AUC: 0.8948
+Stage 82/1942 | Chunk Range: [231,012:233,864] | Val ROC-AUC: 0.8962
+Stage 83/1942 | Chunk Range: [233,864:236,716] | Val ROC-AUC: 0.8967
+Stage 84/1942 | Chunk Range: [236,716:239,568] | Val ROC-AUC: 0.8966
+Stage 85/1942 | Chunk Range: [239,568:242,420] | Val ROC-AUC: 0.8970
+Stage 86/1942 | Chunk Range: [242,420:245,272] | Val ROC-AUC: 0.8976
+Stage 87/1942 | Chunk Range: [245,272:248,124] | Val ROC-AUC: 0.8974
+Stage 88/1942 | Chunk Range: [248,124:250,976] | Val ROC-AUC: 0.8971
+Stage 89/1942 | Chunk Range: [250,976:253,828] | Val ROC-AUC: 0.8975
+Stage 90/1942 | Chunk Range: [253,828:256,680] | Val ROC-AUC: 0.8975
+Stage 91/1942 | Chunk Range: [256,680:259,532] | Val ROC-AUC: 0.8974
+
+⚠️ Early stopping triggered at Stage 91: Global ROC-AUC has stopped improving.
+
+✓ Sequential Training Complete! Best Validation ROC-AUC: 0.8976
+ Load the best model saved during the process
+model.load_state_dict(torch.load("./model_checkpoints/best_sequential_model.pth"))
+model.eval()
+
+# Convert test set to tensor
+X_test_tensor = torch.tensor(X_test_scaled, dtype=torch.float32).to(device)
+
+with torch.no_grad():
+    test_logits = model(X_test_tensor)
+    test_probs = torch.sigmoid(test_logits).cpu().numpy()
+    test_preds = (test_probs >= 0.5).astype(int)
+
+# Compute metrics
+test_auc = roc_auc_score(y_test, test_probs)
+precision, recall, f1, _ = precision_recall_fscore_support(y_test, test_preds, average='binary')
+
+print("=" * 50)
+print("FINAL TEST SET PERFORMANCE (FULL UNBALANCED DATA)")
+print("=" * 50)
+print(f"ROC-AUC Score: {test_auc:.4f}")
+print(f"Precision:     {precision:.4f}")
+print(f"Recall:        {recall:.4f}")
+print(f"F1-Score:      {f1:.4f}")
+
+INAL TEST SET PERFORMANCE (FULL UNBALANCED DATA)
+==================================================
+ROC-AUC Score: 0.8967
+Precision:     0.0035
+Recall:        0.7556
+F1-Score:      0.0069
+

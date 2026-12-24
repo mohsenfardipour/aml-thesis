@@ -1,0 +1,167 @@
+########################################################################
+# MODE: full
+########################################################################
+Model features (21): ['From Bank', 'To Bank', 'Amount Received', 'Receiving Currency', 'Payment Currency', 'Payment Format', 'from_acct_out_degree', 'to_acct_in_degree', 'from_acct_cum_amount_sent', 'to_acct_cum_amount_received', 'txn_amount_ratio', 'from_acct_fraud_rate_so_far', 'to_acct_fraud_rate_so_far', 'is_cross_bank', 'from_acct_txn_count_1h', 'from_acct_fan_out', 'to_acct_fan_in', 'from_acct_pass_through_gap_hours', 'is_fast_pass_through', 'from_acct_log_flow_ratio', 'to_acct_log_flow_ratio']
+Train fraud: 2,852 | train legit: 5,536,387
+Distance-space features (11): ['Amount Received', 'from_acct_out_degree', 'to_acct_in_degree', 'from_acct_cum_amount_sent', 'to_acct_cum_amount_received', 'from_acct_txn_count_1h', 'from_acct_fan_out', 'to_acct_fan_in', 'from_acct_pass_through_gap_hours', 'from_acct_log_flow_ratio', 'to_acct_log_flow_ratio']
+Copied (not interpolated) features (9): ['From Bank', 'To Bank', 'Receiving Currency', 'Payment Currency', 'Payment Format', 'from_acct_fraud_rate_so_far', 'to_acct_fraud_rate_so_far', 'is_cross_bank', 'is_fast_pass_through']
+
+History groups: {'dst_hist': 144, 'no_hist': 2508, 'src_hist': 200}
+Payment Format codes among fraud: {'0': 2100, '1': 89, '2': 94, '3': 364, '4': 205}
+
+Zones (balanced reference, k=10, 5 repeats): {'safe': 1839, 'borderline': 817, 'overlap': 196}
+Fraud share among neighbors -> mean 0.725, median 0.780
+LOF outliers: 54 | generation-eligible fraud points: 2,619
+
+============================================================
+TUNING ON SOURCE -> VALIDATED AGAINST UNTOUCHED BENCHMARK
+============================================================
+  k=3, lambda_max=0.3 -> multi_cluster=0.1489, closer_to_legit=19.4%, invalid_category=0.0%, rejected=0.0%
+  k=3, lambda_max=0.5 -> multi_cluster=0.1899, closer_to_legit=19.4%, invalid_category=0.0%, rejected=0.2%
+  k=3, lambda_max=1.0 -> multi_cluster=0.2045, closer_to_legit=18.7%, invalid_category=0.0%, rejected=0.2%
+  k=5, lambda_max=0.3 -> multi_cluster=0.1572, closer_to_legit=19.5%, invalid_category=0.0%, rejected=0.0%
+  k=5, lambda_max=0.5 -> multi_cluster=0.1820, closer_to_legit=22.4%, invalid_category=0.0%, rejected=0.5%
+  k=5, lambda_max=1.0 -> multi_cluster=0.1929, closer_to_legit=19.3%, invalid_category=0.0%, rejected=0.4%
+  k=8, lambda_max=0.3 -> multi_cluster=0.2060, closer_to_legit=22.2%, invalid_category=0.0%, rejected=0.1%
+  k=8, lambda_max=0.5 -> multi_cluster=0.1698, closer_to_legit=20.4%, invalid_category=0.0%, rejected=0.5%
+  k=8, lambda_max=1.0 -> multi_cluster=0.1980, closer_to_legit=20.7%, invalid_category=0.0%, rejected=0.8%
+
+>>> Selected: k_neighbors=3, lambda_max=0.3
+
+Synthetic quality vs Benchmark (lower is better for all three):
+                                multi_cluster   closer_to_legit  invalid_category
+  Vanilla SMOTE (k=5)                  0.1477             25.6%             97.8%
+  Zone-aware (selected)                0.1489             19.4%              0.0%
+
+============================================================
+SCALE-UP GENERATION
+============================================================
+Generated 20,000 synthetic fraud samples (overall rejection rate 0.0%)
+  anchor zone borderline: 12,160 candidates, 0.0% landed closer to legit
+  anchor zone safe      : 27,840 candidates, 0.0% landed closer to legit
+
+Augmented fraud pool: 2,852 real + 20,000 synthetic = 22,852
+Real overlap-zone fraud up-weighted x2.0: 196 points
+
+============================================================
+BALANCED BAGGING ENSEMBLE (15 models, weighted focal loss)
+============================================================
+Model 01/15 | best val ROC-AUC 0.9639 | epochs 20
+Model 02/15 | best val ROC-AUC 0.9624 | epochs 18
+Model 03/15 | best val ROC-AUC 0.9621 | epochs 20
+Model 04/15 | best val ROC-AUC 0.9627 | epochs 20
+Model 05/15 | best val ROC-AUC 0.9610 | epochs 16
+Model 06/15 | best val ROC-AUC 0.9641 | epochs 20
+Model 07/15 | best val ROC-AUC 0.9618 | epochs 16
+Model 08/15 | best val ROC-AUC 0.9620 | epochs 12
+Model 09/15 | best val ROC-AUC 0.9624 | epochs 14
+Model 10/15 | best val ROC-AUC 0.9629 | epochs 20
+Model 11/15 | best val ROC-AUC 0.9639 | epochs 17
+Model 12/15 | best val ROC-AUC 0.9621 | epochs 14
+Model 13/15 | best val ROC-AUC 0.9622 | epochs 15
+Model 14/15 | best val ROC-AUC 0.9643 | epochs 20
+Model 15/15 | best val ROC-AUC 0.9630 | epochs 14
+
+Member AUCs mean 0.9627 (std 0.0009) | ensemble val ROC-AUC 0.9640
+
+============================================================
+FINAL TEST PERFORMANCE - MODE: full
+============================================================
+ROC-AUC: 0.9718
+[F1-optimal thr=0.8649] P=0.2020 R=0.1742 F1=0.1870
+[F2-optimal thr=0.8260] P=0.1140 R=0.2921 F1=0.1640
+Confusion (F1 thr): TN=691,804 FP=245 FN=294 TP=62
+
+########################################################################
+# MODE: no_fraud_rate
+########################################################################
+Model features (19): ['From Bank', 'To Bank', 'Amount Received', 'Receiving Currency', 'Payment Currency', 'Payment Format', 'from_acct_out_degree', 'to_acct_in_degree', 'from_acct_cum_amount_sent', 'to_acct_cum_amount_received', 'txn_amount_ratio', 'is_cross_bank', 'from_acct_txn_count_1h', 'from_acct_fan_out', 'to_acct_fan_in', 'from_acct_pass_through_gap_hours', 'is_fast_pass_through', 'from_acct_log_flow_ratio', 'to_acct_log_flow_ratio']
+Train fraud: 2,852 | train legit: 5,536,387
+Distance-space features (11): ['Amount Received', 'from_acct_out_degree', 'to_acct_in_degree', 'from_acct_cum_amount_sent', 'to_acct_cum_amount_received', 'from_acct_txn_count_1h', 'from_acct_fan_out', 'to_acct_fan_in', 'from_acct_pass_through_gap_hours', 'from_acct_log_flow_ratio', 'to_acct_log_flow_ratio']
+Copied (not interpolated) features (7): ['From Bank', 'To Bank', 'Receiving Currency', 'Payment Currency', 'Payment Format', 'is_cross_bank', 'is_fast_pass_through']
+
+History groups: {'n/a': 2852}
+Payment Format codes among fraud: {'0': 2100, '1': 89, '2': 94, '3': 364, '4': 205}
+
+Zones (balanced reference, k=10, 5 repeats): {'safe': 1839, 'borderline': 817, 'overlap': 196}
+Fraud share among neighbors -> mean 0.725, median 0.780
+LOF outliers: 54 | generation-eligible fraud points: 2,619
+
+============================================================
+TUNING ON SOURCE -> VALIDATED AGAINST UNTOUCHED BENCHMARK
+============================================================
+  k=3, lambda_max=0.3 -> multi_cluster=0.1681, closer_to_legit=22.4%, invalid_category=0.0%, rejected=0.0%
+  k=3, lambda_max=0.5 -> multi_cluster=0.1936, closer_to_legit=19.4%, invalid_category=0.0%, rejected=0.2%
+  k=3, lambda_max=1.0 -> multi_cluster=0.1986, closer_to_legit=20.5%, invalid_category=0.0%, rejected=0.2%
+  k=5, lambda_max=0.3 -> multi_cluster=0.1684, closer_to_legit=19.0%, invalid_category=0.0%, rejected=0.0%
+  k=5, lambda_max=0.5 -> multi_cluster=0.1706, closer_to_legit=18.2%, invalid_category=0.0%, rejected=0.1%
+  k=5, lambda_max=1.0 -> multi_cluster=0.2124, closer_to_legit=21.8%, invalid_category=0.0%, rejected=0.3%
+  k=8, lambda_max=0.3 -> multi_cluster=0.2127, closer_to_legit=18.8%, invalid_category=0.0%, rejected=0.0%
+  k=8, lambda_max=0.5 -> multi_cluster=0.1922, closer_to_legit=20.5%, invalid_category=0.0%, rejected=0.2%
+  k=8, lambda_max=1.0 -> multi_cluster=0.1805, closer_to_legit=21.4%, invalid_category=0.0%, rejected=0.5%
+
+>>> Selected: k_neighbors=3, lambda_max=0.3
+
+Synthetic quality vs Benchmark (lower is better for all three):
+                                multi_cluster   closer_to_legit  invalid_category
+  Vanilla SMOTE (k=5)                  0.1484             27.3%             97.5%
+  Zone-aware (selected)                0.1681             22.4%              0.0%
+
+============================================================
+SCALE-UP GENERATION
+============================================================
+Generated 20,000 synthetic fraud samples (overall rejection rate 0.0%)
+  anchor zone borderline: 12,276 candidates, 0.0% landed closer to legit
+  anchor zone safe      : 27,724 candidates, 0.0% landed closer to legit
+
+Augmented fraud pool: 2,852 real + 20,000 synthetic = 22,852
+Real overlap-zone fraud up-weighted x2.0: 196 points
+
+============================================================
+BALANCED BAGGING ENSEMBLE (15 models, weighted focal loss)
+============================================================
+Model 01/15 | best val ROC-AUC 0.9618 | epochs 20
+Model 02/15 | best val ROC-AUC 0.9614 | epochs 16
+Model 03/15 | best val ROC-AUC 0.9620 | epochs 19
+Model 04/15 | best val ROC-AUC 0.9625 | epochs 20
+Model 05/15 | best val ROC-AUC 0.9619 | epochs 20
+Model 06/15 | best val ROC-AUC 0.9634 | epochs 20
+Model 07/15 | best val ROC-AUC 0.9619 | epochs 17
+Model 08/15 | best val ROC-AUC 0.9608 | epochs 20
+Model 09/15 | best val ROC-AUC 0.9606 | epochs 15
+Model 10/15 | best val ROC-AUC 0.9621 | epochs 18
+Model 11/15 | best val ROC-AUC 0.9603 | epochs 10
+Model 12/15 | best val ROC-AUC 0.9615 | epochs 11
+Model 13/15 | best val ROC-AUC 0.9624 | epochs 20
+Model 14/15 | best val ROC-AUC 0.9615 | epochs 14
+Model 15/15 | best val ROC-AUC 0.9635 | epochs 19
+
+Member AUCs mean 0.9618 (std 0.0009) | ensemble val ROC-AUC 0.9626
+
+============================================================
+FINAL TEST PERFORMANCE - MODE: no_fraud_rate
+============================================================
+ROC-AUC: 0.9711
+[F1-optimal thr=0.8346] P=0.1027 R=0.1938 F1=0.1342
+[F2-optimal thr=0.7998] P=0.0633 R=0.3343 F1=0.1064
+Confusion (F1 thr): TN=691,446 FP=603 FN=287 TP=69
+
+========================================================================
+SUMMARY (test set, F1-optimal threshold chosen on validation)
+========================================================================
+                                                label  test_roc_auc  f1_precision  f1_recall  f1_f1
+Previous best (v1 + SMOTE-style synthetic + ensemble)        0.9535        0.3357     0.1348 0.1924
+                                                 full        0.9718        0.2020     0.1742 0.1870
+                                        no_fraud_rate        0.9711        0.1027     0.1938 0.1342
+
+ABLATION: effect of removing both fraud_rate_so_far features
+  test_roc_auc   full=0.9718  no_fraud_rate=0.9711  change=-0.0008
+  f1_precision   full=0.2020  no_fraud_rate=0.1027  change=-0.0993
+  f1_recall      full=0.1742  no_fraud_rate=0.1938  change=+0.0197
+  f1_f1          full=0.1870  no_fraud_rate=0.1342  change=-0.0528
+
+Synthetic data quality vs Benchmark (per mode):
+  [full] vanilla SMOTE: {'multi_cluster_score': 0.14769531445280498, 'pct_closer_to_legit': 25.596072931276296, 'pct_invalid_category': 97.82608695652173}
+  [full] zone-aware:    {'multi_cluster_score': 0.14888049773228373, 'pct_closer_to_legit': 19.424964936886397, 'pct_invalid_category': 0.0}
+  [no_fraud_rate] vanilla SMOTE: {'multi_cluster_score': 0.14837515237805132, 'pct_closer_to_legit': 27.349228611500703, 'pct_invalid_category': 97.54558204768583}
+  [no_fraud_rate] zone-aware:    {'multi_cluster_score': 0.1680543961585741, 'pct_closer_to_legit': 22.370266479663396, 'pct_invalid_category': 0.0}

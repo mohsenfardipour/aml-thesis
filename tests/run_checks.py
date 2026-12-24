@@ -1,0 +1,89 @@
+"""
+Quick checks on small made-up data (about 1 minute, no real dataset needed).
+
+    python tests/run_checks.py
+
+1. time      : timestamps are real Unix seconds (guards against the pandas-3 bug)
+2. leakage   : changing FUTURE transactions (labels included) must not change the
+               tabular features or the sequences of EARLIER transactions
+3. smoke run : the whole v3 pipeline (A, B, H, G, cascade) runs end to end
+The scores printed by the smoke run are meaningless: the made-up fraud is trivially easy.
+"""
+import os
+import sys
+import tempfile
+
+import numpy as np
+import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'aml_v3'))
+import config as C
+import data_features as DF
+
+
+def make_data(n=60_000, n_acc=3_000):
+    r = np.random.RandomState(0)
+    t = pd.Timestamp('2022-09-01') + pd.to_timedelta(np.sort(r.randint(0, 17 * 1440, n)), unit='min')
+    s, d = r.randint(0, n_acc, n), r.randint(0, n_acc, n)
+    amt = np.round(np.exp(r.normal(6, 2, n)), 2)
+    fmt = r.choice(['ACH', 'Cheque', 'Wire', 'Cash', 'Credit Card', 'Reinvestment', 'Bitcoin'], n)
+    cur = r.choice(['US Dollar', 'Euro'], n)
+    y = np.zeros(n, int)
+    for _ in range(150):                                   # 3-account cycles
+        idx = r.randint(0, n - 60) + np.arange(3) * 15
+        a = r.randint(0, n_acc, 3)
+        s[idx], d[idx], y[idx], fmt[idx], amt[idx] = a, np.roll(a, -1), 1, 'ACH', 9000
+    return pd.DataFrame({
+        'Timestamp': t.strftime('%Y/%m/%d %H:%M'), 'From Bank': s % 50, 'Account': [f'A{x:X}' for x in s],
+        'To Bank': d % 50, 'Account.1': [f'A{x:X}' for x in d], 'Amount Received': amt,
+        'Receiving Currency': cur, 'Amount Paid': amt, 'Payment Currency': cur,
+        'Payment Format': fmt, 'Is Laundering': y})
+
+
+def main():
+    work = tempfile.mkdtemp(prefix='aml_checks_')
+    os.chdir(work)                                         # caches and results stay out of the project
+    raw = make_data()
+    raw.to_csv('a.csv', index=False)
+    f, _ = DF.build_features('a.csv')
+
+    # 1. time
+    true0 = int((pd.to_datetime(raw['Timestamp'].iloc[0]) - pd.Timestamp('1970-01-01')).total_seconds())
+    assert f['ts'].iloc[0] == true0, f"timestamps are not Unix seconds: {f['ts'].iloc[0]} vs {true0}"
+    print(f"[ok] time units (pandas {pd.__version__})")
+
+    # 2. leakage
+    cut = 40_000
+    fut = np.arange(cut, len(raw))
+    perm = np.random.RandomState(1).permutation(fut)
+    changed = raw.copy()
+    cols = ['To Bank', 'Account.1', 'Amount Paid', 'Amount Received', 'Payment Format', 'Is Laundering']
+    changed.loc[fut, cols] = raw.loc[perm, cols].to_numpy()
+    for c in cols:
+        changed[c] = changed[c].astype(raw[c].dtype)
+    changed.to_csv('b.csv', index=False)
+    g, _ = DF.build_features('b.csv')
+    leaky = [c for c in DF.TABULAR_REALTIME_COLS if not np.array_equal(f[c][:cut], g[c][:cut])]
+    assert not leaky, f"features that see the future: {leaky}"
+    assert any(not np.array_equal(f[c][cut:], g[c][cut:]) for c in DF.TABULAR_REALTIME_COLS), "check is vacuous"
+    import sequence_models as SM
+    rows = np.arange(0, cut, 7)
+    seqs = [SM.SequenceIndex(x['src_id'].to_numpy(), x[DF.SEQ_STEP_COLS].to_numpy(np.float32)).batch(rows)
+            for x in (f, g)]
+    assert all(np.array_equal(p.numpy(), q.numpy()) for p, q in zip(*seqs)), "sequences see the future"
+    print("[ok] no future leakage in branch A features and branch B/H sequences")
+
+    # 3. smoke run
+    C.CSV_PATH = os.path.join(work, 'a.csv')
+    C.SEEDS, C.SEQ_EPOCHS_CLF, C.G_EPOCHS = [42, 100], 2, 2
+    C.SEQ_CLF_SAMPLES_PER_EPOCH = C.G_SAMPLES_PER_EPOCH = 20_000
+    C.CASCADE_N_GRID = [200, 1000]
+    import run_v3
+    run_v3.main()
+    assert os.path.exists(os.path.join(C.RESULTS_DIR, 'test_results_v3.csv'))
+    print("\n[ok] smoke run finished. ALL CHECKS PASSED")
+
+
+if __name__ == '__main__':
+    main()
