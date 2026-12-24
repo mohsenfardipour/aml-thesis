@@ -2,9 +2,9 @@
 
 1. **Verify the setup.** `python tests/run_checks.py`; check the pandas version and the old feature cache
    (see the end of `DEVELOPMENT_HISTORY.md`).
-2. **Make the cache safe.** Put a hash of all model-affecting settings into the artifact folder name.
+2. (done) **Make the cache safe.** Put a hash of all model-affecting settings into the artifact folder name.
    Everything below changes such settings, so do this first.
-3. **Run v3 as it is** on LI-Small. Save the full log in `results_history/`. Questions: does H help A+B?
+3. (done, see `RESULTS.md`) **Run v3 as it is** on LI-Small. Save the full log in `results_history/`. Questions: does H help A+B?
    Which N and w are chosen on validation? Does the cascade beat stage 1 on test? If w = 0 wins, report that.
 4. **Close the gaps between code and proposal** (table below).
 5. **Final protocol runs**, then ablations and one-factor sensitivity analysis on validation.
@@ -25,6 +25,7 @@
 | Graph features computed for candidates only | computed for all rows, so the cost saving is not measured yet |
 | Graph variant that sees only earlier transactions (ablation) | missing |
 | Incoming sequence of the destination account (ablation) | missing |
+| Validation and test like normal days | main results on rows to 09-10 proposed, owner has not decided |
 | Automatic leakage test | added in `tests/run_checks.py` |
 
 ## Open question for the owner

@@ -8,8 +8,8 @@ explain commands step by step, and keep code and comments in simple English.
 
 ## Status
 - Stage 1, branches A and B: evaluated on the real data (light v2, 5 seeds). See `docs/RESULTS.md`.
-- Branch H, branch G and the cascade: implemented, and pass a smoke test on made-up data.
-  **No result on real data is on record.** Never quote numbers for them until a run exists.
+- Branch H, branch G and the cascade: first real run done (3 seeds, `results_history/10_*`). The cascade gains +0.024
+  PR-AUC on all test rows but only +0.005 without the sparse last days, so its benefit is not confirmed yet.
 - Synthetic-data part of the thesis: only legacy scripts, on the old random split.
 
 ## Run (Windows, Anaconda, no GPU)

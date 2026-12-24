@@ -19,11 +19,29 @@ Test: 1,038,608 transactions, 751 laundering (0.072%).
 | **Light v2, 5 seeds, 150 trees: A** | **0.1868 +/- 0.0062** | - | 09 |
 | **Light v2, 5 seeds, 150 trees: B** | **0.2009 +/- 0.0236** | - | 09 |
 | **Light v2, 5 seeds, 150 trees: A+B** | **0.2355 +/- 0.0090** | **0.2855 +/- 0.0040** | 09 |
-| v3: H, G, cascade | no run on record | | |
+| v3: H, G, cascade | see the next table | | 10 |
 
 Reference line for any new work: A+B, 0.2355 +/- 0.0090; F1 at FPR 0.1% = 0.2159 +/- 0.0071.
 Do not quote 0.2531: it is one lucky seed.
 Latency about 1 ms per transaction and model. First v2 run 35 min for 5 seeds; light v1 6.5 min for one seed.
+
+### First v3 run on real data (log 10, 3 seeds, 2026-12-24, 13 min on 4 CPU cores)
+PR-AUC, mean +/- std over seeds. "To 09-10" leaves out the 223 sparse last rows (`DATA_TAIL_FINDING.md`).
+
+| Model | All test rows | Test rows to 09-10 |
+| --- | --- | --- |
+| A | 0.1815 +/- 0.0116 | 0.1218 +/- 0.0108 |
+| B | 0.2048 +/- 0.0285 | 0.1083 +/- 0.0186 |
+| H | 0.2433 +/- 0.0185 | 0.1365 +/- 0.0070 |
+| G | 0.2435 +/- 0.0154 | 0.1383 +/- 0.0151 |
+| Stage 1 (A+B) | 0.2487 +/- 0.0132 | 0.1684 +/- 0.0087 |
+| Cascade (N=5000, w=0.75) | 0.2727 +/- 0.0094 | 0.1736 +/- 0.0035 |
+
+- Validation chose A+B, not A+B+H (0.1537 vs 0.1534): H is the best single stage-1 model but adds nothing to A+B.
+- All rows: the cascade beats stage 1 in 3 of 3 seeds (+0.024 on average).
+- Rows to 09-10: +0.005 on average, 2 of 3 seeds, and Recall@1000 of the seed ensemble falls (0.238 to 0.229).
+  Hypothesis 2 is therefore **not confirmed yet**. Three seeds and one split are too few for a test.
+- Only 50.6% of test laundering is inside the 5,000 candidates; the cascade cannot recover the rest.
 
 ## B. Random split 80/10/10 (old, optimistic)
 Test: 692,405 transactions, 356 laundering. Zone-aware ensemble, log 04.

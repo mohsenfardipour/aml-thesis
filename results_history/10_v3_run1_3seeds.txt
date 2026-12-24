@@ -1,0 +1,217 @@
+Seeds: [42, 100, 255] | hybrid H: True | graph G: True
+Feature cache HIT -> ./feature_cache/features_v3_d5ebe503c50a7db789c0bde5f1b2557a.pkl
+Artifact folder: ./artifacts/d5ebe503c50a7db789c0bde5f1b2557a_7f17f8bbbd
+
+Time-based split:
+  train        4,846,834 rows |  2,231 laundering (0.046%)
+  validation   1,038,607 rows |    583 laundering (0.056%)
+  test         1,038,608 rows |    751 laundering (0.072%)
+
+[stage split] running ...
+[stage split] done in 0 s
+Training subsample: 302,231 rows (2,231 laundering)
+
+[stage branch_a_xgboost_seed42_trees150] running ...
+  Branch A (XGBoost): 150 trees, seed 42
+[stage branch_a_xgboost_seed42_trees150] done in 3 s
+
+[stage branch_a_xgboost_seed100_trees150] running ...
+  Branch A (XGBoost): 150 trees, seed 100
+[stage branch_a_xgboost_seed100_trees150] done in 3 s
+
+[stage branch_a_xgboost_seed255_trees150] running ...
+  Branch A (XGBoost): 150 trees, seed 255
+[stage branch_a_xgboost_seed255_trees150] done in 3 s
+
+[stage seq_clf_seed42_esfull_ep15_p3] running ...
+  [B seed 42] epoch 1/15 | focal loss 0.0260 | early-stop PR-AUC 0.0348
+  [B seed 42] epoch 2/15 | focal loss 0.0198 | early-stop PR-AUC 0.0586
+  [B seed 42] epoch 3/15 | focal loss 0.0189 | early-stop PR-AUC 0.0773
+  [B seed 42] epoch 4/15 | focal loss 0.0179 | early-stop PR-AUC 0.0775
+  [B seed 42] epoch 5/15 | focal loss 0.0173 | early-stop PR-AUC 0.0888
+  [B seed 42] epoch 6/15 | focal loss 0.0169 | early-stop PR-AUC 0.0891
+  [B seed 42] epoch 7/15 | focal loss 0.0167 | early-stop PR-AUC 0.1094
+  [B seed 42] epoch 8/15 | focal loss 0.0161 | early-stop PR-AUC 0.0912
+  [B seed 42] epoch 9/15 | focal loss 0.0159 | early-stop PR-AUC 0.1131
+  [B seed 42] epoch 10/15 | focal loss 0.0156 | early-stop PR-AUC 0.1107
+  [B seed 42] epoch 11/15 | focal loss 0.0152 | early-stop PR-AUC 0.1092
+  [B seed 42] epoch 12/15 | focal loss 0.0150 | early-stop PR-AUC 0.1207
+  [B seed 42] epoch 13/15 | focal loss 0.0148 | early-stop PR-AUC 0.1170
+  [B seed 42] epoch 14/15 | focal loss 0.0145 | early-stop PR-AUC 0.1302
+  [B seed 42] epoch 15/15 | focal loss 0.0144 | early-stop PR-AUC 0.1067
+[stage seq_clf_seed42_esfull_ep15_p3] done in 134 s
+
+[stage seq_clf_seed100_esfull_ep15_p3] running ...
+  [B seed 100] epoch 1/15 | focal loss 0.0263 | early-stop PR-AUC 0.0604
+  [B seed 100] epoch 2/15 | focal loss 0.0195 | early-stop PR-AUC 0.0788
+  [B seed 100] epoch 3/15 | focal loss 0.0181 | early-stop PR-AUC 0.0846
+  [B seed 100] epoch 4/15 | focal loss 0.0175 | early-stop PR-AUC 0.1001
+  [B seed 100] epoch 5/15 | focal loss 0.0170 | early-stop PR-AUC 0.1049
+  [B seed 100] epoch 6/15 | focal loss 0.0161 | early-stop PR-AUC 0.1107
+  [B seed 100] epoch 7/15 | focal loss 0.0160 | early-stop PR-AUC 0.1175
+  [B seed 100] epoch 8/15 | focal loss 0.0156 | early-stop PR-AUC 0.1135
+  [B seed 100] epoch 9/15 | focal loss 0.0153 | early-stop PR-AUC 0.1120
+  [B seed 100] epoch 10/15 | focal loss 0.0152 | early-stop PR-AUC 0.1043
+[stage seq_clf_seed100_esfull_ep15_p3] done in 91 s
+
+[stage seq_clf_seed255_esfull_ep15_p3] running ...
+  [B seed 255] epoch 1/15 | focal loss 0.0263 | early-stop PR-AUC 0.0417
+  [B seed 255] epoch 2/15 | focal loss 0.0196 | early-stop PR-AUC 0.0540
+  [B seed 255] epoch 3/15 | focal loss 0.0190 | early-stop PR-AUC 0.0739
+  [B seed 255] epoch 4/15 | focal loss 0.0179 | early-stop PR-AUC 0.0806
+  [B seed 255] epoch 5/15 | focal loss 0.0174 | early-stop PR-AUC 0.0712
+  [B seed 255] epoch 6/15 | focal loss 0.0167 | early-stop PR-AUC 0.0928
+  [B seed 255] epoch 7/15 | focal loss 0.0161 | early-stop PR-AUC 0.1109
+  [B seed 255] epoch 8/15 | focal loss 0.0158 | early-stop PR-AUC 0.1046
+  [B seed 255] epoch 9/15 | focal loss 0.0153 | early-stop PR-AUC 0.1148
+  [B seed 255] epoch 10/15 | focal loss 0.0150 | early-stop PR-AUC 0.1231
+  [B seed 255] epoch 11/15 | focal loss 0.0151 | early-stop PR-AUC 0.0978
+  [B seed 255] epoch 12/15 | focal loss 0.0145 | early-stop PR-AUC 0.0750
+  [B seed 255] epoch 13/15 | focal loss 0.0145 | early-stop PR-AUC 0.1144
+[stage seq_clf_seed255_esfull_ep15_p3] done in 99 s
+
+[stage hybrid_seed42_esfull_ep15_p3] running ...
+  [H seed 42] epoch 1/15 | focal loss 0.0229 | early-stop PR-AUC 0.0697
+  [H seed 42] epoch 2/15 | focal loss 0.0173 | early-stop PR-AUC 0.1288
+  [H seed 42] epoch 3/15 | focal loss 0.0161 | early-stop PR-AUC 0.1388
+  [H seed 42] epoch 4/15 | focal loss 0.0149 | early-stop PR-AUC 0.1500
+  [H seed 42] epoch 5/15 | focal loss 0.0145 | early-stop PR-AUC 0.1434
+  [H seed 42] epoch 6/15 | focal loss 0.0140 | early-stop PR-AUC 0.1327
+  [H seed 42] epoch 7/15 | focal loss 0.0137 | early-stop PR-AUC 0.1404
+[stage hybrid_seed42_esfull_ep15_p3] done in 69 s
+
+[stage hybrid_seed100_esfull_ep15_p3] running ...
+  [H seed 100] epoch 1/15 | focal loss 0.0249 | early-stop PR-AUC 0.0792
+  [H seed 100] epoch 2/15 | focal loss 0.0176 | early-stop PR-AUC 0.0961
+  [H seed 100] epoch 3/15 | focal loss 0.0161 | early-stop PR-AUC 0.1324
+  [H seed 100] epoch 4/15 | focal loss 0.0152 | early-stop PR-AUC 0.1352
+  [H seed 100] epoch 5/15 | focal loss 0.0147 | early-stop PR-AUC 0.1240
+  [H seed 100] epoch 6/15 | focal loss 0.0141 | early-stop PR-AUC 0.1508
+  [H seed 100] epoch 7/15 | focal loss 0.0139 | early-stop PR-AUC 0.0941
+  [H seed 100] epoch 8/15 | focal loss 0.0135 | early-stop PR-AUC 0.1530
+  [H seed 100] epoch 9/15 | focal loss 0.0131 | early-stop PR-AUC 0.1414
+  [H seed 100] epoch 10/15 | focal loss 0.0131 | early-stop PR-AUC 0.1202
+  [H seed 100] epoch 11/15 | focal loss 0.0127 | early-stop PR-AUC 0.1527
+[stage hybrid_seed100_esfull_ep15_p3] done in 103 s
+
+[stage hybrid_seed255_esfull_ep15_p3] running ...
+  [H seed 255] epoch 1/15 | focal loss 0.0241 | early-stop PR-AUC 0.0984
+  [H seed 255] epoch 2/15 | focal loss 0.0172 | early-stop PR-AUC 0.1273
+  [H seed 255] epoch 3/15 | focal loss 0.0161 | early-stop PR-AUC 0.1344
+  [H seed 255] epoch 4/15 | focal loss 0.0150 | early-stop PR-AUC 0.1335
+  [H seed 255] epoch 5/15 | focal loss 0.0145 | early-stop PR-AUC 0.1098
+  [H seed 255] epoch 6/15 | focal loss 0.0138 | early-stop PR-AUC 0.1284
+[stage hybrid_seed255_esfull_ep15_p3] done in 58 s
+
+[stage graph_features_cap200] running ...
+  train window: 246 node features per account (8 s)
+  sub: 302,231 transactions x 522 graph features (9 s)
+  val: 1,038,607 transactions x 522 graph features (23 s)
+  test: 1,038,608 transactions x 522 graph features (34 s)
+[stage graph_features_cap200] done in 35 s
+
+[stage graph_mlp_seed42_cap200_esfull] running ...
+  [graph G] epoch 1/20 | focal loss 0.0167 | early-stop PR-AUC 0.1192
+  [graph G] epoch 2/20 | focal loss 0.0125 | early-stop PR-AUC 0.0749
+  [graph G] epoch 3/20 | focal loss 0.0116 | early-stop PR-AUC 0.1565
+  [graph G] epoch 4/20 | focal loss 0.0111 | early-stop PR-AUC 0.1129
+  [graph G] epoch 5/20 | focal loss 0.0108 | early-stop PR-AUC 0.1265
+  [graph G] epoch 6/20 | focal loss 0.0105 | early-stop PR-AUC 0.1143
+[stage graph_mlp_seed42_cap200_esfull] done in 37 s
+
+[stage graph_mlp_seed100_cap200_esfull] running ...
+  [graph G] epoch 1/20 | focal loss 0.0173 | early-stop PR-AUC 0.1048
+  [graph G] epoch 2/20 | focal loss 0.0125 | early-stop PR-AUC 0.1311
+  [graph G] epoch 3/20 | focal loss 0.0116 | early-stop PR-AUC 0.1154
+  [graph G] epoch 4/20 | focal loss 0.0111 | early-stop PR-AUC 0.1364
+  [graph G] epoch 5/20 | focal loss 0.0107 | early-stop PR-AUC 0.1358
+  [graph G] epoch 6/20 | focal loss 0.0101 | early-stop PR-AUC 0.1309
+  [graph G] epoch 7/20 | focal loss 0.0098 | early-stop PR-AUC 0.1598
+  [graph G] epoch 8/20 | focal loss 0.0093 | early-stop PR-AUC 0.1528
+  [graph G] epoch 9/20 | focal loss 0.0088 | early-stop PR-AUC 0.1447
+  [graph G] epoch 10/20 | focal loss 0.0085 | early-stop PR-AUC 0.1121
+[stage graph_mlp_seed100_cap200_esfull] done in 58 s
+
+[stage graph_mlp_seed255_cap200_esfull] running ...
+  [graph G] epoch 1/20 | focal loss 0.0168 | early-stop PR-AUC 0.1106
+  [graph G] epoch 2/20 | focal loss 0.0124 | early-stop PR-AUC 0.1262
+  [graph G] epoch 3/20 | focal loss 0.0116 | early-stop PR-AUC 0.1289
+  [graph G] epoch 4/20 | focal loss 0.0111 | early-stop PR-AUC 0.1285
+  [graph G] epoch 5/20 | focal loss 0.0107 | early-stop PR-AUC 0.0968
+  [graph G] epoch 6/20 | focal loss 0.0101 | early-stop PR-AUC 0.1517
+  [graph G] epoch 7/20 | focal loss 0.0096 | early-stop PR-AUC 0.1523
+  [graph G] epoch 8/20 | focal loss 0.0090 | early-stop PR-AUC 0.1202
+  [graph G] epoch 9/20 | focal loss 0.0090 | early-stop PR-AUC 0.1356
+  [graph G] epoch 10/20 | focal loss 0.0083 | early-stop PR-AUC 0.1048
+[stage graph_mlp_seed255_cap200_esfull] done in 57 s
+Test rows after 2022-09-10: 223 (134 laundering)
+
+Stage-1 choice on VALIDATION (PR-AUC): A+B=0.1537, A+B+H=0.1534 -> using A+B
+Full fusion on VALIDATION: best graph weight 0.75 (PR-AUC 0.1758)
+Cascade on VALIDATION: best N=5000, graph weight 0.75 (PR-AUC 0.1811); top of the grid:
+ n_candidates  w_graph  val_pr_auc
+         5000   0.7500      0.1811
+         2000   0.7500      0.1799
+         5000   0.5000      0.1794
+        10000   0.7500      0.1786
+         2000   0.5000      0.1785
+        20000   0.7500      0.1781
+Test laundering inside the 5000 stage-1 candidates: 50.6% (the most the cascade can recover)
+
+==============================================================================================================
+TEST RESULTS (3-seed averages; decision columns: FPR budget 0.001 chosen on validation)
+==============================================================================================================
+                                           model  roc_auc  pr_auc  recall@500  recall@1000  precision@1000  recall@5000  at_fpr_budget_recall  at_fpr_budget_precision  at_fpr_budget_f1
+                                      A: XGBoost   0.9749  0.1843      0.1904       0.2570          0.1930       0.4621                0.3209                   0.1453            0.2000
+                                     B: CNN-LSTM   0.9611  0.2135      0.2317       0.2876          0.2160       0.4834                0.3449                   0.1338            0.1928
+                       H: hybrid seq+tab network   0.9713  0.2561      0.2490       0.3036          0.2280       0.5100                0.3648                   0.1542            0.2168
+                         Stage 1: A+B (rank avg)   0.9732  0.2497      0.2370       0.2956          0.2220       0.5060                0.3555                   0.1562            0.2171
+                       Stage 1: A+B+H (rank avg)   0.9732  0.2530      0.2370       0.3049          0.2290       0.5113                0.3622                   0.1583            0.2203
+                        G: graph (decoupled GNN)   0.9594  0.2600      0.2756       0.3116          0.2340       0.4354                0.3209                   0.1920            0.2403
+                   Full fusion: A+B + G (w=0.75)   0.9668  0.2710      0.2636       0.3182          0.2390       0.4567                0.3395                   0.2066            0.2569
+Cascade: top-5000 of A+B re-scored by G (w=0.75)   0.9732  0.2732      0.2597       0.3009          0.2260       0.5060                0.3049                   0.2134            0.2511
+
+SAME MODELS, TEST ROWS UP TO 2022-09-10 ONLY
+                                           model  notail_roc_auc  notail_pr_auc  notail_recall@500  notail_recall@1000  notail_precision@1000  notail_recall@5000  notail_f1_at_budget
+                                      A: XGBoost          0.9712         0.1252             0.1653              0.2075                 0.1280              0.4003               0.1477
+                                     B: CNN-LSTM          0.9549         0.1162             0.1491              0.1977                 0.1220              0.4149               0.1309
+                       H: hybrid seq+tab network          0.9657         0.1499             0.1750              0.2285                 0.1410              0.4376               0.1547
+                         Stage 1: A+B (rank avg)          0.9687         0.1704             0.1815              0.2382                 0.1470              0.4473               0.1604
+                       Stage 1: A+B+H (rank avg)          0.9684         0.1680             0.1767              0.2382                 0.1470              0.4506               0.1625
+                        G: graph (decoupled GNN)          0.9526         0.1539             0.1864              0.2139                 0.1320              0.3533               0.1559
+                   Full fusion: A+B + G (w=0.75)          0.9611         0.1710             0.1880              0.2334                 0.1440              0.3744               0.1765
+Cascade: top-5000 of A+B re-scored by G (w=0.75)          0.9686         0.1770             0.1783              0.2285                 0.1410              0.4473               0.1731
+
+PER-SEED TEST RESULTS (each row = one independent single-seed system):
+ seed  A_pr_auc  A_notail_pr_auc  B_pr_auc  B_notail_pr_auc  H_pr_auc  H_notail_pr_auc  G_pr_auc  G_notail_pr_auc  stage1_pr_auc  stage1_f1_at_budget  stage1_notail_pr_auc  cascade_pr_auc  cascade_f1_at_budget  cascade_notail_pr_auc
+   42    0.1683           0.1095    0.2327           0.1284    0.2521           0.1393    0.2588           0.1525         0.2556               0.2127                0.1717          0.2786                0.2616                 0.1775
+  100    0.1896           0.1292    0.1757           0.0917    0.2556           0.1418    0.2439           0.1400         0.2334               0.2155                0.1586          0.2618                0.2456                 0.1707
+  255    0.1868           0.1268    0.2059           0.1048    0.2220           0.1286    0.2279           0.1225         0.2570               0.2169                0.1750          0.2776                0.2557                 0.1725
+mean +/- std over seeds:
+  A_pr_auc               0.1815 +/- 0.0116
+  A_notail_pr_auc        0.1218 +/- 0.0108
+  B_pr_auc               0.2048 +/- 0.0285
+  B_notail_pr_auc        0.1083 +/- 0.0186
+  H_pr_auc               0.2433 +/- 0.0185
+  H_notail_pr_auc        0.1365 +/- 0.0070
+  G_pr_auc               0.2435 +/- 0.0154
+  G_notail_pr_auc        0.1383 +/- 0.0151
+  stage1_pr_auc          0.2487 +/- 0.0132
+  stage1_f1_at_budget    0.2150 +/- 0.0021
+  stage1_notail_pr_auc   0.1684 +/- 0.0087
+  cascade_pr_auc         0.2727 +/- 0.0094
+  cascade_f1_at_budget   0.2543 +/- 0.0081
+  cascade_notail_pr_auc  0.1736 +/- 0.0035
+
+Comparison with earlier results (same time split, whole test set):
+                                                    model  pr_auc  recall@1000
+v3 best: Cascade: top-5000 of A+B re-scored by G (w=0.75)  0.2732       0.3009
+                           light v2: A+B, 5-seed ensemble  0.2351       0.2823
+                          light v2: A+B, single-seed mean  0.2355       0.2855
+                          full multi-view (heavy, 95 min)  0.2300       0.2770
+
+Latency per model (one seed): {'A': {'single_txn_latency_ms': 0.077, 'batch_txn_per_second': 1869412}, 'B': {'single_txn_latency_ms': 0.263, 'batch_txn_per_second': 237175}, 'H': {'single_txn_latency_ms': 0.32, 'batch_txn_per_second': 219994}, 'G': {'single_candidate_latency_ms': 0.054}}
+Stage timings (s): {'split': 0.2, 'branch_a_xgboost_seed42_trees150': 3.0, 'branch_a_xgboost_seed100_trees150': 3.0, 'branch_a_xgboost_seed255_trees150': 3.2, 'seq_clf_seed42_esfull_ep15_p3': 134.3, 'seq_clf_seed100_esfull_ep15_p3': 90.5, 'seq_clf_seed255_esfull_ep15_p3': 99.0, 'hybrid_seed42_esfull_ep15_p3': 68.7, 'hybrid_seed100_esfull_ep15_p3': 103.3, 'hybrid_seed255_esfull_ep15_p3': 58.1, 'graph_features_cap200': 34.6, 'graph_mlp_seed42_cap200_esfull': 36.9, 'graph_mlp_seed100_cap200_esfull': 58.1, 'graph_mlp_seed255_cap200_esfull': 57.5}
+Total wall time this run: 796.7 s
+
+Saved results to results_v3

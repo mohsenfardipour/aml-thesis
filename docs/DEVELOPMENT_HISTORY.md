@@ -13,7 +13,7 @@ The order of the scripts inside a phase is reconstructed from their content.
 | 5 | `aml_fraud_structure_diagnostics.py`, `aml_step0_...`, `aml_step1_...`, `aml_steps2to5_...` | Study the minority class; zone-aware oversampling | F1 0.187, but 0.134 without label-history features | Half of the precision came from past labels |
 | 6 | `legacy/aml_framework/` | Heavy multi-view: VGAE, autoencoder, One-Class SVM, HDBSCAN, stacking, NSGA-II | PR-AUC 0.230, about 95 min | The sequence branch alone gave 0.220; the heavy parts were not worth their cost |
 | 7 | `legacy/aml_light/`, `legacy/aml_light_v2/` | Only A (XGBoost) + B (CNN-LSTM), rank average | PR-AUC 0.2355 +/- 0.0090 over 5 seeds | Same accuracy, about 15x cheaper |
-| 8 | `aml_v3/` | Add H (hybrid network), G (graph review) and the two-stage cascade | **not evaluated on real data** | - |
+| 8 | `aml_v3/` | Add H (hybrid network), G (graph review) and the two-stage cascade | PR-AUC 0.2727 +/- 0.0094 (0.1736 without the sparse last days), 3 seeds | Cascade gain is small on normal days; H adds nothing to A+B |
 
 ## Decisions and why
 - **Label-history features removed.** They need confirmed investigations that do not exist at scoring time,
