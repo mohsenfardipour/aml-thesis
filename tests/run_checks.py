@@ -84,6 +84,17 @@ def main():
     views = [P.graph_day(x['src_id'].to_numpy(), x['dst_id'].to_numpy(), GF.edge_attributes(x), day, d, rows, n_nodes)[1]
              for x in (f, g)]
     assert np.array_equal(*views), "the graph review sees later days"
+    # the 'past' graph of graph_ablation.py must not even change when later rows of the SAME day change
+    import graph_ablation as GA
+    rows = np.arange(cut - 400, cut)
+    ts = f['ts'].to_numpy()
+    past = [GA.past_features(x['src_id'].to_numpy(), x['dst_id'].to_numpy(), GF.edge_attributes(x), ts, rows, n_nodes)
+            for x in (f, g)]
+    assert np.array_equal(*past) and past[0].any(), "the past graph sees later transactions"
+    same_day = [P.graph_day(x['src_id'].to_numpy(), x['dst_id'].to_numpy(), GF.edge_attributes(x), day, day[cut - 1],
+                            rows[day[rows] == day[cut - 1]], n_nodes)[1] for x in (f, g)]
+    assert not np.array_equal(*same_day), "this check cannot find a leak: the day graph should have changed"
+    print("[ok] past graph sees earlier transactions only")
     for td in ('2022-09-10', '2022-09-12'):
         a, b, c = P.split_days(day, td)
         assert day[a].max() < day[b].min() and day[b].max() < day[c].min(), "protocol split is not in time order"
@@ -118,6 +129,8 @@ def main():
     C.PROTOCOL_TEST_DAYS, C.PROTOCOL_SEEDS, C.PROTOCOL_WORKERS = ['2022-09-10', '2022-09-12'], [42, 100], 2
     res, _ = P.main()
     assert len(res) == 2 * 2 * 9, "the protocol lost some results"
+    res, _ = GA.main()
+    assert len(res) == 2 * 2 * 10, "the graph ablation lost some results"
     print("\n[ok] smoke run finished. ALL CHECKS PASSED")
 
 

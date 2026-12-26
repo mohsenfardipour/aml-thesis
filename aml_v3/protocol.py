@@ -227,9 +227,10 @@ def cascade(q1, qg, share, w):
     return out
 
 
-def score_window(folder, test_day, seeds):
+def score_window(folder, test_day, seeds, g_path=None):
     """Metrics of every system for all seeds of one test day. The stage-1 set, the fusion weight,
-    N and w are chosen once per window, by the mean validation PR-AUC over the seeds."""
+    N and w are chosen once per window, by the mean validation PR-AUC over the seeds.
+    g_path(folder, test_day, seed): file with other scores for branch G (graph_ablation.py)."""
     import evaluation as EV
     from sklearn.metrics import average_precision_score as AP
     y, day = np.load(os.path.join(folder, 'y.npy')), np.load(os.path.join(folder, 'day.npy'))
@@ -239,6 +240,8 @@ def score_window(folder, test_day, seeds):
     S, val_ap = {}, {k: [] for k in sets}
     for s in seeds:
         r = joblib.load(job_path(folder, test_day, s))
+        if g_path:
+            r['G'] = joblib.load(g_path(folder, test_day, s))
         S[s] = {k: (r[k]['val'], r[k]['test']) for k in 'ABHG'}
         for name, m in sets.items():
             S[s][name] = tuple(np.mean([rank01(r[k]['val'], r[k][part]) for k in m], axis=0) for part in ('val', 'test'))

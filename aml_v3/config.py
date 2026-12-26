@@ -102,6 +102,7 @@ PROTOCOL_SEEDS = [42, 100, 255, 7, 2024, 1, 2, 3, 4, 5]
 PROTOCOL_WORKERS = 4                             # processes at the same time; use 2 if memory runs out
 GRAPH_WINDOW_DAYS = 3                            # days of transactions the daily graph review looks at
 CASCADE_FRAC_GRID = [0.002, 0.005, 0.01, 0.02]   # stage-2 candidates as a share of the day
+GRAPH_BLOCK_MINUTES = 15                         # graph_ablation.py: the 'past' graph is rebuilt this often
 EQUIVALENCE_MARGIN = 0.02                        # PR-AUC difference that counts as "the same"
 
 # ---------------------------------------------------------------------------
@@ -115,5 +116,6 @@ NOT_IN_CACHE_KEY = {
     'WEIGHT_B', 'CASCADE_N_GRID', 'FUSION_W_GRID', 'FPR_BUDGET', 'ALERT_BUDGETS',   # used after the cached stages
     'XGB_N_JOBS', 'PROTOCOL_TEST_DAYS', 'PROTOCOL_SEEDS', 'PROTOCOL_WORKERS',                      # one job per day and seed
     'CASCADE_FRAC_GRID', 'EQUIVALENCE_MARGIN',
+    'GRAPH_BLOCK_MINUTES',                                                          # written in the file names
     'REPORT_LAST_DAY', 'NOT_IN_CACHE_KEY',
 }
