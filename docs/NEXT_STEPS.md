@@ -8,8 +8,9 @@
    Which N and w are chosen on validation? Does the cascade beat stage 1 on test? If w = 0 wins, report that.
 4. **Close the gaps between code and proposal** (table below).
 5. (rolling origin done, `RESULTS.md` A2) **Final protocol runs**, then ablations and one-factor sensitivity analysis on
-   validation. First ablation: G with earlier transactions only, because today's G also sees later transactions of the
-   same day. Also extend the candidate grid above 2%, since validation always chose the edge.
+   validation. The earlier-only graph is done (`RESULTS.md` A3): the gain needs the later
+   transactions of the day. Next: end-of-day review with full-day account statistics only, against cycles and second hop,
+   to see whether the graph structure itself matters. Also extend the candidate grid above 2%, since validation always chose the edge.
 6. **HI-Small** for external validity.
 7. **Second part of the thesis:** port zone-aware generation to the v3 features and the time split, then
    measure its effect by ablation.
@@ -21,7 +22,7 @@
 | Rolling origin, 10 seeds, daily Recall@K, statistics, N as a share | done in `protocol.py` |
 | Graph window of 1, 3 or 7 days, daily review | done for 3 days in `protocol.py`; 1 and 7 not compared yet |
 | Graph features computed for candidates only | cost measured: almost no saving |
-| Graph variant that sees only earlier transactions (ablation) | missing |
+| Graph variant that sees only earlier transactions (ablation) | done in `graph_ablation.py` |
 | Incoming sequence of the destination account (ablation) | missing |
 | Validation and test like normal days | main results on rows to 09-10 proposed, owner has not decided |
 | Automatic leakage test | added in `tests/run_checks.py` |

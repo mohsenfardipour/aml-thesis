@@ -9,8 +9,9 @@ explain commands step by step, and keep code and comments in simple English.
 ## Status
 - Stage 1, branches A and B: evaluated on the real data (light v2, 5 seeds). See `docs/RESULTS.md`.
 - Final protocol (4 test days, 10 seeds, `results_history/11_*`): the cascade gains +0.030 PR-AUC on 4 of 4 days, but the
-  Recall@1000 gain (+0.008) is not certain. H adds nothing to A+B. G also sees later transactions of the same day, so the
-  gain is not yet proven to come from the graph (`docs/RESULTS.md`, A2).
+  Recall@1000 gain (+0.008) is not certain. H adds nothing to A+B.
+- Graph ablation (`results_history/13_*`, `docs/RESULTS.md` A3): with earlier transactions only, the cascade gain is gone. G is
+  useful only as an end-of-day review; never present its gain as real-time detection.
 - 60/20/20 split (10 seeds, `results_history/12_*`): F1 24.2 +/- 1.3. Validation gave the graph weight 0, so no cascade gain there.
 - Synthetic-data part of the thesis: only legacy scripts, on the old random split.
 
@@ -23,6 +24,7 @@ python run_v3.py                  # or in Jupyter: import run_v3; run_v3.main()
 python run_v3.py --literature-split   # 60/20/20 split, 10 seeds
 python protocol.py                # final protocol, about 1.5 hours on 4 cores; run again to resume
 python protocol.py --report       # only the tables, from saved jobs
+python graph_ablation.py          # after protocol.py; day / past / no graph
 ```
 Set `CSV_PATH` in `aml_v3/config.py` first. It has been both `C:\Users\user\AML\aml\LI-Small_Trans.csv`
 and `C:\Users\user\Downloads\LI-Small_Trans.csv`; check which exists. The CSV is not in this folder.
@@ -49,6 +51,7 @@ and `C:\Users\user\Downloads\LI-Small_Trans.csv`; check which exists. The CSV is
 | `graph_model.py` | G: MLP on those features |
 | `evaluation.py` | ranks, metrics, fusion, cascade, validation grid |
 | `protocol.py` | final protocol: rolling one-day tests, daily graph review, paired statistics |
+| `graph_ablation.py` | branch G with the whole day, earlier transactions only, or no graph |
 | `run_v3.py` | cached stages, selection on validation, final report |
 
 Cascade score of the top-N stage-1 candidates: `1 + (1-w)*q1 + w*qG`; all others keep `q1`.

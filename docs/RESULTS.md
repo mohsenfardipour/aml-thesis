@@ -84,8 +84,29 @@ Limits to state in the thesis:
 - **Validation chose the largest candidate share (2%) on all 4 days**, the edge of the grid. A larger share may be better.
 - **The candidates save almost no time with this light G.** Account statistics take 3-4 s per day whatever is scored;
   scoring every row adds only 1.5-4.7 s. The cost argument for the cascade is therefore weak.
-- **G sees later transactions of the same day; stage 1 does not.** Part of the gain may come from this and not from the
-  graph structure. The ablation "graph with earlier transactions only" is needed before crediting the graph.
+- **G sees later transactions of the same day; stage 1 does not.** The next section shows that the gain depends on this.
+
+## A3. Graph ablation (log 13, `graph_ablation.py`, same 4 days x 10 seeds)
+`day` = graph of the whole day (A2). `past` = graph of the 3 days before each 15-minute block, earlier transactions only.
+`none` = the same network on the tabular features, no graph.
+
+| | day | past | none |
+| --- | --- | --- | --- |
+| G alone, PR-AUC | 0.1659 +/- 0.0052 | 0.1009 +/- 0.0070 | 0.0847 +/- 0.0090 |
+| Cascade, PR-AUC (stage 1: 0.1506) | 0.1808 +/- 0.0029 | 0.1496 +/- 0.0024 | 0.1506 +/- 0.0034 |
+| Cascade - Stage 1, interval | +0.030 [0.024, 0.036] | -0.001 [-0.002, 0.000] | 0.000 |
+| Days better | 4/4 | 1/4 | no change |
+| Days where validation gave the graph weight 0 | 0/4 | 2/4 | 4/4 |
+
+- **With earlier transactions only, the graph adds nothing to stage 1.** The whole gain needs the rest of the day.
+- The gain is not just "one more model": validation always gave the network without a graph weight 0.
+- Hypothesis 2 therefore holds only for an **end-of-day batch review**, where the later transactions really are known.
+  It must not be presented as real-time detection, and part of the gain over stage 1 is a difference in information.
+- G `past` was better than G `none` on 3 of 4 days (+0.016 [-0.005, 0.035]): a weak, uncertain graph signal.
+- Limits: `past` also misses the transactions of the same 15 minutes and the scored transaction itself, so it is a little
+  too strict. It is not known yet whether `day` needs the graph structure (cycles, second hop) or only the full-day
+  statistics of the two accounts.
+- F1 at the FPR budget differs slightly for a cascade with w = 0, because the cascade caps the alerts at its share of the day.
 
 ## B. Random split 80/10/10 (old, optimistic)
 Test: 692,405 transactions, 356 laundering. Zone-aware ensemble, log 04.
