@@ -95,6 +95,15 @@ def main():
                             rows[day[rows] == day[cut - 1]], n_nodes)[1] for x in (f, g)]
     assert not np.array_equal(*same_day), "this check cannot find a leak: the day graph should have changed"
     print("[ok] past graph sees earlier transactions only")
+    # the column groups of the structure ablation must match the order in which edge_features builds them
+    h = 4
+    mark = {'H': np.tile(np.repeat([1., 2., 3.], h), (n_nodes, 1)), 'n': n_nodes, 'keys': np.array([0]),
+            'A_cap': GF.sp.csr_matrix((n_nodes, n_nodes)), 'AT_cap': GF.sp.csr_matrix((n_nodes, n_nodes))}
+    X = GF.edge_features(mark, rows, f['src_id'].to_numpy(), f['dst_id'].to_numpy(), np.empty((len(rows), 0)), 0.0, 1.0)
+    col = lambda v: GA.structure_columns(v, X.shape[1])
+    assert (X[:, col('stats')] == 1).all() and len(col('stats')) == 2 * h, "wrong hop-1 columns"
+    assert set(col('cycles')) - set(col('stats')) == {0, 1} and set(col('hop2')) == set(range(2, X.shape[1]))
+    print("[ok] column groups of the structure ablation")
     for td in ('2022-09-10', '2022-09-12'):
         a, b, c = P.split_days(day, td)
         assert day[a].max() < day[b].min() and day[b].max() < day[c].min(), "protocol split is not in time order"
@@ -131,6 +140,8 @@ def main():
     assert len(res) == 2 * 2 * 9, "the protocol lost some results"
     res, _ = GA.main()
     assert len(res) == 2 * 2 * 10, "the graph ablation lost some results"
+    res, _ = GA.main(question='structure')
+    assert len(res) == 2 * 2 * 13, "the structure ablation lost some results"
     print("\n[ok] smoke run finished. ALL CHECKS PASSED")
 
 

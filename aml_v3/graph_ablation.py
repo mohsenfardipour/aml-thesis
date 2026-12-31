@@ -2,15 +2,23 @@
 Ablation of the graph branch: where does the gain of the graph review come from?
 
     python graph_ablation.py            # after protocol.py is finished
-    python graph_ablation.py --report
+    python graph_ablation.py --structure            # second question, see below
+    python graph_ablation.py --report               # only the tables (also with --structure)
 
-Three versions of branch G. Everything else (stage 1, training rows, seeds) is the same:
+First question (time): three versions of branch G. Everything else (stage 1, training rows, seeds) is the same:
   day  : the graph of protocol.py; it holds the whole day, so also LATER transactions of that day
   past : for every block of GRAPH_BLOCK_MINUTES, a graph of the GRAPH_WINDOW_DAYS days before the block.
          It holds only earlier transactions (not even those of the same block)
   none : the same network with the tabular features only, without any graph
 If 'past' keeps the gain, it does not need later transactions. If 'none' has the same gain,
 it comes from adding one more model, not from the graph.
+
+Second question (--structure): does the end-of-day graph 'day' need the graph structure? Parts of its features:
+  stats  : hop 1 only = counts, distinct counterparties, mean, std, max of the transactions of both accounts
+  cycles : stats + the 2-cycle and 3-cycle counts
+  hop2   : stats + the average statistics of the neighbours
+  day    : everything
+If 'stats' is as good as 'day', simple account statistics are enough.
 """
 import os
 import sys
@@ -24,7 +32,11 @@ import pandas as pd
 import config as C
 import protocol as P
 
-VARIANTS = ['past', 'none']                   # 'day' is already trained by protocol.py
+TIME = ['past', 'none']                       # 'day' is already trained by protocol.py
+STRUCTURE = ['stats', 'cycles', 'hop2']
+PAIRS = {'time': [('Cascade past', 'Cascade none'), ('Cascade day', 'Cascade past'), ('G past', 'G none'), ('G day', 'G past')],
+         'structure': [('Cascade day', 'Cascade stats'), ('Cascade cycles', 'Cascade stats'), ('Cascade hop2', 'Cascade stats'),
+                       ('G day', 'G stats'), ('G cycles', 'G stats'), ('G hop2', 'G stats')]}
 
 
 def past_file(folder, d):
@@ -101,9 +113,37 @@ def set_settings(settings):
         setattr(C, k, v)
 
 
+def structure_columns(variant, n_graph):
+    """Columns of the graph features used by a structure version. Order in graph_features.edge_features:
+    2 cycle columns, then for the source and for the destination account: hop 1, hop 2 out, hop 2 in."""
+    h = (n_graph - 2) // 6
+    assert n_graph == 2 + 6 * h
+    hop1 = np.r_[2:2 + h, 2 + 3 * h:2 + 4 * h]
+    return {'stats': hop1, 'cycles': np.r_[0:2, hop1], 'hop2': np.arange(2, n_graph)}[variant]
+
+
+class SomeColumns:
+    """The tabular features and only some of the graph features of P.GraphRows."""
+
+    def __init__(self, G, variant, mu, sd):
+        n_tab = G.tab.shape[1]
+        self.G, self.mu, self.sd = G, mu, sd
+        self.cols = np.r_[0:n_tab, n_tab + structure_columns(variant, G.shape[1] - n_tab)]
+        self.shape = (len(G), len(self.cols))
+
+    def __len__(self):
+        return self.shape[0]
+
+    def __getitem__(self, i):
+        X = self.G[i][:, self.cols]
+        return X if self.mu is None else (X - self.mu) / self.sd
+
+
 def graph_rows(variant, rows, day, tab, mu=None, sd=None):
     if variant == 'none':
         return tab if mu is None else (tab - mu) / sd
+    if variant in STRUCTURE:
+        return SomeColumns(P.GraphRows(P.W['folder'], rows, day, tab), variant, mu, sd)
     G = P.GraphRows(P.W['folder'], rows, day, tab, mu, sd)
     if variant == 'past':                              # same rows, other features
         G.parts = [np.load(past_file(P.W['folder'], d), mmap_mode='r') for d in np.unique(day[rows])]
@@ -133,11 +173,12 @@ def run_job(job):
 # ---------------------------------------------------------------------------
 # Step 3: report
 # ---------------------------------------------------------------------------
-def report(folder):
+def report(folder, question='time'):
+    variants = {'time': TIME, 'structure': STRUCTURE}[question]
     os.makedirs(C.RESULTS_DIR, exist_ok=True)
     seeds = list(C.PROTOCOL_SEEDS)
     parts, choices = [], []
-    for v in ['day'] + VARIANTS:
+    for v in ['day'] + variants:
         for d in C.PROTOCOL_TEST_DAYS:
             rows, c = P.score_window(folder, d, seeds, None if v == 'day' else g_path(v))
             r = pd.DataFrame(rows)
@@ -148,7 +189,7 @@ def report(folder):
             choices.append({'graph': v, **c})
     res, choices = pd.concat(parts, ignore_index=True), pd.DataFrame(choices)
     fmt = lambda x: f"{x:.4f}"
-    order = ['Stage 1'] + [f'{m} {v}' for m in ('G', 'Cascade', 'Fusion') for v in ['day'] + VARIANTS]
+    order = ['Stage 1'] + [f'{m} {v}' for m in ('G', 'Cascade', 'Fusion') for v in ['day'] + variants]
 
     print("\nCHOICES MADE ON THE VALIDATION DAYS")
     print(choices.to_string(index=False))
@@ -160,8 +201,8 @@ def report(folder):
     print("\nMEAN OVER TEST DAYS, +/- std over seeds")
     print(pd.DataFrame({c: [f"{a:.4f} +/- {b:.4f}" for a, b in zip(m[c], sd[c])] for c in keep}, index=order).to_string())
 
-    pairs = [(f'Cascade {v}', 'Stage 1') for v in ['day'] + VARIANTS] + \
-            [('Cascade past', 'Cascade none'), ('Cascade day', 'Cascade past'), ('G past', 'G none'), ('G day', 'G past')]
+    pairs = [(f'Cascade {v}', 'Stage 1') for v in ['day'] + variants] + \
+            PAIRS[question]
     tests = []
     for metric in ['pr_auc', 'recall@1000']:
         t = [P.compare(res, a, b, metric) for a, b in pairs]
@@ -172,11 +213,11 @@ def report(folder):
     print("\nPAIRED COMPARISONS (95% interval: bootstrap over the test days)")
     print(tests.to_string(index=False, float_format=fmt))
     for name, t in [('metrics', res), ('choices', choices), ('comparisons', tests)]:
-        t.to_csv(os.path.join(C.RESULTS_DIR, f'graph_ablation_{name}.csv'), index=False)
+        t.to_csv(os.path.join(C.RESULTS_DIR, f'graph_ablation_{question}_{name}.csv'), index=False)
     return res, tests
 
 
-def main(report_only=False):
+def main(report_only=False, question='time'):
     import data_features as DF
     from run_v3 import settings_hash
     folder = os.path.abspath(os.path.join(
@@ -189,16 +230,17 @@ def main(report_only=False):
         threads = max(1, (os.cpu_count() or 1) // C.PROTOCOL_WORKERS)
         os.environ.update({k: str(threads) for k in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS')},
                           OMP_WAIT_POLICY='PASSIVE')              # see protocol.py
-        prepare(folder)
-        jobs = [(v, d, s) for v in VARIANTS for d in C.PROTOCOL_TEST_DAYS for s in C.PROTOCOL_SEEDS
+        if question == 'time':
+            prepare(folder)
+        jobs = [(v, d, s) for v in (TIME if question == 'time' else STRUCTURE) for d in C.PROTOCOL_TEST_DAYS for s in C.PROTOCOL_SEEDS
                 if not os.path.exists(g_path(v)(folder, d, s))]
         print(f"{len(jobs)} jobs to run", flush=True)
         if jobs:
             with mp.get_context('spawn').Pool(C.PROTOCOL_WORKERS, P.init_worker, (folder, all_settings(), threads)) as pool:
                 for i, msg in enumerate(pool.imap_unordered(run_job, jobs, chunksize=1), 1):
                     print(f"[{i}/{len(jobs)}, {(time.time() - t0) / 60:.0f} min] {msg}", flush=True)
-    return report(folder)
+    return report(folder, question)
 
 
 if __name__ == '__main__':
-    main(report_only='--report' in sys.argv)
+    main(report_only='--report' in sys.argv, question='structure' if '--structure' in sys.argv else 'time')
