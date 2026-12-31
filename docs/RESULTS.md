@@ -104,9 +104,29 @@ Limits to state in the thesis:
   It must not be presented as real-time detection, and part of the gain over stage 1 is a difference in information.
 - G `past` was better than G `none` on 3 of 4 days (+0.016 [-0.005, 0.035]): a weak, uncertain graph signal.
 - Limits: `past` also misses the transactions of the same 15 minutes and the scored transaction itself, so it is a little
-  too strict. It is not known yet whether `day` needs the graph structure (cycles, second hop) or only the full-day
-  statistics of the two accounts.
+  too strict. Section A4 asks whether `day` needs the graph structure.
 - F1 at the FPR budget differs slightly for a cascade with w = 0, because the cascade caps the alerts at its share of the day.
+
+## A4. Structure ablation of the end-of-day review (log 14, `graph_ablation.py --structure`, 4 days x 10 seeds)
+`stats` = full-day statistics of the two accounts only (hop 1, with distinct counterparties). `cycles` = stats + 2- and
+3-cycles. `hop2` = stats + neighbour averages. `day` = everything.
+
+| | stats | cycles | hop2 | day |
+| --- | --- | --- | --- | --- |
+| G alone, validation PR-AUC | **0.1904** | 0.1891 | 0.1881 | 0.1826 |
+| G alone, PR-AUC | 0.1701 +/- 0.0079 | 0.1695 +/- 0.0065 | 0.1657 +/- 0.0059 | 0.1659 +/- 0.0052 |
+| G alone, Recall@1000 | 0.299 | 0.306 | 0.280 | 0.284 |
+| Cascade, PR-AUC | 0.1786 +/- 0.0072 | 0.1776 +/- 0.0049 | 0.1730 +/- 0.0049 | 0.1808 +/- 0.0029 |
+| Cascade, Recall@1000 | 0.303 | 0.306 | 0.292 | 0.301 |
+| Cascade - Stage 1, PR-AUC | +0.028 [-0.002, 0.045], 3/4 days | +0.027 [0.000, 0.044], 3/4 | +0.022 [-0.001, 0.037], 3/4 | +0.030 [0.024, 0.036], 4/4 |
+
+- **No sign that these graph structure features help.** G alone with `day` minus `stats`: -0.004 [-0.013, 0.008], inside the
+  equivalence margin. The end-of-day gain comes mostly from knowing the full-day behaviour of the two accounts.
+- The neighbour averages lower Recall@1000 of G on 4 of 4 days (-0.018 [-0.022, -0.015]). Cycles raise it a little
+  (+0.008 [0.001, 0.014], 3 of 4 days).
+- For the cascade it is less certain: `day` minus `stats` is +0.002 [-0.013, 0.028]. On 09-09 the `stats` cascade fell below
+  stage 1 (0.135 against 0.153), because validation gave G all the weight and that day's G was weak. `day` was steadier.
+- This is about our precomputed features and an MLP on LI-Small. It does not show that a trained GNN (GIN, PNA) cannot help.
 
 ## B. Random split 80/10/10 (old, optimistic)
 Test: 692,405 transactions, 356 laundering. Zone-aware ensemble, log 04.

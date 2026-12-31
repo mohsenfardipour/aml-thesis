@@ -9,8 +9,8 @@
 4. **Close the gaps between code and proposal** (table below).
 5. (rolling origin done, `RESULTS.md` A2) **Final protocol runs**, then ablations and one-factor sensitivity analysis on
    validation. The earlier-only graph is done (`RESULTS.md` A3): the gain needs the later
-   transactions of the day. Next: end-of-day review with full-day account statistics only, against cycles and second hop,
-   to see whether the graph structure itself matters. Also extend the candidate grid above 2%, since validation always chose the edge.
+   transactions of the day. The structure ablation is done too (`RESULTS.md` A4): account
+   statistics alone are about as good as the full graph. Also extend the candidate grid above 2%, since validation always chose the edge.
 6. **HI-Small** for external validity.
 7. **Second part of the thesis:** port zone-aware generation to the v3 features and the time split, then
    measure its effect by ablation.

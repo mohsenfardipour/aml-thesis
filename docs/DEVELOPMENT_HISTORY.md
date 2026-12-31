@@ -16,6 +16,7 @@ The order of the scripts inside a phase is reconstructed from their content.
 | 8 | `aml_v3/` | Add H (hybrid network), G (graph review) and the two-stage cascade | PR-AUC 0.2727 +/- 0.0094 (0.1736 without the sparse last days), 3 seeds | Cascade gain is small on normal days; H adds nothing to A+B |
 | 9 | `aml_v3/protocol.py` | Same models, final protocol: 4 one-day tests, 10 seeds, daily graph review | PR-AUC: stage 1 0.151, cascade 0.181 (better on 4/4 days) | Graph review improves the top of the list; Recall@1000 gain not certain |
 | 10 | `aml_v3/graph_ablation.py` | Graph with earlier transactions only, and no graph | Cascade gain +0.030 falls to -0.001 and 0 | The graph helps only as an end-of-day review |
+| 11 | `graph_ablation.py --structure` | End-of-day review with account statistics, cycles, neighbours | G alone 0.170 with statistics only, 0.166 with everything | Our graph structure features add nothing clear |
 
 ## Decisions and why
 - **Label-history features removed.** They need confirmed investigations that do not exist at scoring time,
