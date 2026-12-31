@@ -200,6 +200,9 @@ def report(folder, question='time'):
     keep = ['pr_auc'] + [f'recall@{k}' for k in C.ALERT_BUDGETS] + ['f1_at_budget']
     print("\nMEAN OVER TEST DAYS, +/- std over seeds")
     print(pd.DataFrame({c: [f"{a:.4f} +/- {b:.4f}" for a, b in zip(m[c], sd[c])] for c in keep}, index=order).to_string())
+    print("\nPRECISION AT FIXED RECALL, mean over test days, +/- std over seeds")
+    print(pd.DataFrame({c: [f"{a:.4f} +/- {b:.4f}" for a, b in zip(m[c], sd[c])]
+                        for c in [f'precision@recall{r * 100:g}%' for r in C.RECALL_LEVELS]}, index=order).to_string())
 
     pairs = [(f'Cascade {v}', 'Stage 1') for v in ['day'] + variants] + \
             PAIRS[question]

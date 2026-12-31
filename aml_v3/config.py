@@ -90,6 +90,7 @@ CASCADE_N_GRID = [2000, 5000, 10000, 20000]     # number of stage-1 candidates s
 FUSION_W_GRID = [0.0, 0.25, 0.5, 0.75, 1.0]      # weight of G when combining with stage 1
 FPR_BUDGET = 0.001
 ALERT_BUDGETS = [500, 1000, 2000, 5000]
+RECALL_LEVELS = [0.01, 0.05, 0.10, 0.50]         # precision is reported at these recall levels (as in Johannessen & Jullum)
 # Normal activity in LI-Small stops after this day; the few later rows are 60% laundering.
 # Test scores are reported twice: on all rows, and on rows up to this day (None = only all rows).
 REPORT_LAST_DAY = "2022-09-10"
@@ -113,7 +114,7 @@ NOT_IN_CACHE_KEY = {
     'CSV_PATH', 'FEATURE_CACHE_DIR', 'FEATURE_VERSION', 'FORCE_REBUILD_FEATURES',   # data has its own fingerprint
     'ARTIFACT_DIR', 'FORCE_RERUN_STAGES', 'RESULTS_DIR', 'MODEL_DIR', 'DEVICE',
     'SEEDS', 'RUN_HYBRID', 'RUN_GRAPH',                                             # one stage per seed and branch
-    'WEIGHT_B', 'CASCADE_N_GRID', 'FUSION_W_GRID', 'FPR_BUDGET', 'ALERT_BUDGETS',   # used after the cached stages
+    'WEIGHT_B', 'CASCADE_N_GRID', 'FUSION_W_GRID', 'FPR_BUDGET', 'ALERT_BUDGETS', 'RECALL_LEVELS',   # used after the cached stages
     'XGB_N_JOBS', 'PROTOCOL_TEST_DAYS', 'PROTOCOL_SEEDS', 'PROTOCOL_WORKERS',                      # one job per day and seed
     'CASCADE_FRAC_GRID', 'EQUIVALENCE_MARGIN',
     'GRAPH_BLOCK_MINUTES',                                                          # written in the file names

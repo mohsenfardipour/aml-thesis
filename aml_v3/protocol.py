@@ -334,6 +334,9 @@ def report(folder):
     summary = pd.DataFrame({c: [f"{a:.4f} +/- {b:.4f}" for a, b in zip(m[c], sd[c])] for c in keep}, index=order)
     print("\nMEAN OVER TEST DAYS, +/- std over seeds (Recall@K: K alerts per day)")
     print(summary.to_string())
+    levels = [f'precision@recall{r * 100:g}%' for r in C.RECALL_LEVELS]
+    print("\nPRECISION AT FIXED RECALL, mean over test days, +/- std over seeds")
+    print(pd.DataFrame({c: [f"{a:.4f} +/- {b:.4f}" for a, b in zip(m[c], sd[c])] for c in levels}, index=order).to_string())
 
     tests = []
     for metric in ['pr_auc', 'recall@1000']:

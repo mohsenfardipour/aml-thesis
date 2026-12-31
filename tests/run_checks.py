@@ -114,6 +114,9 @@ def main():
     assert np.array_equal(np.unique(s, return_inverse=True)[1], np.unique(q, return_inverse=True)[1]), "rank01 changed the order"
     c = P.cascade(q, g1, 0.01, 0.0)
     assert np.array_equal(np.unique(q, return_inverse=True)[1], np.unique(c, return_inverse=True)[1]), "w=0 is not stage 1"
+    import evaluation as EV
+    p = EV.precision_at_recall(np.array([1, 0, 1, 0, 0, 1, 0, 1]), np.array([.9, .8, .7, .6, .5, .4, .4, .1]), [0.01, 0.5, 0.75, 1.0])
+    assert np.allclose(list(p.values()), [1, 2 / 3, 3 / 7, 4 / 8]), "precision at recall is wrong"
     print("[ok] daily graph review and protocol split do not see later days")
 
     # 3. smoke run

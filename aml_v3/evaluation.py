@@ -19,6 +19,20 @@ def rank_average(a_val, b_val, a_other, b_other, weight_b=C.WEIGHT_B):
     return (1 - weight_b) * qa + weight_b * qb
 
 
+def precision_at_recall(y, score, levels=None):
+    """Precision of the shortest alert list that finds at least this share of all laundering.
+    Transactions with the same score enter the list together, so ties cannot flatter the result."""
+    order = np.argsort(-score, kind='stable')
+    s, hits = score[order], np.cumsum(y[order])
+    end = np.flatnonzero(np.r_[s[1:] != s[:-1], True])                # last position of every group of equal scores
+    out = {}
+    for r in (C.RECALL_LEVELS if levels is None else levels):
+        need = max(int(np.ceil(r * hits[-1] - 1e-9)), 1)
+        k = end[np.searchsorted(hits[end], need)]
+        out[f'precision@recall{r * 100:g}%'] = float(hits[k] / (k + 1))
+    return out
+
+
 def ranking_metrics(y, score):
     res = {'roc_auc': float(roc_auc_score(y, score)),
            'pr_auc': float(average_precision_score(y, score))}
@@ -28,6 +42,7 @@ def ranking_metrics(y, score):
         hits = int(y[order[:K]].sum())
         res[f'recall@{K}'] = hits / P
         res[f'precision@{K}'] = hits / K
+    res.update(precision_at_recall(y, score))
     return res
 
 
