@@ -1,0 +1,795 @@
+Artifact folder: ./artifacts/protocol_72eeb4fe1ca9c7b409b1e4c2ca25e478_486059d2d4
+Feature cache HIT -> ./feature_cache/features_v3_72eeb4fe1ca9c7b409b1e4c2ca25e478.pkl
+  past graph, day 2022-09-08: 482,773 rows, 365 s
+  past graph, day 2022-09-07: 482,751 rows, 368 s
+  past graph, day 2022-09-10: 208,325 rows, 396 s
+  past graph, day 2022-09-09: 654,467 rows, 415 s
+  past graph, day 2022-09-05: 52,818 rows, 270 s
+  past graph, day 2022-09-06: 482,089 rows, 275 s
+  past graph, day 2022-09-04: 22,920 rows, 392 s
+  past graph, day 2022-09-01: 121,065 rows, 265 s
+  past graph, day 2022-09-03: 22,931 rows, 566 s
+  past graph, day 2022-09-02: 82,265 rows, 470 s
+80 jobs to run
+  [graph G] epoch 1/20 | focal loss 0.0179 | early-stop PR-AUC 0.3736
+  [graph G] epoch 1/20 | focal loss 0.0174 | early-stop PR-AUC 0.3575
+  [graph G] epoch 1/20 | focal loss 0.0181 | early-stop PR-AUC 0.3718
+  [graph G] epoch 1/20 | focal loss 0.0177 | early-stop PR-AUC 0.3849
+  [graph G] epoch 2/20 | focal loss 0.0118 | early-stop PR-AUC 0.3928
+  [graph G] epoch 2/20 | focal loss 0.0117 | early-stop PR-AUC 0.3957
+  [graph G] epoch 2/20 | focal loss 0.0115 | early-stop PR-AUC 0.4063
+  [graph G] epoch 2/20 | focal loss 0.0117 | early-stop PR-AUC 0.3970
+  [graph G] epoch 3/20 | focal loss 0.0102 | early-stop PR-AUC 0.3952
+  [graph G] epoch 3/20 | focal loss 0.0097 | early-stop PR-AUC 0.3921
+  [graph G] epoch 3/20 | focal loss 0.0101 | early-stop PR-AUC 0.4250
+  [graph G] epoch 3/20 | focal loss 0.0099 | early-stop PR-AUC 0.3946
+  [graph G] epoch 4/20 | focal loss 0.0088 | early-stop PR-AUC 0.3996
+  [graph G] epoch 4/20 | focal loss 0.0085 | early-stop PR-AUC 0.4059
+  [graph G] epoch 4/20 | focal loss 0.0084 | early-stop PR-AUC 0.4070
+  [graph G] epoch 4/20 | focal loss 0.0083 | early-stop PR-AUC 0.4022
+  [graph G] epoch 5/20 | focal loss 0.0078 | early-stop PR-AUC 0.3753
+  [graph G] epoch 5/20 | focal loss 0.0074 | early-stop PR-AUC 0.4005
+  [graph G] epoch 5/20 | focal loss 0.0072 | early-stop PR-AUC 0.3886
+  [graph G] epoch 5/20 | focal loss 0.0075 | early-stop PR-AUC 0.4103
+[1/80, 20 min] past 2022-09-07 seed 255: 70 s
+  [graph G] epoch 6/20 | focal loss 0.0069 | early-stop PR-AUC 0.3912
+  [graph G] epoch 6/20 | focal loss 0.0064 | early-stop PR-AUC 0.4071
+  [graph G] epoch 6/20 | focal loss 0.0064 | early-stop PR-AUC 0.3692
+[2/80, 20 min] past 2022-09-07 seed 100: 81 s
+  [graph G] epoch 7/20 | focal loss 0.0060 | early-stop PR-AUC 0.3948
+  [graph G] epoch 1/20 | focal loss 0.0184 | early-stop PR-AUC 0.3575
+  [graph G] epoch 7/20 | focal loss 0.0059 | early-stop PR-AUC 0.3758
+[3/80, 20 min] past 2022-09-07 seed 42: 90 s
+  [graph G] epoch 1/20 | focal loss 0.0175 | early-stop PR-AUC 0.3863
+[4/80, 20 min] past 2022-09-07 seed 7: 93 s
+  [graph G] epoch 2/20 | focal loss 0.0117 | early-stop PR-AUC 0.3826
+  [graph G] epoch 1/20 | focal loss 0.0178 | early-stop PR-AUC 0.4049
+  [graph G] epoch 2/20 | focal loss 0.0114 | early-stop PR-AUC 0.3860
+  [graph G] epoch 3/20 | focal loss 0.0099 | early-stop PR-AUC 0.4035
+  [graph G] epoch 1/20 | focal loss 0.0178 | early-stop PR-AUC 0.3783
+  [graph G] epoch 2/20 | focal loss 0.0116 | early-stop PR-AUC 0.4118
+  [graph G] epoch 3/20 | focal loss 0.0099 | early-stop PR-AUC 0.4108
+  [graph G] epoch 4/20 | focal loss 0.0085 | early-stop PR-AUC 0.3828
+  [graph G] epoch 2/20 | focal loss 0.0116 | early-stop PR-AUC 0.4122
+  [graph G] epoch 3/20 | focal loss 0.0099 | early-stop PR-AUC 0.4172
+  [graph G] epoch 4/20 | focal loss 0.0085 | early-stop PR-AUC 0.4126
+  [graph G] epoch 5/20 | focal loss 0.0075 | early-stop PR-AUC 0.3648
+  [graph G] epoch 3/20 | focal loss 0.0100 | early-stop PR-AUC 0.4101
+  [graph G] epoch 5/20 | focal loss 0.0074 | early-stop PR-AUC 0.4100
+  [graph G] epoch 4/20 | focal loss 0.0085 | early-stop PR-AUC 0.3874
+  [graph G] epoch 6/20 | focal loss 0.0066 | early-stop PR-AUC 0.3766
+  [graph G] epoch 4/20 | focal loss 0.0084 | early-stop PR-AUC 0.4080
+[5/80, 21 min] past 2022-09-07 seed 2024: 77 s
+  [graph G] epoch 5/20 | focal loss 0.0074 | early-stop PR-AUC 0.4117
+  [graph G] epoch 6/20 | focal loss 0.0064 | early-stop PR-AUC 0.4218
+  [graph G] epoch 5/20 | focal loss 0.0075 | early-stop PR-AUC 0.4030
+  [graph G] epoch 6/20 | focal loss 0.0065 | early-stop PR-AUC 0.4099
+  [graph G] epoch 7/20 | focal loss 0.0058 | early-stop PR-AUC 0.4042
+[6/80, 21 min] past 2022-09-07 seed 3: 69 s
+  [graph G] epoch 1/20 | focal loss 0.0179 | early-stop PR-AUC 0.3861
+[7/80, 21 min] past 2022-09-07 seed 2: 79 s
+  [graph G] epoch 8/20 | focal loss 0.0055 | early-stop PR-AUC 0.3850
+  [graph G] epoch 2/20 | focal loss 0.0116 | early-stop PR-AUC 0.3935
+  [graph G] epoch 1/20 | focal loss 0.0183 | early-stop PR-AUC 0.3636
+  [graph G] epoch 1/20 | focal loss 0.0173 | early-stop PR-AUC 0.4364
+  [graph G] epoch 9/20 | focal loss 0.0049 | early-stop PR-AUC 0.3830
+  [graph G] epoch 3/20 | focal loss 0.0099 | early-stop PR-AUC 0.3980
+  [graph G] epoch 2/20 | focal loss 0.0116 | early-stop PR-AUC 0.3916
+[8/80, 22 min] past 2022-09-07 seed 1: 110 s
+  [graph G] epoch 2/20 | focal loss 0.0120 | early-stop PR-AUC 0.4547
+  [graph G] epoch 4/20 | focal loss 0.0085 | early-stop PR-AUC 0.3997
+  [graph G] epoch 3/20 | focal loss 0.0100 | early-stop PR-AUC 0.3688
+  [graph G] epoch 3/20 | focal loss 0.0107 | early-stop PR-AUC 0.4837
+  [graph G] epoch 1/20 | focal loss 0.0179 | early-stop PR-AUC 0.4300
+  [graph G] epoch 5/20 | focal loss 0.0075 | early-stop PR-AUC 0.4122
+  [graph G] epoch 4/20 | focal loss 0.0084 | early-stop PR-AUC 0.4033
+  [graph G] epoch 4/20 | focal loss 0.0094 | early-stop PR-AUC 0.4790
+  [graph G] epoch 2/20 | focal loss 0.0118 | early-stop PR-AUC 0.4925
+  [graph G] epoch 6/20 | focal loss 0.0067 | early-stop PR-AUC 0.3931
+  [graph G] epoch 5/20 | focal loss 0.0075 | early-stop PR-AUC 0.4074
+  [graph G] epoch 5/20 | focal loss 0.0085 | early-stop PR-AUC 0.4872
+  [graph G] epoch 3/20 | focal loss 0.0104 | early-stop PR-AUC 0.5072
+  [graph G] epoch 7/20 | focal loss 0.0058 | early-stop PR-AUC 0.3840
+  [graph G] epoch 6/20 | focal loss 0.0065 | early-stop PR-AUC 0.4114
+  [graph G] epoch 6/20 | focal loss 0.0076 | early-stop PR-AUC 0.4795
+  [graph G] epoch 4/20 | focal loss 0.0092 | early-stop PR-AUC 0.4944
+  [graph G] epoch 8/20 | focal loss 0.0052 | early-stop PR-AUC 0.3756
+  [graph G] epoch 7/20 | focal loss 0.0058 | early-stop PR-AUC 0.3991
+  [graph G] epoch 7/20 | focal loss 0.0070 | early-stop PR-AUC 0.4791
+[9/80, 23 min] past 2022-09-07 seed 4: 103 s
+  [graph G] epoch 5/20 | focal loss 0.0082 | early-stop PR-AUC 0.4747
+  [graph G] epoch 8/20 | focal loss 0.0051 | early-stop PR-AUC 0.3982
+  [graph G] epoch 8/20 | focal loss 0.0066 | early-stop PR-AUC 0.4954
+  [graph G] epoch 6/20 | focal loss 0.0074 | early-stop PR-AUC 0.4920
+  [graph G] epoch 1/20 | focal loss 0.0177 | early-stop PR-AUC 0.4656
+  [graph G] epoch 9/20 | focal loss 0.0052 | early-stop PR-AUC 0.4196
+  [graph G] epoch 9/20 | focal loss 0.0061 | early-stop PR-AUC 0.4642
+[10/80, 23 min] past 2022-09-08 seed 100: 82 s
+  [graph G] epoch 2/20 | focal loss 0.0121 | early-stop PR-AUC 0.4676
+  [graph G] epoch 10/20 | focal loss 0.0048 | early-stop PR-AUC 0.4143
+  [graph G] epoch 10/20 | focal loss 0.0055 | early-stop PR-AUC 0.4723
+  [graph G] epoch 1/20 | focal loss 0.0184 | early-stop PR-AUC 0.4628
+  [graph G] epoch 3/20 | focal loss 0.0106 | early-stop PR-AUC 0.4765
+  [graph G] epoch 11/20 | focal loss 0.0045 | early-stop PR-AUC 0.4051
+  [graph G] epoch 11/20 | focal loss 0.0053 | early-stop PR-AUC 0.4612
+  [graph G] epoch 2/20 | focal loss 0.0121 | early-stop PR-AUC 0.4705
+  [graph G] epoch 4/20 | focal loss 0.0096 | early-stop PR-AUC 0.4781
+[11/80, 24 min] past 2022-09-08 seed 42: 135 s
+  [graph G] epoch 12/20 | focal loss 0.0042 | early-stop PR-AUC 0.3973
+  [graph G] epoch 3/20 | focal loss 0.0107 | early-stop PR-AUC 0.4722
+  [graph G] epoch 5/20 | focal loss 0.0086 | early-stop PR-AUC 0.4577
+[12/80, 24 min] past 2022-09-07 seed 5: 151 s
+  [graph G] epoch 1/20 | focal loss 0.0186 | early-stop PR-AUC 0.4350
+  [graph G] epoch 4/20 | focal loss 0.0095 | early-stop PR-AUC 0.4811
+  [graph G] epoch 6/20 | focal loss 0.0076 | early-stop PR-AUC 0.4617
+  [graph G] epoch 1/20 | focal loss 0.0174 | early-stop PR-AUC 0.4508
+  [graph G] epoch 2/20 | focal loss 0.0121 | early-stop PR-AUC 0.4816
+  [graph G] epoch 5/20 | focal loss 0.0087 | early-stop PR-AUC 0.4870
+  [graph G] epoch 7/20 | focal loss 0.0069 | early-stop PR-AUC 0.4425
+  [graph G] epoch 2/20 | focal loss 0.0119 | early-stop PR-AUC 0.4562
+  [graph G] epoch 3/20 | focal loss 0.0107 | early-stop PR-AUC 0.4904
+[13/80, 24 min] past 2022-09-08 seed 255: 96 s
+  [graph G] epoch 6/20 | focal loss 0.0078 | early-stop PR-AUC 0.4686
+  [graph G] epoch 3/20 | focal loss 0.0106 | early-stop PR-AUC 0.4732
+  [graph G] epoch 4/20 | focal loss 0.0096 | early-stop PR-AUC 0.4972
+  [graph G] epoch 7/20 | focal loss 0.0072 | early-stop PR-AUC 0.4581
+  [graph G] epoch 1/20 | focal loss 0.0177 | early-stop PR-AUC 0.4527
+  [graph G] epoch 4/20 | focal loss 0.0094 | early-stop PR-AUC 0.4821
+  [graph G] epoch 5/20 | focal loss 0.0088 | early-stop PR-AUC 0.4819
+  [graph G] epoch 8/20 | focal loss 0.0065 | early-stop PR-AUC 0.4527
+  [graph G] epoch 2/20 | focal loss 0.0119 | early-stop PR-AUC 0.4801
+  [graph G] epoch 5/20 | focal loss 0.0083 | early-stop PR-AUC 0.4674
+[14/80, 25 min] past 2022-09-08 seed 7: 106 s
+  [graph G] epoch 6/20 | focal loss 0.0079 | early-stop PR-AUC 0.5003
+  [graph G] epoch 3/20 | focal loss 0.0104 | early-stop PR-AUC 0.4755
+  [graph G] epoch 6/20 | focal loss 0.0075 | early-stop PR-AUC 0.4396
+  [graph G] epoch 7/20 | focal loss 0.0073 | early-stop PR-AUC 0.4954
+  [graph G] epoch 1/20 | focal loss 0.0176 | early-stop PR-AUC 0.4647
+  [graph G] epoch 4/20 | focal loss 0.0095 | early-stop PR-AUC 0.4664
+  [graph G] epoch 7/20 | focal loss 0.0070 | early-stop PR-AUC 0.4596
+  [graph G] epoch 8/20 | focal loss 0.0066 | early-stop PR-AUC 0.4886
+  [graph G] epoch 2/20 | focal loss 0.0121 | early-stop PR-AUC 0.4957
+[15/80, 25 min] past 2022-09-08 seed 1: 98 s
+  [graph G] epoch 5/20 | focal loss 0.0086 | early-stop PR-AUC 0.4721
+  [graph G] epoch 9/20 | focal loss 0.0062 | early-stop PR-AUC 0.4820
+  [graph G] epoch 3/20 | focal loss 0.0105 | early-stop PR-AUC 0.4538
+[16/80, 26 min] past 2022-09-08 seed 2: 80 s
+  [graph G] epoch 1/20 | focal loss 0.0184 | early-stop PR-AUC 0.4707
+[17/80, 26 min] past 2022-09-08 seed 2024: 128 s
+  [graph G] epoch 4/20 | focal loss 0.0095 | early-stop PR-AUC 0.4595
+  [graph G] epoch 1/20 | focal loss 0.0188 | early-stop PR-AUC 0.4469
+  [graph G] epoch 2/20 | focal loss 0.0119 | early-stop PR-AUC 0.4612
+  [graph G] epoch 1/20 | focal loss 0.0172 | early-stop PR-AUC 0.4212
+  [graph G] epoch 5/20 | focal loss 0.0086 | early-stop PR-AUC 0.4778
+  [graph G] epoch 2/20 | focal loss 0.0121 | early-stop PR-AUC 0.4623
+  [graph G] epoch 3/20 | focal loss 0.0105 | early-stop PR-AUC 0.4747
+[18/80, 26 min] past 2022-09-08 seed 3: 82 s
+  [graph G] epoch 2/20 | focal loss 0.0123 | early-stop PR-AUC 0.4431
+  [graph G] epoch 3/20 | focal loss 0.0106 | early-stop PR-AUC 0.4882
+  [graph G] epoch 4/20 | focal loss 0.0095 | early-stop PR-AUC 0.4539
+  [graph G] epoch 3/20 | focal loss 0.0110 | early-stop PR-AUC 0.4612
+  [graph G] epoch 1/20 | focal loss 0.0176 | early-stop PR-AUC 0.4421
+  [graph G] epoch 4/20 | focal loss 0.0094 | early-stop PR-AUC 0.4678
+  [graph G] epoch 5/20 | focal loss 0.0085 | early-stop PR-AUC 0.4636
+  [graph G] epoch 4/20 | focal loss 0.0103 | early-stop PR-AUC 0.4735
+  [graph G] epoch 2/20 | focal loss 0.0122 | early-stop PR-AUC 0.4655
+  [graph G] epoch 5/20 | focal loss 0.0086 | early-stop PR-AUC 0.4833
+  [graph G] epoch 6/20 | focal loss 0.0076 | early-stop PR-AUC 0.4602
+  [graph G] epoch 5/20 | focal loss 0.0095 | early-stop PR-AUC 0.4698
+  [graph G] epoch 3/20 | focal loss 0.0110 | early-stop PR-AUC 0.4603
+[19/80, 27 min] past 2022-09-08 seed 4: 91 s
+  [graph G] epoch 6/20 | focal loss 0.0078 | early-stop PR-AUC 0.4654
+  [graph G] epoch 6/20 | focal loss 0.0087 | early-stop PR-AUC 0.4753
+[20/80, 27 min] past 2022-09-08 seed 5: 89 s
+  [graph G] epoch 4/20 | focal loss 0.0101 | early-stop PR-AUC 0.4575
+  [graph G] epoch 1/20 | focal loss 0.0175 | early-stop PR-AUC 0.4542
+  [graph G] epoch 7/20 | focal loss 0.0082 | early-stop PR-AUC 0.4775
+  [graph G] epoch 5/20 | focal loss 0.0093 | early-stop PR-AUC 0.4564
+  [graph G] epoch 1/20 | focal loss 0.0182 | early-stop PR-AUC 0.4224
+  [graph G] epoch 2/20 | focal loss 0.0124 | early-stop PR-AUC 0.4683
+  [graph G] epoch 8/20 | focal loss 0.0074 | early-stop PR-AUC 0.4713
+[21/80, 28 min] past 2022-09-09 seed 100: 78 s
+  [graph G] epoch 2/20 | focal loss 0.0125 | early-stop PR-AUC 0.4635
+  [graph G] epoch 3/20 | focal loss 0.0112 | early-stop PR-AUC 0.4999
+  [graph G] epoch 9/20 | focal loss 0.0069 | early-stop PR-AUC 0.4776
+  [graph G] epoch 3/20 | focal loss 0.0113 | early-stop PR-AUC 0.4646
+  [graph G] epoch 1/20 | focal loss 0.0186 | early-stop PR-AUC 0.4453
+  [graph G] epoch 4/20 | focal loss 0.0104 | early-stop PR-AUC 0.4803
+  [graph G] epoch 10/20 | focal loss 0.0065 | early-stop PR-AUC 0.4650
+  [graph G] epoch 2/20 | focal loss 0.0123 | early-stop PR-AUC 0.4602
+  [graph G] epoch 4/20 | focal loss 0.0103 | early-stop PR-AUC 0.4671
+  [graph G] epoch 5/20 | focal loss 0.0095 | early-stop PR-AUC 0.4615
+  [graph G] epoch 11/20 | focal loss 0.0061 | early-stop PR-AUC 0.4840
+  [graph G] epoch 3/20 | focal loss 0.0112 | early-stop PR-AUC 0.4590
+  [graph G] epoch 5/20 | focal loss 0.0096 | early-stop PR-AUC 0.4435
+  [graph G] epoch 6/20 | focal loss 0.0088 | early-stop PR-AUC 0.4974
+  [graph G] epoch 12/20 | focal loss 0.0059 | early-stop PR-AUC 0.4936
+  [graph G] epoch 4/20 | focal loss 0.0102 | early-stop PR-AUC 0.4923
+  [graph G] epoch 6/20 | focal loss 0.0088 | early-stop PR-AUC 0.4627
+[22/80, 28 min] past 2022-09-09 seed 255: 84 s
+  [graph G] epoch 13/20 | focal loss 0.0056 | early-stop PR-AUC 0.4950
+  [graph G] epoch 5/20 | focal loss 0.0095 | early-stop PR-AUC 0.4651
+  [graph G] epoch 7/20 | focal loss 0.0081 | early-stop PR-AUC 0.4561
+  [graph G] epoch 1/20 | focal loss 0.0179 | early-stop PR-AUC 0.4414
+  [graph G] epoch 14/20 | focal loss 0.0053 | early-stop PR-AUC 0.4597
+[23/80, 29 min] past 2022-09-09 seed 7: 91 s
+  [graph G] epoch 6/20 | focal loss 0.0087 | early-stop PR-AUC 0.4938
+  [graph G] epoch 2/20 | focal loss 0.0122 | early-stop PR-AUC 0.4639
+  [graph G] epoch 15/20 | focal loss 0.0052 | early-stop PR-AUC 0.4780
+  [graph G] epoch 7/20 | focal loss 0.0081 | early-stop PR-AUC 0.4891
+  [graph G] epoch 1/20 | focal loss 0.0178 | early-stop PR-AUC 0.4355
+  [graph G] epoch 3/20 | focal loss 0.0111 | early-stop PR-AUC 0.4733
+  [graph G] epoch 16/20 | focal loss 0.0050 | early-stop PR-AUC 0.4765
+  [graph G] epoch 8/20 | focal loss 0.0074 | early-stop PR-AUC 0.4608
+  [graph G] epoch 2/20 | focal loss 0.0122 | early-stop PR-AUC 0.4596
+[24/80, 29 min] past 2022-09-09 seed 42: 201 s
+  [graph G] epoch 4/20 | focal loss 0.0102 | early-stop PR-AUC 0.4768
+  [graph G] epoch 9/20 | focal loss 0.0071 | early-stop PR-AUC 0.4840
+  [graph G] epoch 3/20 | focal loss 0.0110 | early-stop PR-AUC 0.4912
+  [graph G] epoch 5/20 | focal loss 0.0094 | early-stop PR-AUC 0.4674
+  [graph G] epoch 1/20 | focal loss 0.0175 | early-stop PR-AUC 0.4585
+[25/80, 29 min] past 2022-09-09 seed 2024: 111 s
+  [graph G] epoch 4/20 | focal loss 0.0101 | early-stop PR-AUC 0.4805
+  [graph G] epoch 6/20 | focal loss 0.0088 | early-stop PR-AUC 0.4661
+  [graph G] epoch 2/20 | focal loss 0.0123 | early-stop PR-AUC 0.4781
+  [graph G] epoch 1/20 | focal loss 0.0180 | early-stop PR-AUC 0.4240
+  [graph G] epoch 5/20 | focal loss 0.0093 | early-stop PR-AUC 0.4762
+  [graph G] epoch 7/20 | focal loss 0.0080 | early-stop PR-AUC 0.4776
+  [graph G] epoch 3/20 | focal loss 0.0110 | early-stop PR-AUC 0.4744
+  [graph G] epoch 2/20 | focal loss 0.0122 | early-stop PR-AUC 0.4654
+  [graph G] epoch 6/20 | focal loss 0.0087 | early-stop PR-AUC 0.4693
+  [graph G] epoch 8/20 | focal loss 0.0074 | early-stop PR-AUC 0.4865
+  [graph G] epoch 4/20 | focal loss 0.0102 | early-stop PR-AUC 0.4883
+[26/80, 30 min] past 2022-09-09 seed 2: 78 s
+  [graph G] epoch 3/20 | focal loss 0.0110 | early-stop PR-AUC 0.4793
+  [graph G] epoch 9/20 | focal loss 0.0070 | early-stop PR-AUC 0.4891
+  [graph G] epoch 5/20 | focal loss 0.0092 | early-stop PR-AUC 0.5004
+  [graph G] epoch 4/20 | focal loss 0.0104 | early-stop PR-AUC 0.4772
+  [graph G] epoch 1/20 | focal loss 0.0180 | early-stop PR-AUC 0.4262
+  [graph G] epoch 10/20 | focal loss 0.0065 | early-stop PR-AUC 0.4900
+  [graph G] epoch 6/20 | focal loss 0.0086 | early-stop PR-AUC 0.4692
+  [graph G] epoch 5/20 | focal loss 0.0094 | early-stop PR-AUC 0.4788
+  [graph G] epoch 2/20 | focal loss 0.0123 | early-stop PR-AUC 0.4299
+  [graph G] epoch 11/20 | focal loss 0.0062 | early-stop PR-AUC 0.4814
+  [graph G] epoch 7/20 | focal loss 0.0079 | early-stop PR-AUC 0.4758
+  [graph G] epoch 6/20 | focal loss 0.0087 | early-stop PR-AUC 0.4546
+  [graph G] epoch 3/20 | focal loss 0.0111 | early-stop PR-AUC 0.4581
+  [graph G] epoch 12/20 | focal loss 0.0058 | early-stop PR-AUC 0.5013
+  [graph G] epoch 8/20 | focal loss 0.0074 | early-stop PR-AUC 0.4215
+[27/80, 31 min] past 2022-09-09 seed 4: 73 s
+  [graph G] epoch 4/20 | focal loss 0.0103 | early-stop PR-AUC 0.5033
+[28/80, 31 min] past 2022-09-09 seed 3: 95 s
+  [graph G] epoch 13/20 | focal loss 0.0055 | early-stop PR-AUC 0.4723
+  [graph G] epoch 5/20 | focal loss 0.0091 | early-stop PR-AUC 0.4646
+  [graph G] epoch 1/20 | focal loss 0.0173 | early-stop PR-AUC 0.3458
+  [graph G] epoch 14/20 | focal loss 0.0052 | early-stop PR-AUC 0.4774
+  [graph G] epoch 1/20 | focal loss 0.0174 | early-stop PR-AUC 0.3208
+  [graph G] epoch 6/20 | focal loss 0.0086 | early-stop PR-AUC 0.4732
+  [graph G] epoch 2/20 | focal loss 0.0124 | early-stop PR-AUC 0.2947
+  [graph G] epoch 15/20 | focal loss 0.0052 | early-stop PR-AUC 0.4588
+  [graph G] epoch 2/20 | focal loss 0.0124 | early-stop PR-AUC 0.3373
+  [graph G] epoch 7/20 | focal loss 0.0080 | early-stop PR-AUC 0.4988
+[29/80, 31 min] past 2022-09-09 seed 1: 173 s
+  [graph G] epoch 3/20 | focal loss 0.0114 | early-stop PR-AUC 0.3701
+  [graph G] epoch 3/20 | focal loss 0.0114 | early-stop PR-AUC 0.2946
+[30/80, 31 min] past 2022-09-09 seed 5: 86 s
+  [graph G] epoch 1/20 | focal loss 0.0176 | early-stop PR-AUC 0.3413
+  [graph G] epoch 4/20 | focal loss 0.0107 | early-stop PR-AUC 0.3012
+  [graph G] epoch 4/20 | focal loss 0.0106 | early-stop PR-AUC 0.3181
+  [graph G] epoch 1/20 | focal loss 0.0180 | early-stop PR-AUC 0.2921
+  [graph G] epoch 2/20 | focal loss 0.0125 | early-stop PR-AUC 0.2557
+  [graph G] epoch 5/20 | focal loss 0.0100 | early-stop PR-AUC 0.3412
+  [graph G] epoch 5/20 | focal loss 0.0099 | early-stop PR-AUC 0.3088
+[31/80, 32 min] past 2022-09-10 seed 100: 69 s
+  [graph G] epoch 2/20 | focal loss 0.0125 | early-stop PR-AUC 0.3433
+  [graph G] epoch 3/20 | focal loss 0.0115 | early-stop PR-AUC 0.2722
+  [graph G] epoch 6/20 | focal loss 0.0094 | early-stop PR-AUC 0.2940
+[32/80, 32 min] past 2022-09-10 seed 42: 85 s
+  [graph G] epoch 3/20 | focal loss 0.0113 | early-stop PR-AUC 0.3069
+  [graph G] epoch 4/20 | focal loss 0.0107 | early-stop PR-AUC 0.3214
+  [graph G] epoch 1/20 | focal loss 0.0189 | early-stop PR-AUC 0.2774
+[33/80, 32 min] past 2022-09-10 seed 255: 56 s
+  [graph G] epoch 1/20 | focal loss 0.0175 | early-stop PR-AUC 0.3360
+  [graph G] epoch 4/20 | focal loss 0.0105 | early-stop PR-AUC 0.3238
+  [graph G] epoch 2/20 | focal loss 0.0125 | early-stop PR-AUC 0.3192
+  [graph G] epoch 1/20 | focal loss 0.0177 | early-stop PR-AUC 0.3039
+  [graph G] epoch 2/20 | focal loss 0.0124 | early-stop PR-AUC 0.3117
+  [graph G] epoch 5/20 | focal loss 0.0099 | early-stop PR-AUC 0.3142
+  [graph G] epoch 3/20 | focal loss 0.0113 | early-stop PR-AUC 0.3347
+[34/80, 33 min] past 2022-09-10 seed 7: 73 s
+  [graph G] epoch 2/20 | focal loss 0.0123 | early-stop PR-AUC 0.3436
+  [graph G] epoch 3/20 | focal loss 0.0114 | early-stop PR-AUC 0.3372
+  [graph G] epoch 4/20 | focal loss 0.0106 | early-stop PR-AUC 0.2751
+  [graph G] epoch 3/20 | focal loss 0.0114 | early-stop PR-AUC 0.3096
+  [graph G] epoch 4/20 | focal loss 0.0105 | early-stop PR-AUC 0.2966
+  [graph G] epoch 1/20 | focal loss 0.0176 | early-stop PR-AUC 0.3103
+  [graph G] epoch 5/20 | focal loss 0.0100 | early-stop PR-AUC 0.3360
+  [graph G] epoch 4/20 | focal loss 0.0107 | early-stop PR-AUC 0.3122
+  [graph G] epoch 5/20 | focal loss 0.0100 | early-stop PR-AUC 0.3325
+  [graph G] epoch 2/20 | focal loss 0.0124 | early-stop PR-AUC 0.3229
+  [graph G] epoch 6/20 | focal loss 0.0093 | early-stop PR-AUC 0.2128
+  [graph G] epoch 5/20 | focal loss 0.0099 | early-stop PR-AUC 0.3289
+  [graph G] epoch 6/20 | focal loss 0.0093 | early-stop PR-AUC 0.2824
+  [graph G] epoch 3/20 | focal loss 0.0114 | early-stop PR-AUC 0.3324
+  [graph G] epoch 7/20 | focal loss 0.0087 | early-stop PR-AUC 0.2683
+[35/80, 33 min] past 2022-09-10 seed 2: 70 s
+[36/80, 33 min] past 2022-09-10 seed 1: 79 s
+  [graph G] epoch 4/20 | focal loss 0.0106 | early-stop PR-AUC 0.3445
+  [graph G] epoch 8/20 | focal loss 0.0081 | early-stop PR-AUC 0.2270
+  [graph G] epoch 1/20 | focal loss 0.0179 | early-stop PR-AUC 0.3205
+  [graph G] epoch 1/20 | focal loss 0.0181 | early-stop PR-AUC 0.3156
+[37/80, 34 min] past 2022-09-10 seed 2024: 109 s
+  [graph G] epoch 5/20 | focal loss 0.0101 | early-stop PR-AUC 0.3490
+  [graph G] epoch 1/20 | focal loss 0.0193 | early-stop PR-AUC 0.2217
+  [graph G] epoch 2/20 | focal loss 0.0123 | early-stop PR-AUC 0.3218
+  [graph G] epoch 2/20 | focal loss 0.0126 | early-stop PR-AUC 0.3372
+  [graph G] epoch 2/20 | focal loss 0.0154 | early-stop PR-AUC 0.2721
+  [graph G] epoch 6/20 | focal loss 0.0092 | early-stop PR-AUC 0.2607
+  [graph G] epoch 3/20 | focal loss 0.0143 | early-stop PR-AUC 0.2875
+  [graph G] epoch 3/20 | focal loss 0.0113 | early-stop PR-AUC 0.2574
+  [graph G] epoch 3/20 | focal loss 0.0113 | early-stop PR-AUC 0.3200
+  [graph G] epoch 4/20 | focal loss 0.0136 | early-stop PR-AUC 0.2634
+  [graph G] epoch 5/20 | focal loss 0.0130 | early-stop PR-AUC 0.3037
+  [graph G] epoch 7/20 | focal loss 0.0088 | early-stop PR-AUC 0.3219
+  [graph G] epoch 6/20 | focal loss 0.0126 | early-stop PR-AUC 0.2808
+  [graph G] epoch 4/20 | focal loss 0.0105 | early-stop PR-AUC 0.2617
+  [graph G] epoch 4/20 | focal loss 0.0106 | early-stop PR-AUC 0.3092
+  [graph G] epoch 7/20 | focal loss 0.0123 | early-stop PR-AUC 0.2958
+  [graph G] epoch 8/20 | focal loss 0.0082 | early-stop PR-AUC 0.3276
+  [graph G] epoch 8/20 | focal loss 0.0118 | early-stop PR-AUC 0.3312
+  [graph G] epoch 5/20 | focal loss 0.0099 | early-stop PR-AUC 0.3119
+  [graph G] epoch 5/20 | focal loss 0.0100 | early-stop PR-AUC 0.2976
+[38/80, 34 min] past 2022-09-10 seed 3: 110 s
+  [graph G] epoch 9/20 | focal loss 0.0116 | early-stop PR-AUC 0.3204
+[39/80, 34 min] past 2022-09-10 seed 4: 68 s
+[40/80, 34 min] past 2022-09-10 seed 5: 68 s
+  [graph G] epoch 1/20 | focal loss 0.0197 | early-stop PR-AUC 0.2259
+  [graph G] epoch 10/20 | focal loss 0.0111 | early-stop PR-AUC 0.2897
+  [graph G] epoch 1/20 | focal loss 0.0198 | early-stop PR-AUC 0.2058
+  [graph G] epoch 1/20 | focal loss 0.0202 | early-stop PR-AUC 0.1943
+  [graph G] epoch 2/20 | focal loss 0.0156 | early-stop PR-AUC 0.2756
+  [graph G] epoch 11/20 | focal loss 0.0109 | early-stop PR-AUC 0.3140
+[41/80, 35 min] none 2022-09-07 seed 42: 57 s
+  [graph G] epoch 2/20 | focal loss 0.0154 | early-stop PR-AUC 0.2585
+  [graph G] epoch 2/20 | focal loss 0.0157 | early-stop PR-AUC 0.3168
+  [graph G] epoch 3/20 | focal loss 0.0145 | early-stop PR-AUC 0.2873
+  [graph G] epoch 3/20 | focal loss 0.0144 | early-stop PR-AUC 0.3222
+  [graph G] epoch 1/20 | focal loss 0.0192 | early-stop PR-AUC 0.1801
+  [graph G] epoch 3/20 | focal loss 0.0145 | early-stop PR-AUC 0.3202
+  [graph G] epoch 4/20 | focal loss 0.0136 | early-stop PR-AUC 0.2987
+  [graph G] epoch 2/20 | focal loss 0.0156 | early-stop PR-AUC 0.2650
+  [graph G] epoch 4/20 | focal loss 0.0136 | early-stop PR-AUC 0.3106
+  [graph G] epoch 4/20 | focal loss 0.0137 | early-stop PR-AUC 0.3391
+  [graph G] epoch 5/20 | focal loss 0.0131 | early-stop PR-AUC 0.2871
+  [graph G] epoch 3/20 | focal loss 0.0143 | early-stop PR-AUC 0.2990
+  [graph G] epoch 5/20 | focal loss 0.0131 | early-stop PR-AUC 0.2949
+  [graph G] epoch 5/20 | focal loss 0.0132 | early-stop PR-AUC 0.3253
+  [graph G] epoch 6/20 | focal loss 0.0127 | early-stop PR-AUC 0.2989
+  [graph G] epoch 4/20 | focal loss 0.0134 | early-stop PR-AUC 0.2967
+  [graph G] epoch 6/20 | focal loss 0.0127 | early-stop PR-AUC 0.2937
+  [graph G] epoch 6/20 | focal loss 0.0127 | early-stop PR-AUC 0.3215
+  [graph G] epoch 7/20 | focal loss 0.0121 | early-stop PR-AUC 0.3091
+[42/80, 35 min] none 2022-09-07 seed 255: 30 s
+  [graph G] epoch 5/20 | focal loss 0.0130 | early-stop PR-AUC 0.3343
+  [graph G] epoch 7/20 | focal loss 0.0123 | early-stop PR-AUC 0.3316
+[43/80, 35 min] none 2022-09-07 seed 7: 33 s
+  [graph G] epoch 8/20 | focal loss 0.0119 | early-stop PR-AUC 0.2944
+  [graph G] epoch 1/20 | focal loss 0.0193 | early-stop PR-AUC 0.2107
+  [graph G] epoch 6/20 | focal loss 0.0126 | early-stop PR-AUC 0.3439
+  [graph G] epoch 9/20 | focal loss 0.0116 | early-stop PR-AUC 0.2818
+  [graph G] epoch 2/20 | focal loss 0.0152 | early-stop PR-AUC 0.3054
+  [graph G] epoch 1/20 | focal loss 0.0187 | early-stop PR-AUC 0.2215
+  [graph G] epoch 7/20 | focal loss 0.0121 | early-stop PR-AUC 0.2736
+  [graph G] epoch 10/20 | focal loss 0.0113 | early-stop PR-AUC 0.3130
+  [graph G] epoch 2/20 | focal loss 0.0151 | early-stop PR-AUC 0.2988
+  [graph G] epoch 3/20 | focal loss 0.0143 | early-stop PR-AUC 0.3455
+  [graph G] epoch 8/20 | focal loss 0.0117 | early-stop PR-AUC 0.3267
+  [graph G] epoch 11/20 | focal loss 0.0109 | early-stop PR-AUC 0.3199
+  [graph G] epoch 3/20 | focal loss 0.0142 | early-stop PR-AUC 0.3119
+  [graph G] epoch 4/20 | focal loss 0.0134 | early-stop PR-AUC 0.3404
+  [graph G] epoch 9/20 | focal loss 0.0114 | early-stop PR-AUC 0.3006
+[44/80, 35 min] none 2022-09-07 seed 2024: 42 s
+  [graph G] epoch 12/20 | focal loss 0.0104 | early-stop PR-AUC 0.3123
+  [graph G] epoch 5/20 | focal loss 0.0129 | early-stop PR-AUC 0.3316
+  [graph G] epoch 4/20 | focal loss 0.0135 | early-stop PR-AUC 0.2873
+  [graph G] epoch 1/20 | focal loss 0.0200 | early-stop PR-AUC 0.1716
+  [graph G] epoch 13/20 | focal loss 0.0102 | early-stop PR-AUC 0.2854
+  [graph G] epoch 6/20 | focal loss 0.0127 | early-stop PR-AUC 0.3438
+  [graph G] epoch 5/20 | focal loss 0.0131 | early-stop PR-AUC 0.3023
+[45/80, 35 min] none 2022-09-07 seed 1: 29 s
+  [graph G] epoch 2/20 | focal loss 0.0155 | early-stop PR-AUC 0.2679
+  [graph G] epoch 14/20 | focal loss 0.0099 | early-stop PR-AUC 0.3198
+  [graph G] epoch 6/20 | focal loss 0.0126 | early-stop PR-AUC 0.3144
+[46/80, 35 min] none 2022-09-07 seed 100: 66 s
+  [graph G] epoch 1/20 | focal loss 0.0193 | early-stop PR-AUC 0.2089
+  [graph G] epoch 3/20 | focal loss 0.0143 | early-stop PR-AUC 0.2675
+  [graph G] epoch 7/20 | focal loss 0.0122 | early-stop PR-AUC 0.2934
+  [graph G] epoch 2/20 | focal loss 0.0154 | early-stop PR-AUC 0.3071
+  [graph G] epoch 1/20 | focal loss 0.0187 | early-stop PR-AUC 0.2114
+  [graph G] epoch 4/20 | focal loss 0.0136 | early-stop PR-AUC 0.3089
+  [graph G] epoch 8/20 | focal loss 0.0118 | early-stop PR-AUC 0.2998
+  [graph G] epoch 3/20 | focal loss 0.0141 | early-stop PR-AUC 0.3223
+  [graph G] epoch 2/20 | focal loss 0.0153 | early-stop PR-AUC 0.2630
+  [graph G] epoch 5/20 | focal loss 0.0131 | early-stop PR-AUC 0.3045
+  [graph G] epoch 9/20 | focal loss 0.0115 | early-stop PR-AUC 0.3121
+  [graph G] epoch 4/20 | focal loss 0.0135 | early-stop PR-AUC 0.2997
+  [graph G] epoch 3/20 | focal loss 0.0141 | early-stop PR-AUC 0.3095
+[47/80, 36 min] none 2022-09-07 seed 2: 43 s
+  [graph G] epoch 6/20 | focal loss 0.0126 | early-stop PR-AUC 0.3121
+  [graph G] epoch 5/20 | focal loss 0.0130 | early-stop PR-AUC 0.3432
+  [graph G] epoch 4/20 | focal loss 0.0134 | early-stop PR-AUC 0.3207
+  [graph G] epoch 7/20 | focal loss 0.0124 | early-stop PR-AUC 0.2838
+  [graph G] epoch 1/20 | focal loss 0.0192 | early-stop PR-AUC 0.2748
+  [graph G] epoch 6/20 | focal loss 0.0126 | early-stop PR-AUC 0.3225
+  [graph G] epoch 8/20 | focal loss 0.0118 | early-stop PR-AUC 0.3054
+  [graph G] epoch 5/20 | focal loss 0.0130 | early-stop PR-AUC 0.3330
+  [graph G] epoch 2/20 | focal loss 0.0153 | early-stop PR-AUC 0.2746
+  [graph G] epoch 7/20 | focal loss 0.0121 | early-stop PR-AUC 0.3294
+  [graph G] epoch 9/20 | focal loss 0.0116 | early-stop PR-AUC 0.2865
+  [graph G] epoch 6/20 | focal loss 0.0125 | early-stop PR-AUC 0.3246
+  [graph G] epoch 3/20 | focal loss 0.0144 | early-stop PR-AUC 0.3286
+[48/80, 36 min] none 2022-09-07 seed 3: 40 s
+  [graph G] epoch 7/20 | focal loss 0.0123 | early-stop PR-AUC 0.3236
+  [graph G] epoch 8/20 | focal loss 0.0118 | early-stop PR-AUC 0.2925
+  [graph G] epoch 4/20 | focal loss 0.0137 | early-stop PR-AUC 0.3396
+[49/80, 36 min] none 2022-09-07 seed 4: 37 s
+  [graph G] epoch 1/20 | focal loss 0.0195 | early-stop PR-AUC 0.2487
+  [graph G] epoch 8/20 | focal loss 0.0117 | early-stop PR-AUC 0.3221
+[50/80, 36 min] none 2022-09-07 seed 5: 36 s
+  [graph G] epoch 5/20 | focal loss 0.0132 | early-stop PR-AUC 0.3312
+  [graph G] epoch 2/20 | focal loss 0.0155 | early-stop PR-AUC 0.3064
+  [graph G] epoch 1/20 | focal loss 0.0197 | early-stop PR-AUC 0.2043
+  [graph G] epoch 1/20 | focal loss 0.0197 | early-stop PR-AUC 0.1992
+  [graph G] epoch 3/20 | focal loss 0.0146 | early-stop PR-AUC 0.3249
+  [graph G] epoch 6/20 | focal loss 0.0128 | early-stop PR-AUC 0.3173
+  [graph G] epoch 2/20 | focal loss 0.0154 | early-stop PR-AUC 0.3125
+  [graph G] epoch 4/20 | focal loss 0.0138 | early-stop PR-AUC 0.3434
+  [graph G] epoch 2/20 | focal loss 0.0157 | early-stop PR-AUC 0.3281
+  [graph G] epoch 3/20 | focal loss 0.0146 | early-stop PR-AUC 0.3659
+  [graph G] epoch 7/20 | focal loss 0.0126 | early-stop PR-AUC 0.3005
+[51/80, 36 min] none 2022-09-08 seed 42: 33 s
+  [graph G] epoch 5/20 | focal loss 0.0134 | early-stop PR-AUC 0.3265
+  [graph G] epoch 4/20 | focal loss 0.0139 | early-stop PR-AUC 0.3544
+  [graph G] epoch 3/20 | focal loss 0.0147 | early-stop PR-AUC 0.3349
+  [graph G] epoch 1/20 | focal loss 0.0191 | early-stop PR-AUC 0.2178
+  [graph G] epoch 6/20 | focal loss 0.0128 | early-stop PR-AUC 0.3485
+  [graph G] epoch 4/20 | focal loss 0.0138 | early-stop PR-AUC 0.3644
+  [graph G] epoch 5/20 | focal loss 0.0134 | early-stop PR-AUC 0.3290
+  [graph G] epoch 2/20 | focal loss 0.0155 | early-stop PR-AUC 0.3523
+  [graph G] epoch 7/20 | focal loss 0.0125 | early-stop PR-AUC 0.3462
+  [graph G] epoch 5/20 | focal loss 0.0134 | early-stop PR-AUC 0.3408
+  [graph G] epoch 6/20 | focal loss 0.0130 | early-stop PR-AUC 0.3453
+  [graph G] epoch 3/20 | focal loss 0.0144 | early-stop PR-AUC 0.3779
+[52/80, 36 min] none 2022-09-08 seed 255: 25 s
+  [graph G] epoch 8/20 | focal loss 0.0122 | early-stop PR-AUC 0.3423
+  [graph G] epoch 6/20 | focal loss 0.0130 | early-stop PR-AUC 0.3440
+  [graph G] epoch 4/20 | focal loss 0.0138 | early-stop PR-AUC 0.3503
+  [graph G] epoch 1/20 | focal loss 0.0193 | early-stop PR-AUC 0.2523
+  [graph G] epoch 9/20 | focal loss 0.0120 | early-stop PR-AUC 0.3342
+  [graph G] epoch 7/20 | focal loss 0.0126 | early-stop PR-AUC 0.2228
+[53/80, 37 min] none 2022-09-08 seed 100: 36 s
+[54/80, 37 min] none 2022-09-08 seed 7: 29 s
+  [graph G] epoch 5/20 | focal loss 0.0132 | early-stop PR-AUC 0.3603
+  [graph G] epoch 2/20 | focal loss 0.0153 | early-stop PR-AUC 0.3273
+  [graph G] epoch 1/20 | focal loss 0.0188 | early-stop PR-AUC 0.2676
+  [graph G] epoch 1/20 | focal loss 0.0195 | early-stop PR-AUC 0.2330
+  [graph G] epoch 6/20 | focal loss 0.0128 | early-stop PR-AUC 0.3404
+  [graph G] epoch 3/20 | focal loss 0.0145 | early-stop PR-AUC 0.3546
+[55/80, 37 min] none 2022-09-08 seed 2024: 24 s
+  [graph G] epoch 2/20 | focal loss 0.0153 | early-stop PR-AUC 0.3446
+  [graph G] epoch 2/20 | focal loss 0.0155 | early-stop PR-AUC 0.3026
+  [graph G] epoch 4/20 | focal loss 0.0138 | early-stop PR-AUC 0.3712
+  [graph G] epoch 1/20 | focal loss 0.0195 | early-stop PR-AUC 0.2299
+  [graph G] epoch 3/20 | focal loss 0.0143 | early-stop PR-AUC 0.3372
+  [graph G] epoch 3/20 | focal loss 0.0143 | early-stop PR-AUC 0.3252
+  [graph G] epoch 5/20 | focal loss 0.0132 | early-stop PR-AUC 0.3664
+  [graph G] epoch 2/20 | focal loss 0.0154 | early-stop PR-AUC 0.3371
+  [graph G] epoch 4/20 | focal loss 0.0137 | early-stop PR-AUC 0.3125
+  [graph G] epoch 4/20 | focal loss 0.0138 | early-stop PR-AUC 0.3263
+  [graph G] epoch 6/20 | focal loss 0.0129 | early-stop PR-AUC 0.3301
+  [graph G] epoch 3/20 | focal loss 0.0143 | early-stop PR-AUC 0.3323
+  [graph G] epoch 5/20 | focal loss 0.0132 | early-stop PR-AUC 0.3346
+  [graph G] epoch 5/20 | focal loss 0.0133 | early-stop PR-AUC 0.3298
+[56/80, 37 min] none 2022-09-08 seed 2: 21 s
+  [graph G] epoch 7/20 | focal loss 0.0126 | early-stop PR-AUC 0.3268
+[57/80, 37 min] none 2022-09-08 seed 1: 28 s
+  [graph G] epoch 4/20 | focal loss 0.0137 | early-stop PR-AUC 0.3582
+  [graph G] epoch 6/20 | focal loss 0.0130 | early-stop PR-AUC 0.3390
+  [graph G] epoch 1/20 | focal loss 0.0187 | early-stop PR-AUC 0.2434
+  [graph G] epoch 1/20 | focal loss 0.0189 | early-stop PR-AUC 0.2804
+  [graph G] epoch 5/20 | focal loss 0.0133 | early-stop PR-AUC 0.3567
+  [graph G] epoch 7/20 | focal loss 0.0125 | early-stop PR-AUC 0.3712
+  [graph G] epoch 2/20 | focal loss 0.0152 | early-stop PR-AUC 0.2884
+  [graph G] epoch 2/20 | focal loss 0.0155 | early-stop PR-AUC 0.2817
+  [graph G] epoch 6/20 | focal loss 0.0128 | early-stop PR-AUC 0.3524
+  [graph G] epoch 8/20 | focal loss 0.0124 | early-stop PR-AUC 0.3289
+  [graph G] epoch 3/20 | focal loss 0.0142 | early-stop PR-AUC 0.3257
+  [graph G] epoch 3/20 | focal loss 0.0145 | early-stop PR-AUC 0.3127
+  [graph G] epoch 7/20 | focal loss 0.0126 | early-stop PR-AUC 0.3627
+  [graph G] epoch 9/20 | focal loss 0.0120 | early-stop PR-AUC 0.3430
+  [graph G] epoch 4/20 | focal loss 0.0136 | early-stop PR-AUC 0.3443
+  [graph G] epoch 4/20 | focal loss 0.0140 | early-stop PR-AUC 0.3376
+  [graph G] epoch 8/20 | focal loss 0.0122 | early-stop PR-AUC 0.3521
+  [graph G] epoch 10/20 | focal loss 0.0117 | early-stop PR-AUC 0.3636
+  [graph G] epoch 5/20 | focal loss 0.0132 | early-stop PR-AUC 0.3403
+[58/80, 37 min] none 2022-09-08 seed 3: 40 s
+  [graph G] epoch 5/20 | focal loss 0.0135 | early-stop PR-AUC 0.3324
+  [graph G] epoch 9/20 | focal loss 0.0119 | early-stop PR-AUC 0.3719
+  [graph G] epoch 6/20 | focal loss 0.0129 | early-stop PR-AUC 0.3325
+  [graph G] epoch 1/20 | focal loss 0.0194 | early-stop PR-AUC 0.2359
+  [graph G] epoch 6/20 | focal loss 0.0131 | early-stop PR-AUC 0.3361
+  [graph G] epoch 10/20 | focal loss 0.0117 | early-stop PR-AUC 0.3899
+  [graph G] epoch 7/20 | focal loss 0.0124 | early-stop PR-AUC 0.3829
+  [graph G] epoch 2/20 | focal loss 0.0157 | early-stop PR-AUC 0.2966
+  [graph G] epoch 7/20 | focal loss 0.0128 | early-stop PR-AUC 0.3645
+  [graph G] epoch 11/20 | focal loss 0.0114 | early-stop PR-AUC 0.3767
+  [graph G] epoch 8/20 | focal loss 0.0122 | early-stop PR-AUC 0.3731
+  [graph G] epoch 3/20 | focal loss 0.0147 | early-stop PR-AUC 0.3406
+  [graph G] epoch 8/20 | focal loss 0.0125 | early-stop PR-AUC 0.3565
+  [graph G] epoch 12/20 | focal loss 0.0112 | early-stop PR-AUC 0.3518
+  [graph G] epoch 9/20 | focal loss 0.0118 | early-stop PR-AUC 0.3771
+  [graph G] epoch 4/20 | focal loss 0.0140 | early-stop PR-AUC 0.3389
+  [graph G] epoch 13/20 | focal loss 0.0109 | early-stop PR-AUC 0.3222
+  [graph G] epoch 9/20 | focal loss 0.0122 | early-stop PR-AUC 0.3571
+[59/80, 37 min] none 2022-09-08 seed 4: 50 s
+  [graph G] epoch 10/20 | focal loss 0.0116 | early-stop PR-AUC 0.3597
+  [graph G] epoch 5/20 | focal loss 0.0135 | early-stop PR-AUC 0.3524
+[60/80, 38 min] none 2022-09-08 seed 5: 38 s
+  [graph G] epoch 10/20 | focal loss 0.0120 | early-stop PR-AUC 0.3213
+  [graph G] epoch 1/20 | focal loss 0.0197 | early-stop PR-AUC 0.2127
+[61/80, 38 min] none 2022-09-09 seed 42: 39 s
+  [graph G] epoch 6/20 | focal loss 0.0132 | early-stop PR-AUC 0.3579
+  [graph G] epoch 1/20 | focal loss 0.0200 | early-stop PR-AUC 0.2063
+  [graph G] epoch 2/20 | focal loss 0.0157 | early-stop PR-AUC 0.3285
+  [graph G] epoch 1/20 | focal loss 0.0193 | early-stop PR-AUC 0.2625
+  [graph G] epoch 7/20 | focal loss 0.0127 | early-stop PR-AUC 0.3862
+  [graph G] epoch 2/20 | focal loss 0.0159 | early-stop PR-AUC 0.3452
+  [graph G] epoch 3/20 | focal loss 0.0148 | early-stop PR-AUC 0.3387
+  [graph G] epoch 2/20 | focal loss 0.0157 | early-stop PR-AUC 0.3481
+  [graph G] epoch 3/20 | focal loss 0.0149 | early-stop PR-AUC 0.3441
+  [graph G] epoch 8/20 | focal loss 0.0126 | early-stop PR-AUC 0.3542
+  [graph G] epoch 4/20 | focal loss 0.0140 | early-stop PR-AUC 0.3375
+  [graph G] epoch 3/20 | focal loss 0.0146 | early-stop PR-AUC 0.3409
+  [graph G] epoch 4/20 | focal loss 0.0142 | early-stop PR-AUC 0.3656
+  [graph G] epoch 9/20 | focal loss 0.0122 | early-stop PR-AUC 0.3354
+  [graph G] epoch 5/20 | focal loss 0.0136 | early-stop PR-AUC 0.3282
+  [graph G] epoch 4/20 | focal loss 0.0140 | early-stop PR-AUC 0.3728
+  [graph G] epoch 5/20 | focal loss 0.0138 | early-stop PR-AUC 0.3666
+  [graph G] epoch 10/20 | focal loss 0.0120 | early-stop PR-AUC 0.3034
+  [graph G] epoch 6/20 | focal loss 0.0131 | early-stop PR-AUC 0.3114
+  [graph G] epoch 5/20 | focal loss 0.0135 | early-stop PR-AUC 0.3708
+[62/80, 38 min] none 2022-09-09 seed 100: 42 s
+[63/80, 38 min] none 2022-09-09 seed 255: 27 s
+  [graph G] epoch 6/20 | focal loss 0.0132 | early-stop PR-AUC 0.3677
+  [graph G] epoch 6/20 | focal loss 0.0131 | early-stop PR-AUC 0.3737
+  [graph G] epoch 1/20 | focal loss 0.0190 | early-stop PR-AUC 0.2815
+  [graph G] epoch 1/20 | focal loss 0.0186 | early-stop PR-AUC 0.2705
+  [graph G] epoch 7/20 | focal loss 0.0129 | early-stop PR-AUC 0.3473
+  [graph G] epoch 7/20 | focal loss 0.0128 | early-stop PR-AUC 0.3758
+  [graph G] epoch 2/20 | focal loss 0.0154 | early-stop PR-AUC 0.3366
+  [graph G] epoch 2/20 | focal loss 0.0155 | early-stop PR-AUC 0.3433
+  [graph G] epoch 8/20 | focal loss 0.0125 | early-stop PR-AUC 0.3486
+  [graph G] epoch 8/20 | focal loss 0.0124 | early-stop PR-AUC 0.3573
+  [graph G] epoch 3/20 | focal loss 0.0145 | early-stop PR-AUC 0.3683
+  [graph G] epoch 3/20 | focal loss 0.0144 | early-stop PR-AUC 0.3541
+  [graph G] epoch 9/20 | focal loss 0.0124 | early-stop PR-AUC 0.3662
+  [graph G] epoch 9/20 | focal loss 0.0122 | early-stop PR-AUC 0.3620
+[64/80, 38 min] none 2022-09-09 seed 7: 41 s
+  [graph G] epoch 4/20 | focal loss 0.0138 | early-stop PR-AUC 0.3574
+  [graph G] epoch 4/20 | focal loss 0.0139 | early-stop PR-AUC 0.3400
+  [graph G] epoch 10/20 | focal loss 0.0119 | early-stop PR-AUC 0.3785
+  [graph G] epoch 5/20 | focal loss 0.0134 | early-stop PR-AUC 0.3424
+  [graph G] epoch 1/20 | focal loss 0.0197 | early-stop PR-AUC 0.2234
+  [graph G] epoch 5/20 | focal loss 0.0133 | early-stop PR-AUC 0.3091
+  [graph G] epoch 11/20 | focal loss 0.0117 | early-stop PR-AUC 0.3659
+  [graph G] epoch 6/20 | focal loss 0.0132 | early-stop PR-AUC 0.3194
+  [graph G] epoch 2/20 | focal loss 0.0157 | early-stop PR-AUC 0.3167
+  [graph G] epoch 6/20 | focal loss 0.0130 | early-stop PR-AUC 0.3632
+  [graph G] epoch 12/20 | focal loss 0.0115 | early-stop PR-AUC 0.3944
+[65/80, 38 min] none 2022-09-09 seed 1: 28 s
+  [graph G] epoch 3/20 | focal loss 0.0145 | early-stop PR-AUC 0.3405
+  [graph G] epoch 7/20 | focal loss 0.0127 | early-stop PR-AUC 0.3186
+  [graph G] epoch 13/20 | focal loss 0.0112 | early-stop PR-AUC 0.3359
+  [graph G] epoch 1/20 | focal loss 0.0193 | early-stop PR-AUC 0.2601
+  [graph G] epoch 4/20 | focal loss 0.0139 | early-stop PR-AUC 0.3577
+  [graph G] epoch 8/20 | focal loss 0.0124 | early-stop PR-AUC 0.2569
+  [graph G] epoch 14/20 | focal loss 0.0111 | early-stop PR-AUC 0.3459
+  [graph G] epoch 2/20 | focal loss 0.0157 | early-stop PR-AUC 0.3291
+  [graph G] epoch 5/20 | focal loss 0.0133 | early-stop PR-AUC 0.3173
+  [graph G] epoch 9/20 | focal loss 0.0121 | early-stop PR-AUC 0.3456
+  [graph G] epoch 15/20 | focal loss 0.0108 | early-stop PR-AUC 0.3348
+  [graph G] epoch 3/20 | focal loss 0.0147 | early-stop PR-AUC 0.3555
+[66/80, 39 min] none 2022-09-09 seed 2: 41 s
+[67/80, 39 min] none 2022-09-09 seed 2024: 63 s
+  [graph G] epoch 6/20 | focal loss 0.0132 | early-stop PR-AUC 0.3521
+  [graph G] epoch 4/20 | focal loss 0.0139 | early-stop PR-AUC 0.3434
+  [graph G] epoch 7/20 | focal loss 0.0127 | early-stop PR-AUC 0.3580
+  [graph G] epoch 1/20 | focal loss 0.0187 | early-stop PR-AUC 0.2461
+  [graph G] epoch 1/20 | focal loss 0.0192 | early-stop PR-AUC 0.1580
+  [graph G] epoch 5/20 | focal loss 0.0135 | early-stop PR-AUC 0.3584
+  [graph G] epoch 8/20 | focal loss 0.0125 | early-stop PR-AUC 0.3598
+  [graph G] epoch 2/20 | focal loss 0.0154 | early-stop PR-AUC 0.3521
+  [graph G] epoch 2/20 | focal loss 0.0156 | early-stop PR-AUC 0.1919
+  [graph G] epoch 6/20 | focal loss 0.0131 | early-stop PR-AUC 0.3280
+  [graph G] epoch 9/20 | focal loss 0.0122 | early-stop PR-AUC 0.3484
+  [graph G] epoch 3/20 | focal loss 0.0144 | early-stop PR-AUC 0.3706
+  [graph G] epoch 3/20 | focal loss 0.0146 | early-stop PR-AUC 0.1904
+  [graph G] epoch 7/20 | focal loss 0.0126 | early-stop PR-AUC 0.3778
+  [graph G] epoch 10/20 | focal loss 0.0120 | early-stop PR-AUC 0.3805
+  [graph G] epoch 4/20 | focal loss 0.0137 | early-stop PR-AUC 0.3277
+  [graph G] epoch 4/20 | focal loss 0.0141 | early-stop PR-AUC 0.2487
+  [graph G] epoch 8/20 | focal loss 0.0126 | early-stop PR-AUC 0.3560
+  [graph G] epoch 11/20 | focal loss 0.0117 | early-stop PR-AUC 0.3509
+  [graph G] epoch 5/20 | focal loss 0.0132 | early-stop PR-AUC 0.3258
+  [graph G] epoch 5/20 | focal loss 0.0135 | early-stop PR-AUC 0.2365
+  [graph G] epoch 9/20 | focal loss 0.0122 | early-stop PR-AUC 0.3330
+  [graph G] epoch 6/20 | focal loss 0.0129 | early-stop PR-AUC 0.3423
+  [graph G] epoch 12/20 | focal loss 0.0115 | early-stop PR-AUC 0.3437
+[68/80, 39 min] none 2022-09-09 seed 5: 27 s
+  [graph G] epoch 6/20 | focal loss 0.0132 | early-stop PR-AUC 0.2169
+  [graph G] epoch 10/20 | focal loss 0.0120 | early-stop PR-AUC 0.3351
+[69/80, 39 min] none 2022-09-09 seed 4: 43 s
+  [graph G] epoch 13/20 | focal loss 0.0113 | early-stop PR-AUC 0.3611
+[70/80, 39 min] none 2022-09-09 seed 3: 56 s
+  [graph G] epoch 1/20 | focal loss 0.0193 | early-stop PR-AUC 0.1966
+  [graph G] epoch 7/20 | focal loss 0.0129 | early-stop PR-AUC 0.2623
+  [graph G] epoch 1/20 | focal loss 0.0196 | early-stop PR-AUC 0.1424
+  [graph G] epoch 1/20 | focal loss 0.0197 | early-stop PR-AUC 0.1305
+  [graph G] epoch 8/20 | focal loss 0.0126 | early-stop PR-AUC 0.2581
+  [graph G] epoch 2/20 | focal loss 0.0156 | early-stop PR-AUC 0.2192
+  [graph G] epoch 2/20 | focal loss 0.0156 | early-stop PR-AUC 0.2111
+  [graph G] epoch 2/20 | focal loss 0.0159 | early-stop PR-AUC 0.1945
+  [graph G] epoch 9/20 | focal loss 0.0125 | early-stop PR-AUC 0.2122
+  [graph G] epoch 3/20 | focal loss 0.0146 | early-stop PR-AUC 0.2482
+  [graph G] epoch 3/20 | focal loss 0.0147 | early-stop PR-AUC 0.2251
+  [graph G] epoch 3/20 | focal loss 0.0149 | early-stop PR-AUC 0.2175
+  [graph G] epoch 10/20 | focal loss 0.0122 | early-stop PR-AUC 0.2631
+  [graph G] epoch 4/20 | focal loss 0.0141 | early-stop PR-AUC 0.2713
+  [graph G] epoch 4/20 | focal loss 0.0140 | early-stop PR-AUC 0.2236
+  [graph G] epoch 11/20 | focal loss 0.0120 | early-stop PR-AUC 0.2387
+  [graph G] epoch 5/20 | focal loss 0.0136 | early-stop PR-AUC 0.2357
+  [graph G] epoch 4/20 | focal loss 0.0141 | early-stop PR-AUC 0.2008
+  [graph G] epoch 5/20 | focal loss 0.0136 | early-stop PR-AUC 0.2299
+  [graph G] epoch 6/20 | focal loss 0.0132 | early-stop PR-AUC 0.2168
+  [graph G] epoch 5/20 | focal loss 0.0136 | early-stop PR-AUC 0.2110
+  [graph G] epoch 12/20 | focal loss 0.0118 | early-stop PR-AUC 0.2098
+  [graph G] epoch 6/20 | focal loss 0.0133 | early-stop PR-AUC 0.2517
+  [graph G] epoch 7/20 | focal loss 0.0129 | early-stop PR-AUC 0.2726
+  [graph G] epoch 13/20 | focal loss 0.0117 | early-stop PR-AUC 0.2615
+  [graph G] epoch 6/20 | focal loss 0.0134 | early-stop PR-AUC 0.2221
+[71/80, 40 min] none 2022-09-10 seed 42: 61 s
+  [graph G] epoch 7/20 | focal loss 0.0129 | early-stop PR-AUC 0.2259
+  [graph G] epoch 8/20 | focal loss 0.0127 | early-stop PR-AUC 0.2474
+  [graph G] epoch 7/20 | focal loss 0.0130 | early-stop PR-AUC 0.2377
+  [graph G] epoch 8/20 | focal loss 0.0127 | early-stop PR-AUC 0.2614
+  [graph G] epoch 1/20 | focal loss 0.0191 | early-stop PR-AUC 0.1442
+  [graph G] epoch 9/20 | focal loss 0.0124 | early-stop PR-AUC 0.2267
+  [graph G] epoch 8/20 | focal loss 0.0128 | early-stop PR-AUC 0.2515
+  [graph G] epoch 9/20 | focal loss 0.0125 | early-stop PR-AUC 0.2317
+  [graph G] epoch 2/20 | focal loss 0.0156 | early-stop PR-AUC 0.2298
+  [graph G] epoch 9/20 | focal loss 0.0126 | early-stop PR-AUC 0.2441
+  [graph G] epoch 10/20 | focal loss 0.0123 | early-stop PR-AUC 0.2314
+[72/80, 40 min] none 2022-09-10 seed 100: 46 s
+  [graph G] epoch 10/20 | focal loss 0.0122 | early-stop PR-AUC 0.2311
+  [graph G] epoch 3/20 | focal loss 0.0145 | early-stop PR-AUC 0.2264
+  [graph G] epoch 10/20 | focal loss 0.0123 | early-stop PR-AUC 0.2370
+  [graph G] epoch 1/20 | focal loss 0.0192 | early-stop PR-AUC 0.2022
+  [graph G] epoch 4/20 | focal loss 0.0139 | early-stop PR-AUC 0.2066
+  [graph G] epoch 11/20 | focal loss 0.0121 | early-stop PR-AUC 0.1977
+  [graph G] epoch 11/20 | focal loss 0.0121 | early-stop PR-AUC 0.2302
+[73/80, 40 min] none 2022-09-10 seed 255: 52 s
+[74/80, 40 min] none 2022-09-10 seed 7: 51 s
+  [graph G] epoch 5/20 | focal loss 0.0137 | early-stop PR-AUC 0.2095
+  [graph G] epoch 2/20 | focal loss 0.0155 | early-stop PR-AUC 0.2403
+[75/80, 40 min] none 2022-09-10 seed 2024: 24 s
+  [graph G] epoch 1/20 | focal loss 0.0187 | early-stop PR-AUC 0.1753
+  [graph G] epoch 1/20 | focal loss 0.0195 | early-stop PR-AUC 0.1897
+  [graph G] epoch 3/20 | focal loss 0.0146 | early-stop PR-AUC 0.2403
+  [graph G] epoch 2/20 | focal loss 0.0154 | early-stop PR-AUC 0.2091
+  [graph G] epoch 1/20 | focal loss 0.0192 | early-stop PR-AUC 0.1483
+  [graph G] epoch 4/20 | focal loss 0.0140 | early-stop PR-AUC 0.2165
+  [graph G] epoch 2/20 | focal loss 0.0155 | early-stop PR-AUC 0.2187
+  [graph G] epoch 2/20 | focal loss 0.0155 | early-stop PR-AUC 0.2273
+  [graph G] epoch 3/20 | focal loss 0.0145 | early-stop PR-AUC 0.2165
+  [graph G] epoch 5/20 | focal loss 0.0135 | early-stop PR-AUC 0.2439
+  [graph G] epoch 3/20 | focal loss 0.0146 | early-stop PR-AUC 0.2237
+  [graph G] epoch 3/20 | focal loss 0.0145 | early-stop PR-AUC 0.2317
+  [graph G] epoch 4/20 | focal loss 0.0140 | early-stop PR-AUC 0.2658
+  [graph G] epoch 6/20 | focal loss 0.0131 | early-stop PR-AUC 0.2290
+  [graph G] epoch 4/20 | focal loss 0.0140 | early-stop PR-AUC 0.2449
+  [graph G] epoch 4/20 | focal loss 0.0140 | early-stop PR-AUC 0.2143
+  [graph G] epoch 5/20 | focal loss 0.0134 | early-stop PR-AUC 0.2476
+  [graph G] epoch 7/20 | focal loss 0.0129 | early-stop PR-AUC 0.2220
+  [graph G] epoch 5/20 | focal loss 0.0137 | early-stop PR-AUC 0.2411
+  [graph G] epoch 5/20 | focal loss 0.0135 | early-stop PR-AUC 0.2042
+  [graph G] epoch 6/20 | focal loss 0.0131 | early-stop PR-AUC 0.2202
+  [graph G] epoch 8/20 | focal loss 0.0128 | early-stop PR-AUC 0.2425
+  [graph G] epoch 6/20 | focal loss 0.0132 | early-stop PR-AUC 0.2385
+[76/80, 40 min] none 2022-09-10 seed 1: 37 s
+  [graph G] epoch 6/20 | focal loss 0.0133 | early-stop PR-AUC 0.1792
+[77/80, 40 min] none 2022-09-10 seed 4: 27 s
+  [graph G] epoch 7/20 | focal loss 0.0129 | early-stop PR-AUC 0.2413
+[78/80, 41 min] none 2022-09-10 seed 2: 33 s
+  [graph G] epoch 7/20 | focal loss 0.0132 | early-stop PR-AUC 0.2309
+[79/80, 41 min] none 2022-09-10 seed 3: 33 s
+  [graph G] epoch 1/20 | focal loss 0.0185 | early-stop PR-AUC 0.1518
+  [graph G] epoch 2/20 | focal loss 0.0155 | early-stop PR-AUC 0.2007
+  [graph G] epoch 3/20 | focal loss 0.0144 | early-stop PR-AUC 0.2460
+  [graph G] epoch 4/20 | focal loss 0.0138 | early-stop PR-AUC 0.2249
+  [graph G] epoch 5/20 | focal loss 0.0134 | early-stop PR-AUC 0.2291
+  [graph G] epoch 6/20 | focal loss 0.0131 | early-stop PR-AUC 0.2401
+[80/80, 41 min] none 2022-09-10 seed 5: 19 s
+Artifact folder: ./artifacts/protocol_72eeb4fe1ca9c7b409b1e4c2ca25e478_486059d2d4
+0 jobs to run
+
+CHOICES MADE ON THE VALIDATION DAYS
+graph   test_day  test_rows  laundering stage1  fusion_w  cascade_share  cascade_w
+  day 2022-09-07     482751         497  A+B+H      1.00          0.020       0.75
+  day 2022-09-08     482773         539  A+B+H      1.00          0.020       1.00
+  day 2022-09-09     654467         514  A+B+H      0.75          0.020       0.75
+  day 2022-09-10     208325         442  A+B+H      0.75          0.010       0.75
+ past 2022-09-07     482751         497  A+B+H      0.25          0.002       0.25
+ past 2022-09-08     482773         539  A+B+H      0.75          0.020       0.75
+ past 2022-09-09     654467         514  A+B+H      0.75          0.020       0.75
+ past 2022-09-10     208325         442  A+B+H      0.25          0.010       0.25
+ none 2022-09-07     482751         497  A+B+H      0.00          0.002       0.00
+ none 2022-09-08     482773         539  A+B+H      0.00          0.002       0.00
+ none 2022-09-09     654467         514  A+B+H      0.00          0.002       0.00
+ none 2022-09-10     208325         442  A+B+H      0.00          0.002       0.00
+
+PR-AUC PER TEST DAY (mean over 10 seeds)
+test_day      2022-09-07  2022-09-08  2022-09-09  2022-09-10
+model                                                       
+Stage 1           0.4594      0.4616      0.4160      0.5173
+G day             0.5289      0.5082      0.4477      0.5577
+G past            0.4350      0.4683      0.3168      0.5069
+G none            0.3003      0.3388      0.2435      0.4483
+Cascade day       0.5161      0.5170      0.4729      0.5385
+Cascade past      0.4624      0.5037      0.4383      0.5249
+Cascade none      0.4594      0.4616      0.4160      0.5173
+Fusion day        0.5289      0.5082      0.4739      0.5550
+Fusion past       0.4610      0.5046      0.4389      0.5275
+Fusion none       0.4594      0.4616      0.4160      0.5173
+
+MEAN OVER TEST DAYS, +/- std over seeds
+                         pr_auc         recall@500        recall@1000        recall@2000        recall@5000       f1_at_budget
+Stage 1       0.4636 +/- 0.0050  0.4503 +/- 0.0030  0.5365 +/- 0.0046  0.6333 +/- 0.0045  0.7420 +/- 0.0069  0.3931 +/- 0.0038
+G day         0.5106 +/- 0.0056  0.5263 +/- 0.0033  0.5862 +/- 0.0041  0.6502 +/- 0.0050  0.7420 +/- 0.0078  0.4247 +/- 0.0089
+G past        0.4318 +/- 0.0071  0.4582 +/- 0.0057  0.5346 +/- 0.0039  0.6061 +/- 0.0056  0.7121 +/- 0.0081  0.3909 +/- 0.0062
+G none        0.3327 +/- 0.0079  0.3677 +/- 0.0067  0.4556 +/- 0.0076  0.5582 +/- 0.0070  0.6849 +/- 0.0064  0.3557 +/- 0.0094
+Cascade day   0.5111 +/- 0.0044  0.5136 +/- 0.0027  0.5742 +/- 0.0049  0.6427 +/- 0.0071  0.7265 +/- 0.0056  0.4259 +/- 0.0052
+Cascade past  0.4823 +/- 0.0043  0.4764 +/- 0.0057  0.5462 +/- 0.0046  0.6302 +/- 0.0040  0.7273 +/- 0.0030  0.3945 +/- 0.0042
+Cascade none  0.4636 +/- 0.0050  0.4503 +/- 0.0030  0.5365 +/- 0.0046  0.6333 +/- 0.0045  0.7420 +/- 0.0069  0.4235 +/- 0.0032
+Fusion day    0.5165 +/- 0.0040  0.5211 +/- 0.0024  0.5873 +/- 0.0039  0.6599 +/- 0.0062  0.7512 +/- 0.0060  0.4270 +/- 0.0043
+Fusion past   0.4830 +/- 0.0043  0.4783 +/- 0.0058  0.5476 +/- 0.0044  0.6309 +/- 0.0040  0.7271 +/- 0.0055  0.3984 +/- 0.0041
+Fusion none   0.4636 +/- 0.0050  0.4503 +/- 0.0030  0.5365 +/- 0.0046  0.6333 +/- 0.0045  0.7420 +/- 0.0069  0.3931 +/- 0.0038
+
+PRECISION AT FIXED RECALL, mean over test days, +/- std over seeds
+             precision@recall1% precision@recall5% precision@recall10% precision@recall50%
+Stage 1       1.0000 +/- 0.0000  0.9751 +/- 0.0146   0.9568 +/- 0.0142   0.3310 +/- 0.0149
+G day         0.9491 +/- 0.0344  0.9137 +/- 0.0257   0.9090 +/- 0.0186   0.6412 +/- 0.0114
+G past        0.9399 +/- 0.0327  0.9302 +/- 0.0287   0.9091 +/- 0.0283   0.3821 +/- 0.0179
+G none        0.9028 +/- 0.0468  0.8676 +/- 0.0256   0.8227 +/- 0.0268   0.1982 +/- 0.0134
+Cascade day   0.9640 +/- 0.0290  0.9305 +/- 0.0174   0.9299 +/- 0.0145   0.6009 +/- 0.0140
+Cascade past  0.9923 +/- 0.0164  0.9614 +/- 0.0192   0.9535 +/- 0.0102   0.4047 +/- 0.0207
+Cascade none  1.0000 +/- 0.0000  0.9751 +/- 0.0146   0.9563 +/- 0.0142   0.3310 +/- 0.0149
+Fusion day    0.9497 +/- 0.0394  0.9210 +/- 0.0207   0.9225 +/- 0.0163   0.6304 +/- 0.0116
+Fusion past   0.9923 +/- 0.0164  0.9614 +/- 0.0192   0.9535 +/- 0.0102   0.4131 +/- 0.0216
+Fusion none   1.0000 +/- 0.0000  0.9751 +/- 0.0146   0.9568 +/- 0.0142   0.3310 +/- 0.0149
+
+PAIRED COMPARISONS (95% interval: bootstrap over the test days)
+                 comparison      metric  mean_diff  ci_low  ci_high days_better pairs_better  effect  wilcoxon_p  equivalent  p_holm
+      Cascade day - Stage 1      pr_auc     0.0476  0.0301   0.0568         4/4        40/40  1.0000      0.0000       False  0.0000
+     Cascade past - Stage 1      pr_auc     0.0188  0.0053   0.0335         4/4        35/40  0.9024      0.0000       False  0.0000
+     Cascade none - Stage 1      pr_auc    -0.0000 -0.0000   0.0000         3/4        23/40  0.4095      0.0346        True  0.0346
+Cascade past - Cascade none      pr_auc     0.0188  0.0053   0.0335         4/4        35/40  0.9024      0.0000       False  0.0000
+ Cascade day - Cascade past      pr_auc     0.0288  0.0134   0.0441         4/4        36/40  0.9610      0.0000       False  0.0000
+            G past - G none      pr_auc     0.0990  0.0660   0.1321         4/4        40/40  1.0000      0.0000       False  0.0000
+             G day - G past      pr_auc     0.0788  0.0453   0.1124         4/4        39/40  0.9976      0.0000       False  0.0000
+      Cascade day - Stage 1 recall@1000     0.0377  0.0253   0.0493         4/4        39/40  0.9963      0.0000       False  0.0000
+     Cascade past - Stage 1 recall@1000     0.0097  0.0013   0.0219         3/4        22/40  0.7389      0.0006       False  0.0019
+     Cascade none - Stage 1 recall@1000     0.0000  0.0000   0.0000         0/4         0/40  0.0000      1.0000        True  1.0000
+Cascade past - Cascade none recall@1000     0.0097  0.0013   0.0219         3/4        22/40  0.7389      0.0006       False  0.0019
+ Cascade day - Cascade past recall@1000     0.0280  0.0113   0.0448         4/4        36/40  0.9585      0.0000       False  0.0000
+            G past - G none recall@1000     0.0789  0.0437   0.1141         4/4        40/40  1.0000      0.0000       False  0.0000
+             G day - G past recall@1000     0.0516  0.0262   0.0773         4/4        39/40  0.9976      0.0000       False  0.0000

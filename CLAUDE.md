@@ -10,10 +10,12 @@ explain commands step by step, and keep code and comments in simple English.
 - Stage 1, branches A and B: evaluated on the real data (light v2, 5 seeds). See `docs/RESULTS.md`.
 - Final protocol (4 test days, 10 seeds, `results_history/11_*`): the cascade gains +0.030 PR-AUC on 4 of 4 days, but the
   Recall@1000 gain (+0.008) is not certain. H adds nothing to A+B.
-- Graph ablation (`results_history/13_*`, `docs/RESULTS.md` A3): with earlier transactions only, the cascade gain is gone. G is
-  useful only as an end-of-day review; never present its gain as real-time detection.
-- Structure ablation (`results_history/14_*`, A4): full-day statistics of the two accounts are about as good as the full graph
-  features. Do not claim that cycles or neighbours cause the gain.
+- HI-Small (`results_history/16_*`, A6, plan fixed beforehand): the end-of-day review gain is confirmed (cascade `stats` +0.039,
+  `day` +0.048 PR-AUC, 4/4 days), A+B beats A and B. The earlier-only graph gives +0.019 there, but nothing on LI-Small.
+- Graph ablation on LI-Small (`results_history/13_*`, `docs/RESULTS.md` A3): with earlier transactions only, the cascade gain is gone. Never
+  present the end-of-day (`day`, `stats`) gain as real-time detection.
+- Structure ablation (A4, A6): full-day statistics of the two accounts give most of the gain. Neighbour averages help G alone on
+  HI-Small but not on LI-Small; cycles add nothing clear. Do not claim that graph structure causes the gain.
 - 60/20/20 split (10 seeds, `results_history/12_*`): F1 24.2 +/- 1.3. Validation gave the graph weight 0, so no cascade gain there.
 - Synthetic-data part of the thesis: only legacy scripts, on the old random split.
 

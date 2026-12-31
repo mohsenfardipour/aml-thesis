@@ -1,4 +1,4 @@
-# Recorded results (LI-Small)
+# Recorded results (LI-Small; HI-Small in A6)
 
 Data: 6,924,049 transactions, 705,907 accounts, 3,565 laundering (1 in 1,942).
 Raw logs: `results_history/`.
@@ -100,7 +100,7 @@ Limits to state in the thesis:
 
 - **With earlier transactions only, the graph adds nothing to stage 1.** The whole gain needs the rest of the day.
 - The gain is not just "one more model": validation always gave the network without a graph weight 0.
-- Hypothesis 2 therefore holds only for an **end-of-day batch review**, where the later transactions really are known.
+- On LI-Small, hypothesis 2 therefore holds only for an **end-of-day batch review**, where the later transactions really are known.
   It must not be presented as real-time detection, and part of the gain over stage 1 is a difference in information.
 - G `past` was better than G `none` on 3 of 4 days (+0.016 [-0.005, 0.035]): a weak, uncertain graph signal.
 - Limits: `past` also misses the transactions of the same 15 minutes and the scored transaction itself, so it is a little
@@ -149,11 +149,63 @@ Per-seed values: `results_history/11_*`, `13_*`, `14_*` and `15_*`.
 | A+B | 100.0 (100.0) | 97.3 (93.4) | 89.1 (46.0) | 5.9 (3.8) |
 
 - The gain of the review is clearest at 10% recall: 56% to 87%.
-- **Here the full graph is better than account statistics alone** (87% against 78% at 10% recall, 94% against 86% at 5%).
-  Section A4 found no difference in PR-AUC, so A4 must not be read as "the graph is useless" at the very top of the list.
+- The full graph has a higher mean than account statistics alone (87% against 78% at 10% recall, 94% against 86% at 5%), but
+  this is **not certain**: it was better on only 2 of 4 days at 10% recall, and most of the gap comes from 09-09
+  (+9.4 points [-2.9, 23.2]). HI-Small does not repeat it (A6).
 - A day has only 301-402 laundering rows: 1% recall is 4 or 5 transactions, so that column is very noisy.
 - Not a contest with Johannessen & Jullum: they classify customers of a real bank, we classify simulated transactions.
   Their full table still has to be copied from the paper; the thesis text quotes 84% at 1% recall for one variant.
+
+## A6. HI-Small (log 16, plan fixed beforehand in `HI_SMALL_PLAN.md`)
+Same settings, days and seeds as A2-A5; models trained again on HI-Small. 442-539 laundering rows per test day.
+The runs were stopped by a 2-hour limit of the machine and resumed from saved jobs; no setting changed.
+
+| Mean over 4 days, +/- std over seeds | PR-AUC | Recall@1000 per day | Precision at recall 1% | 5% | 10% | 50% |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | 0.4228 +/- 0.0035 | 0.491 | 100.0 | 98.0 | 96.2 | 24.2 |
+| B | 0.4178 +/- 0.0107 | 0.502 | 93.5 | 91.7 | 89.5 | 26.7 |
+| A+B | 0.4475 +/- 0.0050 | 0.524 | 99.6 | 96.8 | 95.8 | 29.8 |
+| Stage 1 (A+B+H on every day) | 0.4636 +/- 0.0050 | 0.537 | 100.0 | 97.5 | 95.7 | 33.1 |
+| **Cascade `stats` (main candidate)** | 0.5025 +/- 0.0044 | 0.566 | 97.1 | 95.4 | 94.5 | 49.8 |
+| Cascade `day` | 0.5111 +/- 0.0044 | 0.574 | 96.4 | 93.1 | 93.0 | 60.1 |
+| Cascade `past` | 0.4823 +/- 0.0043 | 0.546 | 99.2 | 96.1 | 95.4 | 40.5 |
+| Cascade `none` | 0.4636 +/- 0.0050 | 0.537 | 100.0 | 97.5 | 95.6 | 33.1 |
+| G `day` alone | 0.5106 +/- 0.0056 | 0.586 | 94.9 | 91.4 | 90.9 | 64.1 |
+| G `stats` alone | 0.4938 +/- 0.0067 | 0.567 | 96.4 | 93.4 | 91.6 | 55.8 |
+
+| Planned comparison, PR-AUC | HI-Small | Days better | LI-Small | Result on HI-Small |
+| --- | --- | --- | --- | --- |
+| 1. Cascade `stats` - Stage 1 | +0.039 [0.028, 0.050] | 4/4 | +0.028 [-0.002, 0.045] | **confirmed** |
+| 2. Cascade `day` - Stage 1 | +0.048 [0.030, 0.057] | 4/4 | +0.030 [0.024, 0.036] | confirmed |
+| 2. Cascade `day` - Cascade `stats` | +0.009 [-0.002, 0.021] | 3/4 | +0.002 [-0.013, 0.028] | not certain |
+| 3. A+B - A | +0.025 [0.015, 0.032] | 4/4 | +0.017 [-0.002, 0.042] | confirmed |
+| 3. A+B - B | +0.030 [0.014, 0.053] | 4/4 | +0.033 [0.009, 0.073] | confirmed |
+| 4. Cascade `past` - Stage 1 | +0.019 [0.005, 0.034] | 4/4 | -0.001 [-0.002, 0.000] | **gain, unlike LI-Small** |
+| 4. Cascade `none` - Stage 1 | 0.000 (graph weight 0 on 4/4 days) | - | 0.000 | no gain |
+
+- The end-of-day review also improves Recall@1000: `stats` +0.029 [0.020, 0.035], `day` +0.038 [0.025, 0.049], both 4/4 days.
+  On LI-Small this gain was not certain.
+- **Earlier transactions alone give part of the gain here** (0.019 of 0.048). The rest, `day` - `past` = +0.029
+  [0.013, 0.044], needs the later transactions of the day. The A3 conclusion "nothing without the rest of the day" holds
+  for LI-Small only. `past` was scored in a batch; a live system using it has not been built or timed.
+- **Graph structure is not settled.** The cascades do not differ with certainty, but G alone is better with all features than
+  with statistics only: +0.017 [0.006, 0.026], 4/4 days. The neighbour averages carry this (`hop2` - `stats` +0.015
+  [0.003, 0.024]); cycles add nothing to PR-AUC (-0.001, equivalent). On LI-Small the same difference was -0.004.
+- H adds +0.016 [0.013, 0.020] to A+B on 4/4 days, a small gain that still lies inside the 0.02 equivalence margin.
+- Validation again chose the largest candidate share (2%) on 3 of 4 days for `day` and 4 of 4 for `stats`.
+
+Precision at fixed recall, difference in points with an interval over days (looked at after the results, not in the plan):
+
+| Comparison | Data | 1% | 5% | 10% | 50% |
+| --- | --- | --- | --- | --- | --- |
+| Cascade `day` - Stage 1 | HI | -3.6 [-5.7, -1.5] | -4.5 [-6.8, -1.3] | -2.7 [-3.7, -1.5] | **+27.0 [18.3, 33.7]** |
+| Cascade `day` - Stage 1 | LI | -0.8 [-2.7, 1.0] | -0.4 [-1.7, 1.5] | **+31.1 [17.7, 41.5]** | +0.2 [-0.3, 0.7] |
+| Cascade `day` - Cascade `stats` | HI | -0.7 [-2.3, 0.9] | -2.3 [-4.4, 0.3] | -1.5 [-3.3, 0.5] | +10.3 [6.3, 14.9] |
+| Cascade `day` - Cascade `stats` | LI | +5.5 [-3.0, 15.7] | +8.3 [0.7, 20.2] | +9.4 [-2.9, 23.2] | -0.4 [-0.7, -0.1] |
+
+- The review does not improve the very top of the list, where stage 1 is already precise; on HI-Small it costs 3-5 points
+  there. The gain comes further down: around 10% recall on LI-Small, around 50% on HI-Small.
+- Limits: 4 days, one simulator. PR-AUC levels of LI and HI must not be compared, because the laundering rates differ.
 
 ## B. Random split 80/10/10 (old, optimistic)
 Test: 692,405 transactions, 356 laundering. Zone-aware ensemble, log 04.

@@ -13,3 +13,5 @@ Main question: does the end-of-day review improve on stage 1?
 Also reported: Recall@1000 per day and precision at recall 1, 5, 10 and 50%.
 A gain counts as confirmed if the 95% interval over days is above 0. With 4 days this is still a rough test.
 LI-Small and HI-Small come from the same simulator, so this tests another laundering rate, not another bank.
+
+Results: `RESULTS.md` A6. The plan above was not changed after the run.
