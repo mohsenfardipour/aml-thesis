@@ -128,6 +128,33 @@ Limits to state in the thesis:
   stage 1 (0.135 against 0.153), because validation gave G all the weight and that day's G was weak. `day` was steadier.
 - This is about our precomputed features and an MLP on LI-Small. It does not show that a trained GNN (GIN, PNA) cannot help.
 
+## A5. Precision at fixed recall (LI-Small, 10 seeds)
+The measure of Johannessen & Jullum. Precision (%) of the shortest alert list that finds 1, 5, 10 or 50% of the laundering.
+Per-seed values: `results_history/11_*`, `13_*`, `14_*` and `15_*`.
+
+| Daily protocol, mean over 4 days | 1% | 5% | 10% | 50% |
+| --- | --- | --- | --- | --- |
+| A | 100.0 +/- 0.0 | 83.3 +/- 5.1 | 46.2 +/- 3.4 | 3.6 +/- 0.1 |
+| B | 78.2 +/- 9.6 | 66.8 +/- 4.3 | 51.8 +/- 6.3 | 2.7 +/- 0.3 |
+| A+B | 98.0 +/- 2.6 | 95.1 +/- 2.6 | 53.8 +/- 5.2 | 4.3 +/- 0.2 |
+| Stage 1 | 98.0 +/- 2.6 | 94.6 +/- 2.5 | 56.3 +/- 6.3 | 4.3 +/- 0.2 |
+| Cascade `day` | 97.2 +/- 3.9 | 94.2 +/- 1.8 | **87.3 +/- 2.2** | 4.5 +/- 0.3 |
+| Cascade `stats` | 91.7 +/- 5.0 | 85.9 +/- 3.3 | 77.9 +/- 3.8 | 4.9 +/- 0.3 |
+| Cascade `past` | 98.5 +/- 2.4 | 94.6 +/- 2.4 | 56.8 +/- 5.2 | 4.2 +/- 0.2 |
+
+| 60/20/20 split, all rows (rows to 09-10) | 1% | 5% | 10% | 50% |
+| --- | --- | --- | --- | --- |
+| A | 100.0 (95.6) | 70.0 (42.9) | 41.9 (25.9) | 4.8 (3.4) |
+| B | 84.0 (69.2) | 75.2 (54.2) | 64.0 (31.2) | 3.0 (1.7) |
+| A+B | 100.0 (100.0) | 97.3 (93.4) | 89.1 (46.0) | 5.9 (3.8) |
+
+- The gain of the review is clearest at 10% recall: 56% to 87%.
+- **Here the full graph is better than account statistics alone** (87% against 78% at 10% recall, 94% against 86% at 5%).
+  Section A4 found no difference in PR-AUC, so A4 must not be read as "the graph is useless" at the very top of the list.
+- A day has only 301-402 laundering rows: 1% recall is 4 or 5 transactions, so that column is very noisy.
+- Not a contest with Johannessen & Jullum: they classify customers of a real bank, we classify simulated transactions.
+  Their full table still has to be copied from the paper; the thesis text quotes 84% at 1% recall for one variant.
+
 ## B. Random split 80/10/10 (old, optimistic)
 Test: 692,405 transactions, 356 laundering. Zone-aware ensemble, log 04.
 
