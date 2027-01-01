@@ -139,6 +139,9 @@ def train_graph(features, y, day, sub, va, tab_sub, tab_va, seed):
 
 def run_job(job):
     factor, value, test_day, seed = job
+    # Not only for branch G: importing graph_model sets the number of torch threads to all cores, also in the jobs of
+    # protocol.py. With another number the scores differ by rounding, and the default could not be compared exactly.
+    import graph_model  # noqa: F401
     t0 = time.time()
     W = P.W
     _, va, _ = P.split_days(np.asarray(W['day']), test_day)
@@ -172,7 +175,7 @@ def run_jobs(folder, jobs):
 
 
 def train_missing(folder, factor):
-    total = (len(VALUES.get(factor)) - 1) * len(C.PROTOCOL_TEST_DAYS) * len(SEEDS) if factor != 'share' else 0
+    total = (len(VALUES[factor]) - 1) * len(C.PROTOCOL_TEST_DAYS) * len(SEEDS) if factor != 'share' else 0
     print(f"\nFactor {factor}: {total} jobs in total, {len(missing_jobs(folder, factor))} still to run "
           f"with {C.PROTOCOL_WORKERS} processes", flush=True)
     if factor == 'seq' and missing_jobs(folder, factor):
@@ -252,15 +255,12 @@ def score_day(folder, factor, value, test_day, seeds):
 def compare_settings(res, factor, settings, default, fresh_days):
     """Every setting minus the default, and every cascade minus its own stage 1."""
     r = res.assign(model=res['model'] + ' | ' + res['setting']).rename(columns={'val_day': 'test_day'})    # names used by P.compare
-    models = ['Cascade'] if factor == 'share' else ['Cascade', 'G', 'Stage 1']
+    models = {'share': ['Cascade'], 'window': ['Cascade', 'G'], 'seq': ['Cascade', 'Stage 1']}[factor]      # those that can change
     pairs = [(f'{m} | {s}', f'{m} | {default}') for m in models for s in settings if s != default]
     pairs += [(f'Cascade | {s}', 'Stage 1 | ' + ('any share' if factor == 'share' else s)) for s in settings]
-    have = set(r['model'])
     out = []
     for metric in METRICS:
         for a, b in pairs:
-            if a not in have or b not in have:                       # for example G does not depend on the sequence length
-                continue
             t = P.compare(r, a, b, metric)
             row = {k: t[k] for k in ('comparison', 'metric', 'mean_diff', 'ci_low', 'ci_high', 'days_better')}
             by_day = r.pivot_table(index='test_day', columns='model', values=metric)

@@ -51,7 +51,7 @@ def same(a, b):
 
 def main():
     old_settings, old_dir = GA.all_settings(), os.getcwd()
-    old_seeds, old_values = SE.SEEDS, SE.VALUES
+    old_seeds = SE.SEEDS
     work = tempfile.mkdtemp(prefix='aml_sens_')
     os.chdir(work)
     try:
@@ -145,7 +145,7 @@ def main():
             same(clean[f], spoiled[f])
         print("[ok] test rows are never used")
     finally:
-        SE.SEEDS, SE.VALUES = old_seeds, old_values
+        SE.SEEDS = old_seeds
         GA.set_settings(old_settings)
         os.chdir(old_dir)
         shutil.rmtree(work, ignore_errors=True)
