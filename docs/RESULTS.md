@@ -40,7 +40,7 @@ PR-AUC, mean +/- std over seeds. "To 09-10" leaves out the 223 sparse last rows 
 - Validation chose A+B, not A+B+H (0.1537 vs 0.1534): H is the best single stage-1 model but adds nothing to A+B.
 - All rows: the cascade beats stage 1 in 3 of 3 seeds (+0.024 on average).
 - Rows to 09-10: +0.005 on average, 2 of 3 seeds, and Recall@1000 of the seed ensemble falls (0.238 to 0.229).
-  Hypothesis 2 is therefore **not confirmed yet**. Three seeds and one split are too few for a test.
+  Hypothesis 2 is therefore **still open**. Three seeds and one split are too few for a test.
 - Only 50.6% of test laundering is inside the 5,000 candidates; the cascade cannot recover the rest.
 
 ## A2. Rolling-origin protocol (log 11, 4 test days x 10 seeds, 88 min on 4 CPU cores)
@@ -158,6 +158,7 @@ Per-seed values: `results_history/11_*`, `13_*`, `14_*` and `15_*`.
 
 ## A6. HI-Small (log 16, plan fixed beforehand in `HI_SMALL_PLAN.md`)
 Same settings, days and seeds as A2-A5; models trained again on HI-Small. 442-539 laundering rows per test day.
+With 4 test days nothing here counts as confirmed; the table says on how many days an effect was seen.
 The runs were stopped by a 2-hour limit of the machine and resumed from saved jobs; no setting changed.
 
 | Mean over 4 days, +/- std over seeds | PR-AUC | Recall@1000 per day | Precision at recall 1% | 5% | 10% | 50% |
@@ -175,12 +176,12 @@ The runs were stopped by a 2-hour limit of the machine and resumed from saved jo
 
 | Planned comparison, PR-AUC | HI-Small | Days better | LI-Small | Result on HI-Small |
 | --- | --- | --- | --- | --- |
-| 1. Cascade `stats` - Stage 1 | +0.039 [0.028, 0.050] | 4/4 | +0.028 [-0.002, 0.045] | **confirmed** |
-| 2. Cascade `day` - Stage 1 | +0.048 [0.030, 0.057] | 4/4 | +0.030 [0.024, 0.036] | confirmed |
+| 1. Cascade `stats` - Stage 1 | +0.039 [0.028, 0.050] | 4/4 | +0.028 [-0.002, 0.045] | seen on 4 of 4 days |
+| 2. Cascade `day` - Stage 1 | +0.048 [0.030, 0.057] | 4/4 | +0.030 [0.024, 0.036] | seen on 4 of 4 days |
 | 2. Cascade `day` - Cascade `stats` | +0.009 [-0.002, 0.021] | 3/4 | +0.002 [-0.013, 0.028] | not certain |
-| 3. A+B - A | +0.025 [0.015, 0.032] | 4/4 | +0.017 [-0.002, 0.042] | confirmed |
-| 3. A+B - B | +0.030 [0.014, 0.053] | 4/4 | +0.033 [0.009, 0.073] | confirmed |
-| 4. Cascade `past` - Stage 1 | +0.019 [0.005, 0.034] | 4/4 | -0.001 [-0.002, 0.000] | **gain, unlike LI-Small** |
+| 3. A+B - A | +0.025 [0.015, 0.032] | 4/4 | +0.017 [-0.002, 0.042] | seen on 4 of 4 days |
+| 3. A+B - B | +0.030 [0.014, 0.053] | 4/4 | +0.033 [0.009, 0.073] | seen on 4 of 4 days |
+| 4. Cascade `past` - Stage 1 | +0.019 [0.005, 0.034] | 4/4 | -0.001 [-0.002, 0.000] | seen on 4 of 4 days, unlike LI-Small |
 | 4. Cascade `none` - Stage 1 | 0.000 (graph weight 0 on 4/4 days) | - | 0.000 | no gain |
 
 - The end-of-day review also improves Recall@1000: `stats` +0.029 [0.020, 0.035], `day` +0.038 [0.025, 0.049], both 4/4 days.
@@ -193,6 +194,27 @@ The runs were stopped by a 2-hour limit of the machine and resumed from saved jo
   [0.003, 0.024]); cycles add nothing to PR-AUC (-0.001, equivalent). On LI-Small the same difference was -0.004.
 - H adds +0.016 [0.013, 0.020] to A+B on 4/4 days, a small gain that still lies inside the 0.02 equivalence margin.
 - Validation again chose the largest candidate share (2%) on 3 of 4 days for `day` and 4 of 4 for `stats`.
+
+**At 5,000 alerts per day the cascade is worse than stage 1 on HI-Small** (log 17, `analysis/recall5000_check.py`, looked at after
+the results). Recall@5000 of Cascade `day` - Stage 1: -0.016 [-0.025, -0.006], lower on 3 days and equal on 09-10.
+
+| HI-Small, share of the day's laundering | 09-07 | 09-08 | 09-09 | 09-10 |
+| --- | --- | --- | --- | --- |
+| Candidates of the cascade | 9,655 | 9,655 | 13,089 | 2,083 |
+| Recall@5000, stage 1 | 0.716 | 0.744 | 0.693 | 0.814 |
+| Recall@5000, cascade | 0.694 | 0.732 | 0.665 | 0.814 |
+| Found by stage 1, pushed out by the cascade | 0.047 | 0.053 | 0.052 | 0.000 |
+| New in the cascade | 0.025 | 0.041 | 0.023 | 0.000 |
+| In the top 5,000 of G, but not a candidate | 0.051 | 0.040 | 0.044 | 0.190 |
+
+- Where it comes from: on 3 days the list of candidates is longer than 5,000, so G re-orders the places around the cut. There it pushes
+  out more laundering than it brings in. On 09-10 only 2,083 rows were candidates, so the 5,000 alerts hold the same rows.
+- G alone finds as much as stage 1 (0.742 both), but 0.081 of the laundering it finds lies outside the candidates, where the cascade
+  cannot use it. Fusion, which scores every row, has 0.751.
+- The weight of G was chosen by PR-AUC, which looks mostly at the top of the list. A smaller weight loses less (0.25: 0.735, chosen: 0.726,
+  stage 1: 0.742), but no weight above 0 removes the loss. This only shows the trend; the weight is not changed because of it.
+- LI-Small: -0.002 [-0.010, 0.008], no clear difference.
+- So the gain of the review depends on the budget: 500-1,000 alerts per day yes, 5,000 no.
 
 Precision at fixed recall, difference in points with an interval over days (looked at after the results, not in the plan):
 

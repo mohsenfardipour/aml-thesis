@@ -17,7 +17,7 @@ The order of the scripts inside a phase is reconstructed from their content.
 | 9 | `aml_v3/protocol.py` | Same models, final protocol: 4 one-day tests, 10 seeds, daily graph review | PR-AUC: stage 1 0.151, cascade 0.181 (better on 4/4 days) | Graph review improves the top of the list; Recall@1000 gain not certain |
 | 10 | `aml_v3/graph_ablation.py` | Graph with earlier transactions only, and no graph | Cascade gain +0.030 falls to -0.001 and 0 | The graph helps only as an end-of-day review |
 | 11 | `graph_ablation.py --structure` | End-of-day review with account statistics, cycles, neighbours | G alone 0.170 with statistics only, 0.166 with everything | Our graph structure features add nothing clear |
-| 12 | Same scripts on HI-Small, plan fixed beforehand | Does the result hold at another laundering rate? | PR-AUC: stage 1 0.464, cascade `stats` 0.503, `day` 0.511, `past` 0.482 | Review gain confirmed on 4/4 days; earlier-only graph also helps here |
+| 12 | Same scripts on HI-Small, plan fixed beforehand | Does the result hold at another laundering rate? | PR-AUC: stage 1 0.464, cascade `stats` 0.503, `day` 0.511, `past` 0.482 | Review gain seen on 4/4 days; earlier-only graph also helps here |
 
 ## Decisions and why
 - **Label-history features removed.** They need confirmed investigations that do not exist at scoring time,

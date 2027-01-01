@@ -11,7 +11,7 @@
    validation. The earlier-only graph is done (`RESULTS.md` A3): the gain needs the later
    transactions of the day. The structure ablation is done too (`RESULTS.md` A4): account
    statistics alone are about as good as the full graph. Also extend the candidate grid above 2%, since validation always chose the edge.
-6. (done, `RESULTS.md` A6) **HI-Small** for external validity: the review gain is confirmed, and the earlier-only graph
+6. (done, `RESULTS.md` A6) **HI-Small** for external validity: the review gain was seen on 4 of 4 days, and the earlier-only graph
    also helps there.
 7. **Second part of the thesis:** port zone-aware generation to the v3 features and the time split, then
    measure its effect by ablation.

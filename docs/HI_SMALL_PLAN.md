@@ -15,3 +15,4 @@ A gain counts as confirmed if the 95% interval over days is above 0. With 4 days
 LI-Small and HI-Small come from the same simulator, so this tests another laundering rate, not another bank.
 
 Results: `RESULTS.md` A6. The plan above was not changed after the run.
+Later decision of the owner (2027-01-01): with 4 days the word "confirmed" is not used; results say on how many days an effect was seen.

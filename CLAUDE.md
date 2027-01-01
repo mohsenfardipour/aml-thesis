@@ -10,8 +10,8 @@ explain commands step by step, and keep code and comments in simple English.
 - Stage 1, branches A and B: evaluated on the real data (light v2, 5 seeds). See `docs/RESULTS.md`.
 - Final protocol (4 test days, 10 seeds, `results_history/11_*`): the cascade gains +0.030 PR-AUC on 4 of 4 days, but the
   Recall@1000 gain (+0.008) is not certain. H adds nothing to A+B.
-- HI-Small (`results_history/16_*`, A6, plan fixed beforehand): the end-of-day review gain is confirmed (cascade `stats` +0.039,
-  `day` +0.048 PR-AUC, 4/4 days), A+B beats A and B. The earlier-only graph gives +0.019 there, but nothing on LI-Small.
+- HI-Small (`results_history/16_*`, A6, plan fixed beforehand): the end-of-day review gain was seen on 4 of 4 days (cascade `stats` +0.039,
+  `day` +0.048 PR-AUC), A+B was better than A and B on 4 of 4 days. At 5,000 alerts per day the cascade is worse than stage 1. The earlier-only graph gives +0.019 there, but nothing on LI-Small.
 - Graph ablation on LI-Small (`results_history/13_*`, `docs/RESULTS.md` A3): with earlier transactions only, the cascade gain is gone. Never
   present the end-of-day (`day`, `stats`) gain as real-time detection.
 - Structure ablation (A4, A6): full-day statistics of the two accounts give most of the gain. Neighbour averages help G alone on
@@ -44,6 +44,14 @@ and `C:\Users\user\Downloads\LI-Small_Trans.csv`; check which exists. The CSV is
 5. Metrics are computed on the true class distribution. Main ones: PR-AUC and Recall@K, not ROC-AUC, not F1 at 0.5.
 6. Report mean and std over seeds, not the best seed.
 7. Never compare random-split numbers with time-split numbers.
+8. Results are internal. Make no text, slide, chart or report for the proposal, a presentation or the supervisor, and do not
+   change `docs/THESIS_METHOD_FA.md`. Results go only into `docs/RESULTS.md` and `results_history/`.
+9. 2022-09-07 to 09-10 of LI-Small and HI-Small were seen many times: every new result on them is exploratory and
+   chooses nothing. Choices use validation only.
+10. With 4 test days never write "confirmed"; write "seen on 4 of 4 days".
+11. Do not start the synthetic-data part until the owner says so.
+12. Pattern types of the dataset (fan-out, cycle, ...) are for analysis only, never a feature.
+13. Ask the owner before any run on LI-Medium, before deleting data or results, and before changing the main model structure.
 
 ## Module map (`aml_v3/`)
 | File | Role |
@@ -76,5 +84,5 @@ Cascade score of the top-N stage-1 candidates: `1 + (1-w)*q1 + w*qG`; all others
 - `PREVIOUS` in `run_v3.py` holds LI-Small, 70/15/15 results. It is meaningless for another split or dataset.
 
 ## Next work
-Ordered list in `docs/NEXT_STEPS.md`. Path so far in `docs/DEVELOPMENT_HISTORY.md`.
+Current tracks A-E and their decision rules: `docs/EXPERIMENT_PLAN.md`. Older list in `docs/NEXT_STEPS.md`. Path so far in `docs/DEVELOPMENT_HISTORY.md`.
 Thesis method text (Persian, the specification) in `docs/THESIS_METHOD_FA.md`.
