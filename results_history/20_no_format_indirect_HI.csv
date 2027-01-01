@@ -1,0 +1,8 @@
+payment_format,share,roc_auc,main_features
+ACH,0.10973,0.7925015517730768,"rule_cross_currency 0.43, dst_fan_in_log 0.18, rule_self_transfer 0.08"
+Bitcoin,0.028866666666666665,0.9997522073804747,"amount_paid_log 0.62, payment_currency 0.38, dst_cum_received_log 0.00"
+Cash,0.08854666666666666,0.7189088600206731,"rule_self_transfer 0.36, src_txn_count_1h 0.23, amount_received_log 0.11"
+Cheque,0.33431,0.7544224775283442,"rule_self_transfer 0.58, amount_received_log 0.13, time_since_prev_out_log 0.05"
+Credit Card,0.23352666666666666,0.7603989323999953,"rule_self_transfer 0.37, amount_paid_log 0.13, hour 0.11"
+Reinvestment,0.17374666666666666,0.9998631336411561,"rule_self_transfer 0.87, rule_cross_currency 0.07, amount_paid_log 0.04"
+Wire,0.031273333333333334,0.7914441144970021,"time_since_prev_out_log 0.15, src_fan_out_log 0.14, amount_paid_log 0.14"

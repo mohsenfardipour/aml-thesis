@@ -1,0 +1,2 @@
+rows_checked,feature_rows_different,feature_max_diff,sequences_checked,sequences_different,state_mb,accounts,score_max_diff_A,score_max_diff_B,score_max_diff_H,score_max_diff_A+B,score_max_diff_A+B+H
+6640949,0,0.0,73611,0,1634.14453125,705222,0.0,2.384185791015625e-07,1.4901161193847656e-07,1.5198977639796496e-06,1.5198977573183114e-06

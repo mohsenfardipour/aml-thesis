@@ -266,6 +266,81 @@ average with B. All four rivals and the second stage of the cascade know the **w
 - What a rival cannot do: score in real time. Without the full day it is only branch A.
 - Limits: 4 days, so the intervals are rough; rivals not tuned (same fixed 150 trees as A); one simulator.
 
+## A8. Real cost of the cascade (log 19, track B, `candidate_graph.py`, `latency.py`)
+Question: does building the graph only for the 2% candidates save anything? The candidates-only features are bit for bit those of
+`graph_features.py` on all 4 days of both datasets (`19_candidate_equality_*`). 3-day window, one thread, median of repeats, mean of 4 days.
+
+| One day, graph features | LI seconds | LI extra memory | HI seconds | HI extra memory |
+| --- | --- | --- | --- | --- |
+| All columns, all rows (code of today) | 6.97 | 2.27 GB | 4.62 | 1.71 GB |
+| All columns, whole graph, only candidate rows written | 3.49 | 2.26 GB | 2.39 | 1.71 GB |
+| All columns, candidates only | 0.49 | 0.16 GB | 0.35 | 0.11 GB |
+| `stats` columns, all rows (code of today) | 3.57 | 1.14 GB | 2.42 | 0.86 GB |
+| `stats` columns, candidates only | 0.12 | 0.06 GB | 0.09 | 0.04 GB |
+
+- By the rule of the plan (ratio >= 2 **and** >= 10 s per day) this is **a saving without practical value at this size**, in both
+  datasets. All columns: 14.2 times faster but only 6.5 s per day on LI, 13.1 times and 4.3 s on HI. Against the stricter
+  baseline (row 2): 7.1 times and 3.0 s, 6.8 times and 2.0 s. Memory falls by more than a factor of 10.
+- Even a 2% share needs about 40% of the transactions of the window on 09-09, because busy accounts are shared.
+- Growth, one day (09-09) copied 2 and 4 times, so artificial: today's code 9.5, 17.6, 30.4 s on LI; row 2 3.9, 12.5, 18.3 s;
+  candidates only 0.7, 2.6, 4.8 s. From about 2-4 times the LI-Small volume the saving passes 10 s per day. HI: 6.6, 13.8, 26.2 s;
+  2.9, 5.3, 12.8 s; 0.5, 1.2, 2.4 s. Single days are noisier than the 4-day mean.
+- The times do not include stage 1 (see the time table in A7), loading or training.
+
+**Response time of one transaction in stage 1** (5,000 transactions of 09-09, one thread, state update, features, sequence, models):
+
+| | Median | p95 | p99 | Max |
+| --- | --- | --- | --- | --- |
+| LI, A+B | 0.62 ms | 0.84 | 1.15 | 31.8 |
+| LI, A+B+H | 0.86 ms | 1.19 | 1.60 | 32.2 |
+| HI, A+B | 0.88 ms | 1.35 | 1.46 | 41.4 |
+| HI, A+B+H | 1.27 ms | 1.91 | 2.10 | 42.0 |
+
+The target (p99 <= 10 ms) is met. Online features equal the batch features; scores differ by rounding only (below 1e-5). Not
+included: network, disk, database. The state of all accounts must be in memory (1.2 GB for HI, about 1.6 GB for LI).
+
+## A9. What does the graph review find? (log 20, track C, `pattern_analysis.py`, saved scores)
+**Exploratory, analysis only.** Every line of the Patterns files was matched to one transaction (LI 1,023, HI 3,209). No pattern: 2,542
+of 3,565 laundering rows on LI, 1,968 of 5,177 on HI. Top 1000 of the whole day, 4 days pooled, 10 seeds.
+
+| Cascade `day` - Stage 1, Recall@1000 | LI rows | LI [95% interval], days | HI rows | HI [95% interval], days |
+| --- | --- | --- | --- | --- |
+| SCATTER-GATHER | 87 | +0.183 [0.141, 0.229], 4/4 | 244 | +0.117 [0.079, 0.160], 4/4 |
+| CYCLE | 39 | +0.167 [0.073, 0.269], 4/4 | 121 | +0.087 [0.074, 0.101], 4/4 |
+| FAN-OUT | 48 | +0.131 [0.043, 0.231], 4/4 | 129 | +0.081 [0.056, 0.128], 4/4 |
+| FAN-IN | 12 | too few | 117 | +0.138 [0.063, 0.219], 4/4 |
+| GATHER-SCATTER | 54 | +0.120 [0.036, 0.195], 3/4 | 223 | +0.108 [0.048, 0.162], 4/4 |
+| STACK | 64 | +0.141 [0.047, 0.193], 3/4 | 234 | +0.067 [0.034, 0.101], 4/4 |
+| RANDOM | 31 | +0.181 [0.020, 0.241], 3/4 | 81 | +0.110 [0.074, 0.142], 4/4 |
+| BIPARTITE | 69 | +0.072 [0.030, 0.115], 4/4 | 93 | -0.020 [-0.050, 0.009], 1/4 |
+| **no pattern** | 1,034 | **-0.043 [-0.058, -0.027], 0/4** | 750 | **-0.048 [-0.073, -0.026], 0/4** |
+
+- The review finds more laundering that belongs to a pattern and **less** that does not. With a fixed list of 1,000 alerts one
+  replaces the other. Cascade `stats` shows mostly the same picture, so this is no proof that graph structure is used. With many
+  groups, no single difference is a finding by itself.
+- **All patterns are paid by ACH** (one Bitcoin row in each dataset). Nearly the whole top 1000 is ACH, and no model finds any
+  laundering by cheque, credit card or cash there: 27% of the laundering of the LI test days and 13% on HI is not ACH.
+- By amount (quartiles; currencies not converted): the gain is mainly in Q3 (LI +0.041 [0.002, 0.073], HI +0.084 [0.066, 0.103])
+  and on HI also in Q4 (+0.042 [0.034, 0.049]).
+- **The payment format alone is a weak ranker:** PR-AUC 0.002-0.006 (LI) and 0.004-0.013 (HI), Recall@1000 at most 0.03,
+  although its ROC-AUC is 0.79-0.90. So ROC-AUC flatters here.
+- Open: training every branch without the format. Other features still reveal Bitcoin and Reinvestment almost perfectly and ACH
+  partly (ROC-AUC 0.79-0.80, `20_no_format_indirect_*`), so that test will be a lower limit of the dependence on the format.
+
+## A10. Sensitivity: share of candidates (log 22, track E, `sensitivity.py --factor share`)
+**Validation days only** (09-06 to 09-09), 3 seeds, no default is changed. Largest allowed share, PR-AUC of Cascade `day`:
+
+| | 0.2% | 0.5% | 1% | 2% (default) | 5% | 10% | Best - default | By the rule |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LI | 0.188 | 0.190 | 0.190 | 0.191 | 0.191 | 0.191 | +0.0006 | not sensitive |
+| HI | 0.490 | 0.510 | 0.515 | 0.516 | 0.521 | 0.522 | +0.0060 | not sensitive |
+
+- A larger limit contains the smaller shares, so its mean can never be lower here. Levels are too optimistic (early stopping and
+  choices on the same day); only differences matter.
+- Recall@5000, cascade - Stage 1, on HI: -0.004 [-0.007, -0.001] with up to 2%, +0.015 [0.010, 0.021] with 5%, +0.018 [0.013, 0.025]
+  with 10%. This fits the cause found in A6 (2% is too narrow for 5,000 alerts) but does not prove it. LI: no clear effect.
+- Open: graph window (1, 3, 7 days) and sequence length (8, 16, 32) need model training.
+
 ## B. Random split 80/10/10 (old, optimistic)
 Test: 692,405 transactions, 356 laundering. Zone-aware ensemble, log 04.
 

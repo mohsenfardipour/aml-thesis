@@ -1,0 +1,2 @@
+best,default,mean_diff,days_better,sensitive
+cap 10%,cap 2%,0.0005814947686355459,4/4,False

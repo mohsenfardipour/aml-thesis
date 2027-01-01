@@ -1,0 +1,2 @@
+pattern_lines,matched_lines,match_rate,laundering_rows,with_pattern,no_pattern,rows_with_an_equal_row,ambiguous_rows
+1023,1023,1.0,3565,1023,2542,0,0

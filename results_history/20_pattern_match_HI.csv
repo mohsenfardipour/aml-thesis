@@ -1,0 +1,2 @@
+pattern_lines,matched_lines,match_rate,laundering_rows,with_pattern,no_pattern,rows_with_an_equal_row,ambiguous_rows
+3209,3209,1.0,5177,3209,1968,0,0

@@ -22,7 +22,7 @@
 | 60/20/20 split for comparison with the literature | done (`RESULTS.md` C); the papers' exact split and threshold rule still to check |
 | Rolling origin, 10 seeds, daily Recall@K, statistics, N as a share | done in `protocol.py` |
 | Graph window of 1, 3 or 7 days, daily review | done for 3 days in `protocol.py`; 1 and 7 not compared yet |
-| Graph features computed for candidates only | cost measured: almost no saving |
+| Graph features computed for candidates only | done in `candidate_graph.py`; saves only 4-7 s per day (`RESULTS.md` A8) |
 | Graph variant that sees only earlier transactions (ablation) | done in `graph_ablation.py` |
 | Incoming sequence of the destination account (ablation) | missing |
 | Validation and test like normal days | main results on rows to 09-10 proposed, owner has not decided |

@@ -1,0 +1,60 @@
+Artifact folder: artifacts/protocol_72eeb4fe1ca9c7b409b1e4c2ca25e478_486059d2d4
+  Branch A (XGBoost): 150 trees, seed 42
+  [B, one epoch] epoch 1/1 | focal loss 0.0237 | early-stop PR-AUC 0.2275
+  [H, one epoch] epoch 1/1 | focal loss 0.0210 | early-stop PR-AUC 0.3833
+Reading the raw transactions ...
+  replayed 200,000 of 4,868,912, 3 s, rows with different features: 0
+  replayed 400,000 of 4,868,912, 5 s, rows with different features: 0
+  replayed 600,000 of 4,868,912, 9 s, rows with different features: 0
+  replayed 800,000 of 4,868,912, 11 s, rows with different features: 0
+  replayed 1,000,000 of 4,868,912, 14 s, rows with different features: 0
+  replayed 1,200,000 of 4,868,912, 18 s, rows with different features: 0
+  replayed 1,400,000 of 4,868,912, 21 s, rows with different features: 0
+  replayed 1,600,000 of 4,868,912, 25 s, rows with different features: 0
+  replayed 1,800,000 of 4,868,912, 28 s, rows with different features: 0
+  replayed 2,000,000 of 4,868,912, 31 s, rows with different features: 0
+  replayed 2,200,000 of 4,868,912, 34 s, rows with different features: 0
+  replayed 2,400,000 of 4,868,912, 38 s, rows with different features: 0
+  replayed 2,600,000 of 4,868,912, 41 s, rows with different features: 0
+  replayed 2,800,000 of 4,868,912, 44 s, rows with different features: 0
+  replayed 3,000,000 of 4,868,912, 48 s, rows with different features: 0
+  replayed 3,200,000 of 4,868,912, 51 s, rows with different features: 0
+  replayed 3,400,000 of 4,868,912, 53 s, rows with different features: 0
+  replayed 3,600,000 of 4,868,912, 55 s, rows with different features: 0
+  replayed 3,800,000 of 4,868,912, 57 s, rows with different features: 0
+  replayed 4,000,000 of 4,868,912, 59 s, rows with different features: 0
+  replayed 4,200,000 of 4,868,912, 62 s, rows with different features: 0
+  replayed 4,400,000 of 4,868,912, 67 s, rows with different features: 0
+  replayed 4,600,000 of 4,868,912, 72 s, rows with different features: 0
+  replayed 4,800,000 of 4,868,912, 78 s, rows with different features: 0
+  replayed 4,868,912 of 4,868,912, 80 s, rows with different features: 0
+
+ONLINE = BATCH?
+  rows_checked: 4,868,912
+  feature_rows_different: 0
+  feature_max_diff: 0
+  sequences_checked: 55,341
+  sequences_different: 0
+  state_mb: 1,198.7
+  accounts: 514,561
+  score_max_diff_A: 0
+  score_max_diff_B: 1.3411e-07
+  score_max_diff_H: 1.19209e-07
+  score_max_diff_A+B: 3.10704e-06
+  score_max_diff_A+B+H: 2.07136e-06
+
+RESPONSE TIME OF ONE TRANSACTION, one thread, 5,000 transactions of 2022-09-09 after 200 warm-up
+       step    n  median_ms  p95_ms  p99_ms  max_ms  target_ms
+   features 5000      0.010   0.015   0.052   0.262     10.000
+     update 5000      0.005   0.008   0.012   0.128     10.000
+standardize 5000      0.052   0.106   0.148   0.342     10.000
+          A 5000      0.292   0.469   0.539   1.920     10.000
+          B 5000      0.476   0.752   0.838  40.827     10.000
+          H 5000      0.378   0.599   0.725   1.019     10.000
+   rank A+B 5000      0.035   0.084   0.117   0.228     10.000
+ rank A+B+H 5000      0.007   0.009   0.056   0.247     10.000
+  TOTAL A+B 5000      0.875   1.350   1.464  41.425     10.000
+TOTAL A+B+H 5000      1.267   1.911   2.100  42.041     10.000
+TOTAL A+B: p99 1.46 ms, target 10 ms: met
+TOTAL A+B+H: p99 2.10 ms, target 10 ms: met
+Not included: network, disk, database, reading the message. The state of all accounts is in the memory of this process.

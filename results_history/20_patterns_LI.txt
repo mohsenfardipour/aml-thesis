@@ -1,0 +1,71 @@
+Artifact folder: artifacts/protocol_d5ebe503c50a7db789c0bde5f1b2557a_486059d2d4
+
+MATCH OF THE PATTERNS FILE WITH THE CSV
+ pattern_lines  matched_lines  match_rate  laundering_rows  with_pattern  no_pattern  rows_with_an_equal_row  ambiguous_rows
+          1023           1023      1.0000             3565          1023        2542                       0               0
+
+PAYMENT FORMATS
+              period payment_format    rows  share_of_rows  laundering  share_of_laundering  laundering_rate
+before the test days            ACH  482846         0.1089        1422               0.7135           0.0029
+before the test days        Bitcoin  197345         0.0445          71               0.0356           0.0004
+before the test days           Cash  395144         0.0891          80               0.0401           0.0002
+before the test days         Cheque 1504253         0.3393         261               0.1310           0.0002
+before the test days    Credit Card 1063304         0.2399         159               0.0798           0.0001
+before the test days   Reinvestment  650458         0.1467           0               0.0000           0.0000
+before the test days           Wire  139584         0.0315           0               0.0000           0.0000
+           test days            ACH  313512         0.1259        1055               0.7337           0.0034
+           test days        Bitcoin  111863         0.0449          39               0.0271           0.0003
+           test days           Cash  260544         0.1046          44               0.0306           0.0002
+           test days         Cheque  998905         0.4010         198               0.1377           0.0002
+           test days    Credit Card  717085         0.2879         102               0.0709           0.0001
+           test days   Reinvestment       0         0.0000           0               0.0000           0.0000
+           test days           Wire   88983         0.0357           0               0.0000           0.0000
+
+BASELINE: ONLY THE PAYMENT FORMAT (Recall@K = expected value with equal scores in random order)
+  test_day top_format  laundering_share  roc_auc  pr_auc  recall@500  precision@500  recall@1000  precision@1000  recall@2000  precision@2000  recall@5000  precision@5000  precision@recall1%  precision@recall5%  precision@recall10%  precision@recall50%
+2022-09-07        ACH            0.0006   0.8168  0.0027      0.0045         0.0033       0.0091          0.0033       0.0182          0.0033       0.0454          0.0033              0.0033              0.0033               0.0033               0.0033
+2022-09-08        ACH            0.0006   0.8170  0.0030      0.0047         0.0037       0.0093          0.0037       0.0186          0.0037       0.0466          0.0037              0.0037              0.0037               0.0037               0.0037
+2022-09-09        ACH            0.0004   0.7916  0.0017      0.0029         0.0022       0.0059          0.0022       0.0117          0.0022       0.0294          0.0022              0.0022              0.0022               0.0022               0.0022
+2022-09-10        ACH            0.0011   0.8599  0.0056      0.0105         0.0063       0.0210          0.0063       0.0421          0.0063       0.1052          0.0063              0.0063              0.0063               0.0063               0.0063
+
+LAUNDERING ROWS OF THE TEST DAYS BY PATTERN AND PAYMENT FORMAT
+       pattern  ACH  Bitcoin  Cash  Cheque  Credit Card
+     BIPARTITE   69        0     0       0            0
+         CYCLE   39        0     0       0            0
+        FAN-IN   12        0     0       0            0
+       FAN-OUT   47        1     0       0            0
+GATHER-SCATTER   54        0     0       0            0
+        RANDOM   31        0     0       0            0
+SCATTER-GATHER   87        0     0       0            0
+         STACK   64        0     0       0            0
+    no pattern  652       38    44     198          102
+
+Reading the saved scores
+  2022-09-07: scores equal the recorded metrics for 10 seeds
+  2022-09-08: scores equal the recorded metrics for 10 seeds
+  2022-09-09: scores equal the recorded metrics for 10 seeds
+  2022-09-10: scores equal the recorded metrics for 10 seeds
+
+RECALL@1000 PER DAY BY GROUP (4 days pooled, mean and std over the seeds)
+      grouping          group  laundering  days  interpret  Stage 1 recall  Stage 1 std  Stage 1 alerts_per_day  Cascade stats recall  Cascade stats std  Cascade stats alerts_per_day  Cascade day recall  Cascade day std  Cascade day alerts_per_day  Cascade stats diff  Cascade stats ci_low  Cascade stats ci_high Cascade stats days_better  Cascade day diff  Cascade day ci_low  Cascade day ci_high Cascade day days_better
+           all            all        1438     4       True          0.2898       0.0045               1000.0000                0.3007             0.0066                     1000.0000              0.2987           0.0043                   1000.0000              0.0109                0.0014                 0.0176                       3/4            0.0089             -0.0050               0.0227                     3/4
+        amount             Q3         418     4       True          0.4093       0.0117                256.5250                0.4538             0.0158                      231.4250              0.4507           0.0098                    241.1500              0.0445                0.0077                 0.0914                       3/4            0.0414              0.0021               0.0732                     3/4
+        amount     Q1 (small)         359     4       True          0.1014       0.0056                137.3250                0.1298             0.0093                      170.1250              0.1056           0.0079                    144.7000              0.0284                0.0030                 0.0603                       3/4            0.0042             -0.0054               0.0270                     1/4
+        amount     Q4 (large)         339     4       True          0.2782       0.0057                220.2250                0.3003             0.0126                      234.6500              0.2997           0.0123                    225.1000              0.0221                0.0000                 0.0403                       3/4            0.0215             -0.0148               0.0558                     3/4
+        amount             Q2         322     4       True          0.3568       0.0094                385.9250                0.2929             0.0155                      363.8000              0.3155           0.0161                    389.0500             -0.0640               -0.1058                -0.0247                       0/4           -0.0413             -0.0744               0.0021                     1/4
+       pattern     no pattern        1034     4       True          0.2009       0.0072                 51.9250                0.1579             0.0050                       40.8250              0.1575           0.0046                     40.7250             -0.0429               -0.0554                -0.0314                       0/4           -0.0433             -0.0576              -0.0275                     0/4
+       pattern SCATTER-GATHER          87     4       True          0.5322       0.0224                 11.5750                0.6598             0.0211                       14.3500              0.7149           0.0320                     15.5500              0.1276                0.0795                 0.1767                       4/4            0.1828              0.1413               0.2293                     4/4
+       pattern      BIPARTITE          69     4       True          0.5841       0.0237                 10.0750                0.6739             0.0363                       11.6250              0.6565           0.0542                     11.3250              0.0899                0.0609                 0.1111                       4/4            0.0725              0.0304               0.1152                     4/4
+       pattern          STACK          64     4       True          0.4828       0.0187                  7.7250                0.6188             0.0268                        9.9000              0.6234           0.0214                      9.9750              0.1359                0.0529                 0.1714                       4/4            0.1406              0.0471               0.1929                     3/4
+       pattern GATHER-SCATTER          54     4       True          0.5704       0.0324                  7.7000                0.6963             0.0472                        9.4000              0.6907           0.0391                      9.3250              0.1259                0.0692                 0.1786                       4/4            0.1204              0.0360               0.1946                     3/4
+       pattern        FAN-OUT          48     4       True          0.5750       0.0245                  6.9000                0.7708             0.0278                        9.2500              0.7063           0.0249                      8.4750              0.1958                0.1190                 0.2961                       4/4            0.1313              0.0431               0.2314                     4/4
+       pattern          CYCLE          39     4       True          0.4359       0.0209                  4.2500                0.6513             0.0367                        6.3500              0.6026           0.0325                      5.8750              0.2154                0.1250                 0.3176                       4/4            0.1667              0.0727               0.2688                     4/4
+       pattern         RANDOM          31     4       True          0.3935       0.0397                  3.0500                0.6419             0.0797                        4.9750              0.5742           0.0659                      4.4500              0.2484                0.2000                 0.2824                       4/4            0.1806              0.0200               0.2414                     3/4
+       pattern         FAN-IN          12     3      False          0.3250       0.0264                  1.3000                0.4750             0.0403                        1.9000              0.5583           0.1043                      2.2333              0.1500                0.0000                 0.3000                       1/3            0.2333              0.0000               0.2800                     2/3
+payment format            ACH        1055     4       True          0.3950       0.0061                999.6750                0.4098             0.0090                      996.8000              0.4071           0.0058                    998.2500              0.0148                0.0015                 0.0246                       3/4            0.0121             -0.0063               0.0324                     3/4
+payment format         Cheque         198     4       True          0.0000       0.0000                  0.0000                0.0000             0.0000                        0.0000              0.0000           0.0000                      0.0250              0.0000                0.0000                 0.0000                       0/4            0.0000              0.0000               0.0000                     0/4
+payment format    Credit Card         102     4       True          0.0000       0.0000                  0.0000                0.0000             0.0000                        0.0500              0.0000           0.0000                      0.0250              0.0000                0.0000                 0.0000                       0/4            0.0000              0.0000               0.0000                     0/4
+payment format           Cash          44     4       True          0.0000       0.0000                  0.0000                0.0000             0.0000                        0.0000              0.0000           0.0000                      0.0000              0.0000                0.0000                 0.0000                       0/4            0.0000              0.0000               0.0000                     0/4
+payment format        Bitcoin          39     4       True          0.0000       0.0000                  0.3250                0.0026             0.0081                        3.1500              0.0000           0.0000                      1.7000              0.0026                0.0000                 0.0083                       1/4            0.0000              0.0000               0.0000                     0/4
+Groups with fewer than 30 laundering rows are not interpreted. The amounts are in different currencies
+and are not converted, so an amount quartile is also partly a currency. With many groups, one group alone is no finding.

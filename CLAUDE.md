@@ -19,6 +19,10 @@ explain commands step by step, and keep code and comments in simple English.
 - Simple rivals (A7, `results_history/18_*`, exploratory): on HI-Small one XGBoost with end-of-day statistics is at the same level
   as the cascade; on LI-Small the cascade has the higher mean. The plan's stop rule fired: no model training for tracks C and E
   until the owner answers. Never claim that two stages are needed on HI-Small.
+- Cost (A8): graph for candidates only is 13-14 times faster than today's code but saves only 4-7 s per day: no practical value at this
+  size. Never present it as a large saving. One transaction in stage 1: p99 about 2 ms or less.
+- Patterns (A9, exploratory): the review finds more laundering with a pattern and less without one; laundering that is not ACH is never
+  in the top 1000. Candidate share (A10, validation): not sensitive.
 - 60/20/20 split (10 seeds, `results_history/12_*`): F1 24.2 +/- 1.3. Validation gave the graph weight 0, so no cascade gain there.
 - Synthetic-data part of the thesis: only legacy scripts, on the old random split.
 
