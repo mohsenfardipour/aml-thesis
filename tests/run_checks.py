@@ -23,7 +23,8 @@ sys.path.insert(0, os.path.join(ROOT, 'aml_v3'))
 import config as C
 import data_features as DF
 
-EXTRA_CHECKS = ['check_rivals', 'check_candidate_graph', 'check_latency', 'check_patterns', 'check_lowmem']
+EXTRA_CHECKS = ['check_rivals', 'check_candidate_graph', 'check_latency', 'check_patterns', 'check_lowmem',
+                'check_sensitivity']
 
 
 def make_data(n=60_000, n_acc=3_000):

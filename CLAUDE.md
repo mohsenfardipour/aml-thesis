@@ -71,6 +71,7 @@ and `C:\Users\user\Downloads\LI-Small_Trans.csv`; check which exists. The CSV is
 | `rivals.py` | track A: XGBoost with end-of-day columns against the cascade |
 | `candidate_graph.py`, `latency.py` | track B: graph for candidates only; response time of one transaction |
 | `pattern_analysis.py`, `no_format.py` | track C: recall by pattern, format, amount; training without the payment format |
+| `sensitivity.py` | track E: graph window, sequence length, candidate share, on validation days only |
 | `features_lowmem.py`, `day_counts.py` | track D: low-memory features and daily counts for LI-Medium |
 | `run_v3.py` | cached stages, selection on validation, final report |
 
