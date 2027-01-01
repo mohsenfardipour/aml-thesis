@@ -1,5 +1,5 @@
 """
-Quick checks on small made-up data (about 1 minute, no real dataset needed).
+Quick checks on small made-up data (a few minutes, no real dataset needed).
 
     python tests/run_checks.py
 
@@ -7,9 +7,11 @@ Quick checks on small made-up data (about 1 minute, no real dataset needed).
 2. leakage   : changing FUTURE transactions (labels included) must not change the
                tabular features or the sequences of EARLIER transactions
 3. smoke run : the whole v3 pipeline (A, B, H, G, cascade) runs end to end
+4. the check files of the single experiments (EXTRA_CHECKS)
 The scores printed by the smoke run are meaningless: the made-up fraud is trivially easy.
 """
 import os
+import subprocess
 import sys
 import tempfile
 
@@ -20,6 +22,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'aml_v3'))
 import config as C
 import data_features as DF
+
+EXTRA_CHECKS = ['check_rivals', 'check_candidate_graph', 'check_latency', 'check_patterns', 'check_lowmem']
 
 
 def make_data(n=60_000, n_acc=3_000):
@@ -145,7 +149,11 @@ def main():
     assert len(res) == 2 * 2 * 10, "the graph ablation lost some results"
     res, _ = GA.main(question='structure')
     assert len(res) == 2 * 2 * 13, "the structure ablation lost some results"
-    print("\n[ok] smoke run finished. ALL CHECKS PASSED")
+    print("\n[ok] smoke run finished")
+    for name in EXTRA_CHECKS:                              # each one in its own process, with fresh settings
+        print(f"\n--- tests/{name}.py", flush=True)
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tests', name + '.py')], check=True)
+    print("\nALL CHECKS PASSED")
 
 
 if __name__ == '__main__':
