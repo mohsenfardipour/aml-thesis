@@ -1,5 +1,5 @@
 """
-Checks of aml_v3/sensitivity.py on made-up data (about 1 minute):  python tests/check_sensitivity.py
+Checks of aml_v3/sensitivity.py on made-up data (about 70 seconds):  python tests/check_sensitivity.py
 
 1. the setting really changes what the models read (sequence length, graph window)
 2. the default setting, trained by sensitivity.py, gives exactly the validation scores of protocol.py,
