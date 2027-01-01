@@ -229,6 +229,43 @@ Precision at fixed recall, difference in points with an interval over days (look
   there. The gain comes further down: around 10% recall on LI-Small, around 50% on HI-Small.
 - Limits: 4 days, one simulator. PR-AUC levels of LI and HI must not be compared, because the laundering rates differ.
 
+## A7. Simple rivals of the cascade (log 18, track A, `rivals.py`, 4 days x 10 seeds)
+**Exploratory**: these 4 days were seen many times, and nothing is chosen from them. Question: is the second stage needed, or
+is one XGBoost with the end-of-day columns enough? Rule fixed beforehand in `EXPERIMENT_PLAN.md`; d = rival - cascade.
+
+`A_stats` / `A_graph` = XGBoost of branch A on the 28 features plus the account statistics / all graph columns. `+B` = rank
+average with B. All four rivals and the second stage of the cascade know the **whole day**; A, B and Stage 1 do not.
+
+| Mean over days, +/- std over seeds | LI PR-AUC | LI Recall@1000 | LI Recall@5000 | HI PR-AUC | HI Recall@1000 | HI Recall@5000 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Stage 1 | 0.151 +/- 0.003 | 0.293 | 0.525 | 0.464 +/- 0.005 | 0.537 | 0.742 |
+| A_stats | 0.137 +/- 0.003 | 0.283 | 0.535 | 0.499 +/- 0.002 | 0.568 | 0.771 |
+| A_graph | 0.132 +/- 0.005 | 0.283 | 0.549 | 0.517 +/- 0.002 | 0.581 | 0.771 |
+| A_stats+B | 0.154 +/- 0.005 | 0.297 | 0.541 | 0.489 +/- 0.005 | 0.549 | 0.755 |
+| A_graph+B | 0.156 +/- 0.005 | 0.297 | 0.548 | 0.493 +/- 0.004 | 0.552 | 0.752 |
+| Cascade stats | 0.179 +/- 0.007 | 0.303 | 0.534 | 0.503 +/- 0.004 | 0.566 | 0.735 |
+| Cascade day | 0.181 +/- 0.003 | 0.301 | 0.524 | 0.511 +/- 0.004 | 0.574 | 0.727 |
+
+| d in PR-AUC [95% interval], rival better on | LI-Small | By the rule | HI-Small | By the rule |
+| --- | --- | --- | --- | --- |
+| A_stats - Cascade stats (primary) | -0.042 [-0.079, +0.013], 1/4 | not decided | -0.003 [-0.010, +0.008], 1/4 | **same level** |
+| A_graph - Cascade day (primary) | -0.048 [-0.076, -0.016], 0/4 | cascade better | +0.005 [-0.011, +0.024], 3/4 | not decided |
+| A_stats+B - Cascade stats | -0.025 [-0.047, +0.011], 1/4 | not decided | -0.014 [-0.015, -0.013], 0/4 | same level |
+| A_graph+B - Cascade day | -0.024 [-0.034, -0.012], 0/4 | cascade better | -0.018 [-0.028, -0.011], 0/4 | cascade better |
+
+- **The stop rule of the plan fired on HI-Small.** There, one XGBoost with the end-of-day statistics is as good as the cascade,
+  which suggests that the HI-Small gain of A6 comes from the end-of-day information, not from having two stages. On LI-Small the two primary
+  rivals are not even better than Stage 1 (-0.014 and -0.018, intervals contain 0), and the cascade has the higher mean.
+- **Long lists:** at 5,000 alerts `A_graph` finds more than Cascade `day` in both datasets: LI +0.025 [0.004, 0.046] (3 of 4 days),
+  HI +0.044 [0.030, 0.058] (4 of 4 days). The cascade only re-ranks its candidates, see the Recall@5000 check in A6.
+- Validation days (PR-AUC, mean of 4): LI `A_graph` 0.149, Cascade `day` 0.193; HI 0.512 and 0.517. The cascade is favoured here,
+  because its share and weight were chosen on these same days and the rivals have no such choice.
+- **Time**, one day, one thread: `A_graph` 14.3 s (LI) and 9.3 s (HI), Cascade `day` 18.5 s and 11.6 s. All of `A_graph` must wait for the
+  end of the day; of the cascade only 5.4 s and 3.6 s. Training alone: `A_graph` 76 s (LI) and 72 s (HI); the jobs of the cascade
+  took 468 s and 697 s with 4 at a time, which is not the same measurement.
+- What a rival cannot do: score in real time. Without the full day it is only branch A.
+- Limits: 4 days, so the intervals are rough; rivals not tuned (same fixed 150 trees as A); one simulator.
+
 ## B. Random split 80/10/10 (old, optimistic)
 Test: 692,405 transactions, 356 laundering. Zone-aware ensemble, log 04.
 

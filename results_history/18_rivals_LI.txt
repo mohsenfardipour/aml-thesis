@@ -1,0 +1,341 @@
+Artifact folder: artifacts/protocol_d5ebe503c50a7db789c0bde5f1b2557a_486059d2d4
+80 jobs to run
+  Branch A (XGBoost): 150 trees, seed 42
+  Branch A (XGBoost): 150 trees, seed 42
+[1/80, 1 min] A_stats 2022-09-07 seed 42: fit 27 s, predict 14 s
+[2/80, 1 min] A_stats 2022-09-08 seed 42: fit 32 s, predict 18 s
+  Branch A (XGBoost): 150 trees, seed 42
+[3/80, 2 min] A_stats 2022-09-09 seed 42: fit 49 s, predict 22 s
+  Branch A (XGBoost): 150 trees, seed 42
+[4/80, 3 min] A_graph 2022-09-07 seed 42: fit 132 s, predict 14 s
+  Branch A (XGBoost): 150 trees, seed 42
+  Branch A (XGBoost): 150 trees, seed 42
+[5/80, 3 min] A_graph 2022-09-08 seed 42: fit 150 s, predict 13 s
+[6/80, 3 min] A_stats 2022-09-10 seed 42: fit 45 s, predict 16 s
+  Branch A (XGBoost): 150 trees, seed 100
+  Branch A (XGBoost): 150 trees, seed 42
+[7/80, 4 min] A_stats 2022-09-07 seed 100: fit 38 s, predict 11 s
+[8/80, 4 min] A_graph 2022-09-09 seed 42: fit 157 s, predict 14 s
+  Branch A (XGBoost): 150 trees, seed 100
+[9/80, 5 min] A_stats 2022-09-08 seed 100: fit 45 s, predict 13 s
+  Branch A (XGBoost): 150 trees, seed 42
+[10/80, 5 min] A_graph 2022-09-10 seed 42: fit 146 s, predict 12 s
+  Branch A (XGBoost): 150 trees, seed 100
+  Branch A (XGBoost): 150 trees, seed 100
+[11/80, 6 min] A_graph 2022-09-07 seed 100: fit 148 s, predict 12 s
+[12/80, 6 min] A_stats 2022-09-09 seed 100: fit 48 s, predict 17 s
+  Branch A (XGBoost): 150 trees, seed 100
+  Branch A (XGBoost): 150 trees, seed 100
+[13/80, 7 min] A_graph 2022-09-08 seed 100: fit 160 s, predict 12 s
+[14/80, 7 min] A_stats 2022-09-10 seed 100: fit 44 s, predict 14 s
+  Branch A (XGBoost): 150 trees, seed 255
+  Branch A (XGBoost): 150 trees, seed 100
+[15/80, 8 min] A_stats 2022-09-07 seed 255: fit 43 s, predict 15 s
+[16/80, 8 min] A_graph 2022-09-09 seed 100: fit 152 s, predict 15 s
+  Branch A (XGBoost): 150 trees, seed 100
+  Branch A (XGBoost): 150 trees, seed 255
+[17/80, 9 min] A_graph 2022-09-10 seed 100: fit 151 s, predict 8 s
+[18/80, 9 min] A_stats 2022-09-08 seed 255: fit 35 s, predict 9 s
+  Branch A (XGBoost): 150 trees, seed 255
+[19/80, 9 min] A_graph 2022-09-07 seed 255: fit 111 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 255
+  Branch A (XGBoost): 150 trees, seed 255
+[20/80, 9 min] A_stats 2022-09-09 seed 255: fit 32 s, predict 13 s
+[21/80, 9 min] A_stats 2022-09-10 seed 255: fit 22 s, predict 7 s
+  Branch A (XGBoost): 150 trees, seed 255
+[22/80, 10 min] A_graph 2022-09-08 seed 255: fit 81 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 7
+[23/80, 10 min] A_stats 2022-09-07 seed 7: fit 24 s, predict 7 s
+  Branch A (XGBoost): 150 trees, seed 255
+[24/80, 10 min] A_graph 2022-09-09 seed 255: fit 99 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 7
+[25/80, 11 min] A_stats 2022-09-08 seed 7: fit 29 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 7
+  Branch A (XGBoost): 150 trees, seed 255
+  Branch A (XGBoost): 150 trees, seed 7
+[26/80, 11 min] A_graph 2022-09-10 seed 255: fit 104 s, predict 7 s
+[27/80, 11 min] A_graph 2022-09-07 seed 7: fit 92 s, predict 9 s
+[28/80, 11 min] A_stats 2022-09-09 seed 7: fit 30 s, predict 9 s
+  Branch A (XGBoost): 150 trees, seed 7
+  Branch A (XGBoost): 150 trees, seed 7
+[29/80, 12 min] A_stats 2022-09-10 seed 7: fit 20 s, predict 10 s
+[30/80, 12 min] A_graph 2022-09-08 seed 7: fit 81 s, predict 7 s
+  Branch A (XGBoost): 150 trees, seed 2024
+[31/80, 12 min] A_stats 2022-09-07 seed 2024: fit 25 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 7
+  Branch A (XGBoost): 150 trees, seed 7
+[32/80, 13 min] A_graph 2022-09-09 seed 7: fit 74 s, predict 6 s
+[33/80, 13 min] A_graph 2022-09-10 seed 7: fit 79 s, predict 5 s
+  Branch A (XGBoost): 150 trees, seed 2024
+[34/80, 13 min] A_stats 2022-09-08 seed 2024: fit 18 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 2024
+  Branch A (XGBoost): 150 trees, seed 2024
+[35/80, 13 min] A_stats 2022-09-09 seed 2024: fit 23 s, predict 12 s
+[36/80, 13 min] A_graph 2022-09-07 seed 2024: fit 81 s, predict 7 s
+  Branch A (XGBoost): 150 trees, seed 2024
+[37/80, 14 min] A_stats 2022-09-10 seed 2024: fit 25 s, predict 6 s
+  Branch A (XGBoost): 150 trees, seed 2024
+[38/80, 14 min] A_graph 2022-09-08 seed 2024: fit 83 s, predict 6 s
+  Branch A (XGBoost): 150 trees, seed 1
+  Branch A (XGBoost): 150 trees, seed 2024
+[39/80, 14 min] A_stats 2022-09-07 seed 1: fit 19 s, predict 8 s
+[40/80, 14 min] A_graph 2022-09-09 seed 2024: fit 85 s, predict 6 s
+  Branch A (XGBoost): 150 trees, seed 2024
+[41/80, 15 min] A_graph 2022-09-10 seed 2024: fit 71 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 1
+[42/80, 15 min] A_stats 2022-09-08 seed 1: fit 27 s, predict 9 s
+  Branch A (XGBoost): 150 trees, seed 1
+[43/80, 15 min] A_stats 2022-09-09 seed 1: fit 19 s, predict 11 s
+  Branch A (XGBoost): 150 trees, seed 1
+[44/80, 16 min] A_graph 2022-09-07 seed 1: fit 80 s, predict 6 s
+  Branch A (XGBoost): 150 trees, seed 1
+  Branch A (XGBoost): 150 trees, seed 1
+[45/80, 16 min] A_stats 2022-09-10 seed 1: fit 30 s, predict 8 s
+[46/80, 16 min] A_graph 2022-09-08 seed 1: fit 84 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 2
+  Branch A (XGBoost): 150 trees, seed 1
+[47/80, 16 min] A_graph 2022-09-09 seed 1: fit 84 s, predict 8 s
+[48/80, 17 min] A_stats 2022-09-07 seed 2: fit 26 s, predict 9 s
+  Branch A (XGBoost): 150 trees, seed 2
+[49/80, 17 min] A_stats 2022-09-08 seed 2: fit 22 s, predict 7 s
+  Branch A (XGBoost): 150 trees, seed 1
+[50/80, 17 min] A_graph 2022-09-10 seed 1: fit 88 s, predict 7 s
+  Branch A (XGBoost): 150 trees, seed 2
+[51/80, 17 min] A_graph 2022-09-07 seed 2: fit 77 s, predict 7 s
+  Branch A (XGBoost): 150 trees, seed 2
+[52/80, 18 min] A_stats 2022-09-09 seed 2: fit 20 s, predict 10 s
+  Branch A (XGBoost): 150 trees, seed 2
+  Branch A (XGBoost): 150 trees, seed 2
+[53/80, 18 min] A_stats 2022-09-10 seed 2: fit 22 s, predict 9 s
+[54/80, 18 min] A_graph 2022-09-08 seed 2: fit 78 s, predict 7 s
+  Branch A (XGBoost): 150 trees, seed 3
+[55/80, 18 min] A_stats 2022-09-07 seed 3: fit 21 s, predict 6 s
+  Branch A (XGBoost): 150 trees, seed 2
+[56/80, 19 min] A_graph 2022-09-09 seed 2: fit 77 s, predict 7 s
+  Branch A (XGBoost): 150 trees, seed 3
+[57/80, 19 min] A_stats 2022-09-08 seed 3: fit 22 s, predict 7 s
+  Branch A (XGBoost): 150 trees, seed 2
+[58/80, 19 min] A_graph 2022-09-10 seed 2: fit 78 s, predict 6 s
+  Branch A (XGBoost): 150 trees, seed 3
+  Branch A (XGBoost): 150 trees, seed 3
+[59/80, 19 min] A_graph 2022-09-07 seed 3: fit 69 s, predict 5 s
+[60/80, 19 min] A_stats 2022-09-09 seed 3: fit 18 s, predict 9 s
+  Branch A (XGBoost): 150 trees, seed 3
+[61/80, 20 min] A_stats 2022-09-10 seed 3: fit 23 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 3
+  Branch A (XGBoost): 150 trees, seed 4
+  Branch A (XGBoost): 150 trees, seed 3
+[62/80, 20 min] A_graph 2022-09-08 seed 3: fit 97 s, predict 10 s
+[63/80, 20 min] A_stats 2022-09-07 seed 4: fit 32 s, predict 10 s
+[64/80, 21 min] A_graph 2022-09-09 seed 3: fit 82 s, predict 11 s
+  Branch A (XGBoost): 150 trees, seed 4
+  Branch A (XGBoost): 150 trees, seed 3
+[65/80, 21 min] A_stats 2022-09-08 seed 4: fit 28 s, predict 10 s
+[66/80, 21 min] A_graph 2022-09-10 seed 3: fit 104 s, predict 9 s
+  Branch A (XGBoost): 150 trees, seed 4
+[67/80, 22 min] A_stats 2022-09-09 seed 4: fit 34 s, predict 12 s
+  Branch A (XGBoost): 150 trees, seed 4
+[68/80, 22 min] A_graph 2022-09-07 seed 4: fit 102 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 4
+[69/80, 22 min] A_graph 2022-09-08 seed 4: fit 100 s, predict 9 s
+  Branch A (XGBoost): 150 trees, seed 4
+[70/80, 23 min] A_stats 2022-09-10 seed 4: fit 31 s, predict 9 s
+  Branch A (XGBoost): 150 trees, seed 4
+[71/80, 23 min] A_graph 2022-09-09 seed 4: fit 85 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 5
+[72/80, 23 min] A_stats 2022-09-07 seed 5: fit 29 s, predict 9 s
+  Branch A (XGBoost): 150 trees, seed 5
+[73/80, 23 min] A_stats 2022-09-08 seed 5: fit 23 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 4
+[74/80, 24 min] A_graph 2022-09-10 seed 4: fit 75 s, predict 5 s
+  Branch A (XGBoost): 150 trees, seed 5
+[75/80, 24 min] A_stats 2022-09-09 seed 5: fit 21 s, predict 10 s
+  Branch A (XGBoost): 150 trees, seed 5
+[76/80, 24 min] A_stats 2022-09-10 seed 5: fit 21 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 5
+  Branch A (XGBoost): 150 trees, seed 5
+[77/80, 25 min] A_graph 2022-09-07 seed 5: fit 112 s, predict 9 s
+[78/80, 25 min] A_graph 2022-09-09 seed 5: fit 62 s, predict 8 s
+  Branch A (XGBoost): 150 trees, seed 5
+[79/80, 25 min] A_graph 2022-09-08 seed 5: fit 113 s, predict 9 s
+  Branch A (XGBoost): 150 trees, seed 5
+[80/80, 26 min] A_graph 2022-09-10 seed 5: fit 69 s, predict 7 s
+Time measurement on 2022-09-09, one process with one thread
+Feature cache HIT -> ./feature_cache/features_v3_d5ebe503c50a7db789c0bde5f1b2557a.pkl
+  features_stats_all: 5.90 s
+  features_day_all: 10.43 s
+  features_stats_candidates: 4.15 s
+  features_day_candidates: 5.33 s
+  Branch A (XGBoost): 150 trees, seed 42
+  train_A: 5.22 s
+  predict_A: 1.53 s
+  Branch A (XGBoost): 150 trees, seed 42
+  train_A_stats: 21.94 s
+  predict_A_stats: 2.36 s
+  train_G stats: 47.80 s
+  predict_G stats_all: 1.89 s
+  predict_G stats_candidates: 0.03 s
+  Branch A (XGBoost): 150 trees, seed 42
+  train_A_graph: 75.89 s
+  predict_A_graph: 3.83 s
+  train_G day: 30.34 s
+  predict_G day_all: 4.29 s
+  predict_G day_candidates: 0.07 s
+  predict_B: 5.68 s
+  predict_H: 5.84 s
+
+WHICH MODEL KNOWS THE REST OF THE DAY (also later transactions of the same day)?
+A                                              no
+B                                              no
+Stage 1                                        no
+A_stats                        yes, for every row
+A_graph                        yes, for every row
+A_stats+B              yes, for every row (B: no)
+A_graph+B              yes, for every row (B: no)
+G stats                        yes, for every row
+G day                          yes, for every row
+Cascade stats    only stage 2, for the candidates
+Cascade day      only stage 2, for the candidates
+
+CHOICES OF THE CASCADE, MADE ON THE VALIDATION DAYS (the rivals have no choice)
+graph   test_day  test_rows  laundering stage1  fusion_w  cascade_share  cascade_w
+stats 2022-09-07     658504         368  A+B+H      1.00           0.02       1.00
+  day 2022-09-07     658504         368  A+B+H      0.75           0.02       1.00
+stats 2022-09-08     657938         402  A+B+H      0.75           0.02       1.00
+  day 2022-09-08     657938         402  A+B+H      0.75           0.02       0.75
+stats 2022-09-09     891573         367  A+B+H      1.00           0.02       1.00
+  day 2022-09-09     891573         367  A+B+H      0.75           0.02       0.75
+stats 2022-09-10     282877         301    A+B      0.75           0.02       0.75
+  day 2022-09-10     282877         301    A+B      0.50           0.02       0.50
+
+VALIDATION PR-AUC PER VALIDATION DAY (mean over 10 seeds)
+val_day        2022-09-06  2022-09-07  2022-09-08  2022-09-09   mean
+model                                                               
+A                  0.1414      0.1402      0.1396      0.1661 0.1468
+B                  0.1605      0.1326      0.1395      0.0785 0.1278
+Stage 1            0.1758      0.1493      0.1647      0.1538 0.1609
+A_stats            0.1356      0.1340      0.1598      0.1895 0.1548
+A_graph            0.1201      0.1345      0.1523      0.1897 0.1492
+A_stats+B          0.1585      0.1452      0.1747      0.1624 0.1602
+A_graph+B          0.1576      0.1481      0.1735      0.1685 0.1620
+G stats            0.2102      0.1894      0.2164      0.1455 0.1904
+G day              0.1977      0.1808      0.2074      0.1443 0.1826
+Cascade stats      0.2096      0.1908      0.2173      0.1731 0.1977
+Cascade day        0.1993      0.1883      0.2072      0.1753 0.1925
+weight of the cascade were chosen on this same day. All days but the first are also test days of another window.
+
+TEST PR-AUC PER DAY (exploratory; mean over 10 seeds)
+test_day       2022-09-07  2022-09-08  2022-09-09  2022-09-10
+model                                                        
+A                  0.1197      0.1347      0.1637      0.1153
+B                  0.1045      0.1342      0.0645      0.1652
+Stage 1            0.1243      0.1552      0.1525      0.1704
+A_stats            0.1066      0.1375      0.1737      0.1290
+A_graph            0.0967      0.1382      0.1735      0.1211
+A_stats+B          0.1133      0.1640      0.1623      0.1761
+A_graph+B          0.1135      0.1644      0.1703      0.1774
+G stats            0.1589      0.1955      0.1218      0.2040
+G day              0.1506      0.1892      0.1346      0.1894
+Cascade stats      0.1639      0.2004      0.1349      0.2152
+Cascade day        0.1490      0.1933      0.1761      0.2047
+
+MEAN OVER TEST DAYS, +/- std over seeds
+                          pr_auc         recall@500        recall@1000        recall@2000        recall@5000       f1_at_budget
+A              0.1334 +/- 0.0019  0.1963 +/- 0.0035  0.2715 +/- 0.0070  0.3595 +/- 0.0064  0.5037 +/- 0.0059  0.1513 +/- 0.0024
+B              0.1171 +/- 0.0067  0.1824 +/- 0.0075  0.2420 +/- 0.0098  0.3313 +/- 0.0108  0.4568 +/- 0.0131  0.1335 +/- 0.0049
+Stage 1        0.1506 +/- 0.0034  0.2052 +/- 0.0041  0.2928 +/- 0.0044  0.3946 +/- 0.0054  0.5254 +/- 0.0096  0.1580 +/- 0.0028
+A_stats        0.1367 +/- 0.0028  0.1980 +/- 0.0042  0.2825 +/- 0.0061  0.3881 +/- 0.0038  0.5348 +/- 0.0054  0.1513 +/- 0.0038
+A_graph        0.1324 +/- 0.0051  0.1991 +/- 0.0044  0.2828 +/- 0.0049  0.3818 +/- 0.0061  0.5488 +/- 0.0058  0.1562 +/- 0.0027
+A_stats+B      0.1539 +/- 0.0045  0.2072 +/- 0.0037  0.2972 +/- 0.0056  0.4033 +/- 0.0070  0.5408 +/- 0.0095  0.1599 +/- 0.0033
+A_graph+B      0.1564 +/- 0.0053  0.2092 +/- 0.0039  0.2969 +/- 0.0053  0.4022 +/- 0.0073  0.5479 +/- 0.0075  0.1596 +/- 0.0035
+G stats        0.1701 +/- 0.0079  0.2351 +/- 0.0045  0.2985 +/- 0.0058  0.4012 +/- 0.0086  0.5659 +/- 0.0082  0.1662 +/- 0.0061
+G day          0.1659 +/- 0.0052  0.2260 +/- 0.0049  0.2837 +/- 0.0051  0.3686 +/- 0.0077  0.5274 +/- 0.0106  0.1577 +/- 0.0044
+Cascade stats  0.1786 +/- 0.0072  0.2331 +/- 0.0060  0.3030 +/- 0.0062  0.4069 +/- 0.0063  0.5337 +/- 0.0134  0.1674 +/- 0.0067
+Cascade day    0.1808 +/- 0.0029  0.2251 +/- 0.0042  0.3007 +/- 0.0044  0.4039 +/- 0.0070  0.5236 +/- 0.0077  0.1666 +/- 0.0038
+
+PRECISION AT FIXED RECALL, mean over test days, +/- std over seeds
+              precision@recall1% precision@recall5% precision@recall10% precision@recall50%
+A              1.0000 +/- 0.0000  0.8327 +/- 0.0514   0.4621 +/- 0.0343   0.0361 +/- 0.0011
+B              0.7816 +/- 0.0957  0.6684 +/- 0.0434   0.5178 +/- 0.0633   0.0273 +/- 0.0025
+Stage 1        0.9800 +/- 0.0258  0.9457 +/- 0.0253   0.5626 +/- 0.0633   0.0432 +/- 0.0023
+A_stats        1.0000 +/- 0.0000  0.8753 +/- 0.0375   0.4175 +/- 0.0299   0.0418 +/- 0.0011
+A_graph        0.9758 +/- 0.0334  0.7234 +/- 0.0776   0.4107 +/- 0.0398   0.0440 +/- 0.0012
+A_stats+B      0.9900 +/- 0.0211  0.9419 +/- 0.0222   0.5939 +/- 0.0894   0.0466 +/- 0.0023
+A_graph+B      0.9858 +/- 0.0229  0.9396 +/- 0.0297   0.6198 +/- 0.0800   0.0481 +/- 0.0022
+G stats        0.8835 +/- 0.0644  0.7987 +/- 0.0494   0.6946 +/- 0.0388   0.0492 +/- 0.0026
+G day          0.8887 +/- 0.0592  0.8316 +/- 0.0224   0.7201 +/- 0.0436   0.0409 +/- 0.0021
+Cascade stats  0.9171 +/- 0.0497  0.8588 +/- 0.0331   0.7788 +/- 0.0375   0.0485 +/- 0.0031
+Cascade day    0.9717 +/- 0.0393  0.9418 +/- 0.0184   0.8732 +/- 0.0216   0.0449 +/- 0.0027
+
+PRIMARY COMPARISONS (95% interval: bootstrap over the test days; Holm within this group and metric)
+             comparison      metric  mean_diff  ci_low  ci_high days_better pairs_better  effect  wilcoxon_p  equivalent  p_holm
+A_stats - Cascade stats      pr_auc    -0.0419 -0.0790   0.0134         1/4        10/40 -0.7902      0.0000       False  0.0000
+  A_graph - Cascade day      pr_auc    -0.0484 -0.0757  -0.0157         0/4         3/40 -0.9585      0.0000       False  0.0000
+A_stats - Cascade stats  recall@500    -0.0351 -0.0554  -0.0061         1/4         8/40 -0.8915      0.0000       False  0.0000
+  A_graph - Cascade day  recall@500    -0.0260 -0.0394  -0.0052         1/4         6/40 -0.9082      0.0000       False  0.0000
+A_stats - Cascade stats recall@1000    -0.0206 -0.0422   0.0049         1/4        11/40 -0.6524      0.0003       False  0.0003
+  A_graph - Cascade day recall@1000    -0.0179 -0.0283  -0.0009         1/4         5/40 -0.7436      0.0001       False  0.0001
+A_stats - Cascade stats recall@5000     0.0011 -0.0290   0.0312         2/4        16/40 -0.0526      0.7773       False  0.7773
+  A_graph - Cascade day recall@5000     0.0252  0.0035   0.0456         3/4        32/40  0.7671      0.0000       False  0.0000
+
+SECONDARY COMPARISONS (95% interval: bootstrap over the test days; Holm within this group and metric)
+               comparison      metric  mean_diff  ci_low  ci_high days_better pairs_better  effect  wilcoxon_p  equivalent  p_holm
+A_stats+B - Cascade stats      pr_auc    -0.0246 -0.0470   0.0108         1/4        10/40 -0.6463      0.0002       False  0.0010
+  A_graph+B - Cascade day      pr_auc    -0.0244 -0.0335  -0.0116         0/4         2/40 -0.9561      0.0000       False  0.0000
+        A_stats - Stage 1      pr_auc    -0.0139 -0.0355   0.0115         1/4        10/40 -0.5512      0.0019       False  0.0056
+        A_graph - Stage 1      pr_auc    -0.0182 -0.0412   0.0089         1/4        10/40 -0.6317      0.0003       False  0.0012
+      A_stats+B - Stage 1      pr_auc     0.0033 -0.0060   0.0093         3/4        28/40  0.3537      0.0514        True  0.0514
+      A_graph+B - Stage 1      pr_auc     0.0058 -0.0058   0.0152         3/4        26/40  0.4366      0.0153        True  0.0305
+A_stats+B - Cascade stats  recall@500    -0.0260 -0.0456  -0.0063         0/4         5/40 -0.8910      0.0000       False  0.0000
+  A_graph+B - Cascade day  recall@500    -0.0160 -0.0265  -0.0046         1/4         8/40 -0.7719      0.0000       False  0.0002
+        A_stats - Stage 1  recall@500    -0.0072 -0.0275   0.0132         2/4        14/40 -0.3158      0.0897       False  0.3588
+        A_graph - Stage 1  recall@500    -0.0060 -0.0301   0.0205         1/4        14/40 -0.1988      0.2733       False  0.5911
+      A_stats+B - Stage 1  recall@500     0.0020 -0.0123   0.0112         3/4        26/40  0.1910      0.2984        True  0.5911
+      A_graph+B - Stage 1  recall@500     0.0040 -0.0103   0.0157         3/4        23/40  0.2432      0.1970        True  0.5911
+A_stats+B - Cascade stats recall@1000    -0.0059 -0.0255   0.0117         2/4        18/40 -0.2132      0.2646       False  0.4400
+  A_graph+B - Cascade day recall@1000    -0.0038 -0.0128   0.0099         1/4        15/40 -0.2443      0.1893        True  0.4400
+        A_stats - Stage 1 recall@1000    -0.0103 -0.0419   0.0196         1/4        14/40 -0.3218      0.0799       False  0.4315
+        A_graph - Stage 1 recall@1000    -0.0100 -0.0351   0.0228         1/4        13/40 -0.3117      0.0939       False  0.4315
+      A_stats+B - Stage 1 recall@1000     0.0044 -0.0112   0.0187         3/4        25/40  0.2667      0.1467        True  0.4400
+      A_graph+B - Stage 1 recall@1000     0.0041 -0.0054   0.0158         2/4        26/40  0.3438      0.0719        True  0.4315
+A_stats+B - Cascade stats recall@5000     0.0071 -0.0082   0.0254         3/4        26/40  0.3185      0.0870       False  0.1740
+  A_graph+B - Cascade day recall@5000     0.0243  0.0093   0.0392         4/4        34/40  0.8821      0.0000       False  0.0000
+        A_stats - Stage 1 recall@5000     0.0093 -0.0201   0.0388         2/4        22/40  0.2488      0.1704       False  0.1740
+        A_graph - Stage 1 recall@5000     0.0234  0.0019   0.0449         3/4        31/40  0.7333      0.0001       False  0.0003
+      A_stats+B - Stage 1 recall@5000     0.0153  0.0029   0.0279         3/4        33/40  0.7346      0.0001       False  0.0003
+      A_graph+B - Stage 1 recall@5000     0.0224  0.0162   0.0287         4/4        37/40  0.9846      0.0000       False  0.0000
+
+DECISION RULE OF THE PLAN, d = rival - cascade in PR-AUC, this dataset, margin 0.02
+  [primary] A_stats - Cascade stats: d = -0.0419 [-0.0790, +0.0134], better on 1/4 days -> NOT DECIDED; mean d >= 0: no
+  [primary] A_graph - Cascade day: d = -0.0484 [-0.0757, -0.0157], better on 0/4 days -> THE CASCADE IS BETTER; mean d >= 0: no
+  [secondary] A_stats+B - Cascade stats: d = -0.0246 [-0.0470, +0.0108], better on 1/4 days -> NOT DECIDED; mean d >= 0: no
+  [secondary] A_graph+B - Cascade day: d = -0.0244 [-0.0335, -0.0116], better on 0/4 days -> THE CASCADE IS BETTER; mean d >= 0: no
+  STOP AND ASK THE OWNER: not because of this dataset alone. Still YES if a rival has mean d >= 0 in both datasets: compare the two reports.
+
+TIME IN SECONDS (one dataset)
+        model  train_s_4_workers  train_s_alone  score_day_stage1_s  score_day_end_of_day_s  score_day_total_s
+            A                6.4            5.2                 1.5                     0.0                1.5
+            B              256.7            NaN                 5.7                     0.0                5.7
+      Stage 1              404.7            NaN                13.1                     0.0               13.1
+      A_stats               39.0           21.9                 0.0                     8.3                8.3
+      A_graph              107.2           75.9                 0.0                    14.3               14.3
+    A_stats+B              295.7            NaN                 5.7                     8.3               13.9
+    A_graph+B              363.9            NaN                 5.7                    14.3               19.9
+      G stats                NaN           47.8                 0.0                     7.8                7.8
+        G day               63.3           30.3                 0.0                    14.7               14.7
+Cascade stats                NaN            NaN                13.1                     4.2               17.2
+  Cascade day              468.0            NaN                13.1                     5.4               18.5
+train_s_4_workers: mean per job, scoring of both days included, 4 jobs at a time with one thread each. Noisy: the jobs
+  shared the CPU, and the runs were on different days. NaN for G stats: its seconds were not saved.
+train_s_alone: one training, nothing else of this script running, one thread. No graph feature time in both columns.
+score_day: 891,573 rows of 2022-09-09, one thread, median of 3. stage1 = A, B, H: this work can be
+  done during the day. end_of_day = work that must wait for the last transaction: statistics of ALL accounts of the
+  window, features of the scored rows, prediction. The cascade scores 17,831 candidates (largest share).
+  Not included: the 28 tabular features, the sequence index, loading of files; every model needs the first one.
+End-of-day time of all graph features as measured by protocol.py. 'account_statistics' holds the neighbour averages too,
+so the time of 'stats' alone cannot be read from it; measured here: 5.9 s against 10.4 s for all columns.
+       day   rows  account_statistics_s  features_all_rows_s  all_features_s
+2022-09-07 658504                   2.9                  2.7             5.5
+2022-09-08 657938                   2.9                  2.7             5.5
+2022-09-09 891573                   3.7                  4.7             8.4
+2022-09-10 282877                   3.9                  1.5             5.4

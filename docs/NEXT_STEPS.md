@@ -29,5 +29,8 @@
 | Automatic leakage test | added in `tests/run_checks.py` |
 
 ## Open question for the owner
+**Waiting (track A, `RESULTS.md` A7):** on HI-Small a single XGBoost with end-of-day statistics is at the level of the cascade.
+Go on with the cascade as the main model and these rivals beside it, or change the plan? Training for tracks C and E waits.
+
 The proposal text names HI-Small **and** LI-Medium for external validity; the defense slides dropped LI-Medium.
 Ask which one holds before planning step 6.

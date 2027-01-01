@@ -16,6 +16,9 @@ explain commands step by step, and keep code and comments in simple English.
   present the end-of-day (`day`, `stats`) gain as real-time detection.
 - Structure ablation (A4, A6): full-day statistics of the two accounts give most of the gain. Neighbour averages help G alone on
   HI-Small but not on LI-Small; cycles add nothing clear. Do not claim that graph structure causes the gain.
+- Simple rivals (A7, `results_history/18_*`, exploratory): on HI-Small one XGBoost with end-of-day statistics is at the same level
+  as the cascade; on LI-Small the cascade has the higher mean. The plan's stop rule fired: no model training for tracks C and E
+  until the owner answers. Never claim that two stages are needed on HI-Small.
 - 60/20/20 split (10 seeds, `results_history/12_*`): F1 24.2 +/- 1.3. Validation gave the graph weight 0, so no cascade gain there.
 - Synthetic-data part of the thesis: only legacy scripts, on the old random split.
 
@@ -65,6 +68,10 @@ and `C:\Users\user\Downloads\LI-Small_Trans.csv`; check which exists. The CSV is
 | `evaluation.py` | ranks, metrics, fusion, cascade, validation grid |
 | `protocol.py` | final protocol: rolling one-day tests, daily graph review, paired statistics |
 | `graph_ablation.py` | branch G with the whole day, earlier transactions only, or no graph |
+| `rivals.py` | track A: XGBoost with end-of-day columns against the cascade |
+| `candidate_graph.py`, `latency.py` | track B: graph for candidates only; response time of one transaction |
+| `pattern_analysis.py`, `no_format.py` | track C: recall by pattern, format, amount; training without the payment format |
+| `features_lowmem.py`, `day_counts.py` | track D: low-memory features and daily counts for LI-Medium |
 | `run_v3.py` | cached stages, selection on validation, final report |
 
 Cascade score of the top-N stage-1 candidates: `1 + (1-w)*q1 + w*qG`; all others keep `q1`.
